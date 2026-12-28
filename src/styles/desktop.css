@@ -1,0 +1,451 @@
+.screen[data-style='apple-glass'] {
+  --rim: inset 0 1px 0 color-mix(in srgb, var(--line), transparent 30%);
+  --glass-shadow: var(--rim), 0 calc(var(--shadow) * 0.35) var(--shadow) #07163726;
+  --glass-edge: var(--stroke) solid color-mix(in srgb, var(--line), transparent 35%);
+  --paper: color-mix(in srgb, var(--surface) 92%, transparent);
+  background:
+    radial-gradient(
+      ellipse at 75% 100%,
+      color-mix(in srgb, var(--accent) 48%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 4% 12%,
+      color-mix(in srgb, var(--accent) 38%, transparent),
+      transparent 54%
+    ),
+    radial-gradient(ellipse at 90% 10%, var(--surface), transparent 56%),
+    linear-gradient(125deg, var(--secondary), var(--bg) 62%, var(--secondary));
+  &
+    :is(
+      .photos aside,
+      .photos header > div,
+      .photos footer,
+      .photos .caption,
+      .files header,
+      .files aside,
+      .library nav,
+      .library header,
+      .studio header,
+      .studio aside,
+      .studio section,
+      .calendar header,
+      .old section,
+      .ops .metric button,
+      .ops .plot
+    ) {
+    background: var(--panel);
+    border: var(--glass-edge);
+    border-radius: var(--radius);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(var(--blur)) saturate(155%);
+  }
+  & :is(.photos header > div, .photos footer) {
+    border-radius: calc(var(--radius) * 1.5);
+  }
+  & :is(.photos nav, .files aside, .library nav) button {
+    border-radius: calc(var(--radius) * 0.7);
+  }
+  & :is(.files, .library, .calendar, .studio) {
+    background: transparent;
+    padding: var(--space);
+    gap: var(--g);
+  }
+  & :is(.files article, .library .content, .calendar .agenda, .old textarea, .ops section:last-child) {
+    background: var(--paper);
+    border-radius: var(--radius);
+    border: var(--glass-edge);
+    box-shadow: var(--lift);
+  }
+  & :is(.files header, .library header, .calendar header, .studio header) {
+    padding: calc(var(--g) * 0.7) var(--space);
+  }
+  & :is(.files .path, .library .family, .library .command label, .old button) {
+    border: var(--glass-edge);
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    border-radius: calc(var(--radius) * 0.55);
+  }
+  & .files .list {
+    border: 0;
+    border-radius: calc(var(--radius) * 0.45);
+  }
+  & .files .file {
+    color: var(--accent);
+  }
+  & .files [data-kind='folder'] .file {
+    fill: var(--accent);
+  }
+  & .files .chosen .file {
+    color: inherit;
+  }
+  & .files footer {
+    border: none;
+    width: fit-content;
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 0.25em 0.9em;
+    font-size: 0.88em;
+  }
+  & .files .columns {
+    font-weight: 600;
+  }
+  & .files .path:focus-within {
+    outline: 2px solid var(--accent);
+  }
+  & .files input::placeholder {
+    color: var(--muted);
+  }
+  & .files input:focus-visible {
+    outline: none;
+  }
+  & .files .list:not(.chosen):nth-child(even) {
+    background: color-mix(in srgb, var(--secondary) 34%, transparent);
+  }
+  & .files aside {
+    padding: var(--g);
+  }
+  & .files aside button:not(.chosen):hover {
+    background: var(--paper);
+  }
+  & .files aside small {
+    display: block;
+    margin: 0.55em;
+  }
+  & .library .body {
+    padding: 0;
+  }
+  & .library nav {
+    padding: var(--g);
+  }
+  & .library nav button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  & .library nav button[aria-pressed='true']::before {
+    display: none;
+  }
+  & .library .family {
+    min-height: 78px;
+  }
+  & .studio {
+    grid-template-columns: 8% 1fr 27%;
+  }
+  & .studio figure {
+    border-radius: var(--radius);
+  }
+  & .ops section:last-child {
+    padding: 0 var(--g);
+  }
+  & .ops .metric button[aria-pressed='true'] {
+    border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  & .calendar .agenda {
+    padding: var(--g);
+  }
+  & .calendar .cell button {
+    border-radius: calc(var(--radius) * 0.4);
+  }
+  & .old section {
+    padding: var(--space);
+  }
+  & .old button {
+    padding: 0.4em 0.8em;
+  }
+  & .old textarea {
+    border-radius: calc(var(--radius) * 0.62);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .screen[data-style='apple-glass'] {
+    --panel: var(--surface);
+    --paper: var(--surface);
+    --blur: 0px !important;
+  }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .screen[data-style='apple-glass'] {
+    --panel: var(--surface);
+  }
+}
+
+.screen[data-style='winui'] {
+  --hover-fill: color-mix(in srgb, var(--text) 6%, transparent);
+  --selected-fill: color-mix(in srgb, var(--text) 9%, transparent);
+  --tint: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  --indicator: color-mix(in srgb, var(--accent) 90%, var(--text));
+  --bar: linear-gradient(var(--indicator), var(--indicator)) left center / 3px 52% no-repeat;
+  & svg:not(.chart) {
+    stroke-width: 1.55;
+  }
+  & button:not(.action, :disabled):hover {
+    background-color: var(--hover-fill);
+    color: var(--text);
+  }
+  & input::placeholder {
+    color: var(--muted);
+  }
+  & button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+  }
+  & :is(.files, .library, .calendar, .studio, .ops, .old) {
+    background: var(--secondary);
+  }
+  & :is(.library .command label, .files .path, .old textarea, .calendar form input) {
+    border: var(--edge);
+    background: var(--surface);
+    border-radius: var(--radius);
+    border-bottom-color: var(--muted);
+    &:focus-within {
+      box-shadow: inset 0 -2px var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--bg);
+    }
+  }
+  & :is(.files .path, .library .command label) input:focus-visible {
+    outline: none;
+  }
+  & :is(.files aside, .library nav, .photos nav) button {
+    justify-content: flex-start;
+    gap: 0.8em;
+    min-height: 2.55em;
+    padding: 0.5em 0.9em;
+    position: relative;
+  }
+  & :is(.files aside, .library nav, .photos nav) button[aria-pressed='true'] {
+    background: var(--selected-fill);
+    color: var(--text);
+    &::before {
+      content: '';
+      position: absolute;
+      width: 3px;
+      height: 50%;
+      left: 0;
+      top: 25%;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+  }
+  &
+    :is(
+      .library .family,
+      .library .detail,
+      .calendar .agenda,
+      .ops .plot,
+      .ops .metric button,
+      .studio section,
+      .old section
+    ) {
+    background: var(--surface);
+    box-shadow: var(--lift);
+    border: var(--edge);
+    border-radius: var(--radius);
+  }
+  &
+    :is(
+      .studio .selected,
+      .metric button[aria-pressed='true'],
+      .library .command button[aria-pressed='true']
+    ) {
+    background: var(--bar), var(--tint);
+    color: var(--text);
+  }
+  & .library .content {
+    background: var(--bg);
+    border-radius: calc(var(--radius) * 1.6) 0 0 0;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+  }
+  & .library .body {
+    padding: 0 0 0 calc(var(--space) * 0.5);
+  }
+  & .library .family {
+    padding: var(--g) var(--space);
+  }
+  & .library .command button {
+    border: var(--edge);
+    background: var(--surface);
+  }
+  & .library nav {
+    min-width: 3em;
+  }
+  & .ops .metric strong {
+    font-variant-numeric: tabular-nums;
+  }
+  & .ops .node {
+    background: var(--surface);
+    padding: 0.6em var(--space);
+  }
+  & .old nav button {
+    padding: 0.4em 1em;
+    background: var(--bg);
+    box-shadow: var(--lift);
+  }
+  & .old textarea {
+    background: var(--bg);
+  }
+  & .studio figure {
+    background: var(--bg);
+  }
+  & .studio section {
+    padding: var(--space);
+  }
+  & .calendar .cell .event {
+    border-radius: var(--radius);
+  }
+}
+.screen[data-style='winui'] .files {
+  grid-template-columns: 24% minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  &.collapsed {
+    grid-template-columns: 4.5em 1fr;
+  }
+  & header {
+    gap: 0.4em;
+    padding: calc(0.75 * var(--space)) var(--space);
+    border: 0;
+    flex-wrap: wrap;
+  }
+  & header > button {
+    width: 2.35em;
+    height: 2.35em;
+  }
+  & .path {
+    min-height: 2.5em;
+    gap: 0.65em;
+    padding: 0 0.8em;
+  }
+  & .path.grow {
+    margin: 0 0.35em;
+    min-width: 10em;
+  }
+  & label.path {
+    flex-direction: row-reverse;
+  }
+  & input {
+    width: 11em;
+  }
+  & aside {
+    border: 0;
+    padding: 0 calc(0.5 * var(--space));
+  }
+  & aside small {
+    display: block;
+    padding: var(--g);
+    font-weight: 600;
+  }
+  & aside small:not(:first-child) {
+    margin-top: var(--g);
+    border-top: var(--edge);
+  }
+  & aside button {
+    margin-bottom: 3px;
+  }
+  & aside button svg {
+    color: var(--accent);
+  }
+  &.collapsed aside small {
+    display: none;
+  }
+  &.collapsed aside button {
+    justify-content: center;
+    padding: 0.5em;
+  }
+  & article {
+    border: var(--edge);
+    border-bottom: 0;
+    border-right: 0;
+    background: var(--bg);
+    box-shadow: none;
+    border-radius: calc(1.6 * var(--radius)) 0 0 0;
+    padding: 0 calc(0.5 * var(--space));
+  }
+  & .fileCommands {
+    flex-wrap: wrap;
+    padding: var(--g) 0.5em;
+    gap: 4px;
+    border-bottom: var(--edge);
+  }
+  & .fileCommands button {
+    padding: 0.5em 0.7em;
+  }
+  & .fileCommands button[aria-pressed='true'] {
+    background: var(--tint);
+  }
+  & .fileCommands button:last-child {
+    margin-left: 0.5em;
+    border-left: var(--edge);
+    border-radius: 0;
+  }
+  & h1 {
+    font-size: 1.55em;
+    letter-spacing: -0.02em;
+    min-width: 6em;
+    overflow-wrap: anywhere;
+  }
+  & .list {
+    grid-template-columns: minmax(0, 1fr) 23% 16% 14%;
+    border: 0;
+    min-height: 2.5em;
+    padding: 0.35em 0.65em;
+    gap: 0.5em;
+    border-radius: var(--radius);
+  }
+  & .list .row {
+    gap: 0.55em;
+  }
+  & .list small {
+    font-size: 0.94em;
+  }
+  & .columns {
+    color: var(--muted);
+    font-size: 0.93em;
+    margin: 0.4em 0;
+    align-items: center;
+  }
+  & .columns small {
+    border-left: var(--edge);
+    padding-left: 0.6em;
+    width: 100%;
+  }
+  & article .chosen {
+    background: var(--tint);
+    color: var(--text);
+  }
+  & article:has(.grid) .columns {
+    display: none;
+  }
+  & .grid {
+    padding-top: var(--g);
+  }
+  & .file {
+    width: 1.42em;
+    height: 1.42em;
+  }
+  & [data-kind='folder'] .file {
+    fill: #ffcc51;
+    color: #cb8913;
+  }
+  & [data-kind='pdf'] .file {
+    color: #dc5345;
+  }
+  & [data-kind='xlsx'] .file {
+    color: #239763;
+  }
+  & .grid .row {
+    flex-direction: column;
+  }
+  & .grid .file {
+    width: 3em;
+    height: 3em;
+  }
+  & footer {
+    background: var(--surface);
+    padding: 0.6em var(--space);
+    border-top: var(--edge);
+    border-bottom: 0;
+    font-size: 0.92em;
+  }
+}

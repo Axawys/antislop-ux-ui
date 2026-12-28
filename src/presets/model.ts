@@ -40,7 +40,7 @@ export function allowed(rule: Rule, t: Tokens) {
     (rule === 'round' && Number(t.radius) > 16) ||
     (rule === 'shadow' && Number(t.shadow) > 10) ||
     (rule === 'motion' && Number(t.motion) > 8) ||
-    (rule === 'glass' && Number(t.opacity) > 35)
+    (rule === 'glass' && (Number(t.opacity) > 35 || Number(t.blur) > 0))
   )
 }
 export function preset(
@@ -56,7 +56,7 @@ export function preset(
   load: () => Promise<{ default: Preset['Preview'] }>,
 ) {
   const tokens = { ...defaults, ...overrides }
-  const active = keys.filter((k) => !['mono', 'success', 'danger'].includes(k) || k in overrides)
+  const active = keys.filter((k) => !['mono', 'success', 'danger', 'blur'].includes(k) || k in overrides)
   const original: Preset = {
     id,
     storageKey: id,

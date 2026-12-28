@@ -390,19 +390,6 @@
     border-radius: 0;
   }
 }
-[data-style='winui'] :is(.files, .ops, .studio, .old, .calendar) {
-  & :is(.chosen, .selected, .metric button[aria-pressed='true']) {
-    background: var(--bg);
-    color: var(--text);
-    box-shadow: inset 4px 0 var(--accent);
-  }
-  & :is(.path, textarea:focus) {
-    border-bottom-color: var(--accent);
-  }
-  & .plot {
-    background: var(--surface);
-  }
-}
 [data-style='native'] :is(.ops, .studio, .old, .calendar, .library) {
   & header {
     background: var(--secondary);

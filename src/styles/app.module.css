@@ -329,9 +329,6 @@
     min-width: 17px;
     padding: 0 4px;
   }
-  .phones .subtitle svg {
-    display: none;
-  }
   .phones .card h2 {
     font-size: 15px;
   }

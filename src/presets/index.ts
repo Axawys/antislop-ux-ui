@@ -508,9 +508,9 @@ const styles = [
     'Библиотека шрифтов',
     {
       dark: {
-        bg: '#27282c',
-        secondary: '#1c1e22',
-        surface: '#232529',
+        bg: '#282828',
+        secondary: '#202020',
+        surface: '#303030',
         text: '#f2f3f5',
         muted: '#b2b6bf',
         accent: '#75baff',
@@ -519,18 +519,19 @@ const styles = [
     },
     {
       bg: '#ffffff',
-      secondary: '#eef2f8',
-      surface: '#f8fafc',
+      secondary: '#f3f3f3',
+      surface: '#fafafa',
       text: '#1b1e24',
       muted: '#58616d',
       accent: '#005fb8',
-      line: '#dce1e8',
+      line: '#dfdfdf',
       heading: 'system-ui',
       body: 'system-ui',
-      radius: 6,
+      radius: 5,
       pad: 16,
       gap: 12,
-      size: 15,
+      size: 14,
+      motion: 0,
       weight: 400,
       shadow: 2,
     },
@@ -539,8 +540,8 @@ const styles = [
       concept:
         'WinUI с лёгкой нейтральной оболочкой. Раздели навигацию и рабочую область небольшим перепадом тона. Оставь насыщенный цвет для короткого указателя выбора и приоритетной команды.',
       layout:
-        'Используй сворачиваемую левую панель и широкую область с заголовком и строкой локальных команд. При переходе от нескольких колонок к одной сохрани взаимный порядок значка, названия и описания.',
-      type: 'Используй системную шкалу текста. Название раздела сделай полужирным и вдвое крупнее подписей, команды оставь в обычном регистре. Сохрани общую базовую линию иконок и текста.',
+        'Используй сворачиваемую левую панель и широкую область с заголовком и строкой локальных команд. Собери команды в группы с короткими вертикальными разделителями над содержимым. При переходе от нескольких колонок к одной сохрани взаимный порядок значка, названия и описания.',
+      type: 'Используй системную шкалу текста. Название раздела сделай полужирным и вдвое крупнее подписей, команды оставь в обычном регистре. Выровняй по центру строки контурные значки размером 16–20 единиц и подписи. Для плотных списков задай шаг 32–36 единиц при базовом размере текста.',
       actions:
         'Пометь выбранный пункт вертикальной акцентной чертой внутри мягкой подложки. Наведение показывай нейтральной заливкой, активное поле ввода выделяй нижней линией. Для свёрнутых команд сохрани подсказки.',
       check:
@@ -550,14 +551,78 @@ const styles = [
       concept:
         'WinUI with a light visual footprint. Separate navigation and workspace by a small tonal step. Reserve saturated color for a short selection indicator and the priority command.',
       layout:
-        'Use a collapsible left pane and a broad area with a heading and local command row. Retain the order of icon, title and description when multiple columns collapse into one.',
-      type: 'Use a system type scale. Set the section title in semibold at twice label size and keep commands in sentence case. Optically align icons to text baselines.',
+        'Use a collapsible left pane and a broad area with a heading and local command row. Use short vertical dividers between groups of commands above the content. Retain the order of icon, title and description when multiple columns collapse into one.',
+      type: 'Use a system type scale. Set the section title in semibold at twice label size and keep commands in sentence case. Center 16–20 unit outline icons beside labels. Use a 32–36 unit row pitch for dense lists at the base text size.',
       actions:
         'Mark the selected item with a vertical accent bar on a subtle backplate. Show hover with a neutral fill and underline the focused input. Keep tooltips for collapsed commands.',
       check:
         'Collapse navigation to icons. The current item indicator should stay visible and distinct from hover on its neighbor.',
     },
     () => import('./WinUI'),
+  ),
+  preset(
+    'apple-glass',
+    'Apple Glass',
+    desktop,
+    'Фототека',
+    {
+      dark: {
+        bg: '#111625',
+        secondary: '#22344c',
+        surface: '#101521',
+        text: '#ffffff',
+        muted: '#dee7f5',
+        accent: '#90ceff',
+        line: '#627080',
+      },
+    },
+    {
+      bg: '#e5effc',
+      secondary: '#c3d6f1',
+      surface: '#ffffff',
+      text: '#101829',
+      muted: '#303c51',
+      accent: '#005ac1',
+      line: '#f9fcff',
+      heading: 'system-ui',
+      body: 'system-ui',
+      size: 15,
+      weight: 500,
+      tracking: -0.2,
+      radius: 24,
+      stroke: 1,
+      pad: 16,
+      gap: 10,
+      opacity: 38,
+      blur: 24,
+      shadow: 16,
+      motion: 1,
+      duration: 200,
+    },
+    ['glow', 'nested', 'emoji', 'decor', 'marketing', 'fake', 'badges', 'huge'],
+    {
+      concept:
+        'Apple Glass. Раздели рабочую плоскость и плавающий слой управления. Показывай сквозь него рассеянный цвет содержимого. Сохрани чёткими текст, пиктограммы и основной материал.',
+      layout:
+        'Доведи рабочую область до краёв окна. Отступи от краёв на один базовый отступ для групп команд. Боковую навигацию собери в одну скруглённую панель. При сужении окна сворачивай её до значков. Оставляй длинные тексты и таблицы на спокойной плотной подложке.',
+      type: 'Используй системную гарнитуру. Название текущего раздела набери полужирным, подписи действий оставь в базовом кегле. Выравнивай округлые контурные иконки по оптическому центру строки. Проверяй вторичный текст на самых светлых и тёмных участках фона.',
+      actions:
+        'Применяй размытие только к фону под панелью. Добавь тонкий внутренний светлый кант и одну мягкую тень под группой. Выдели выбор локальной заливкой и отметкой. При нажатии меняй плотность заливки, сохраняя границы группы и положение соседних команд.',
+      check:
+        'Перемести панель над контрастным изображением и проверь читаемость. При системном снижении прозрачности или отсутствии размытия замени стекло сплошной поверхностью. Убедись, что панель не закрывает последнюю строку при прокрутке.',
+    },
+    {
+      concept:
+        'Apple Glass. Separate a floating control layer from the workspace. Let diffuse colors from the content show through while text, icons and primary material stay sharp.',
+      layout:
+        'Extend the workspace to the window edges. Inset command groups by one base padding unit. Gather side navigation on one rounded pane and collapse it to icons in narrow windows. Place long text and tables on quiet, dense surfaces.',
+      type: 'Use system type with a semibold section title and body-sized action labels. Optically center rounded outline icons beside labels. Test secondary text over the lightest and darkest parts of the backdrop.',
+      actions:
+        'Blur only the backdrop beneath the panel. Add a fine inner highlight and a single soft group shadow. Mark selection with a local fill and an indicator. Change fill density on press while keeping group edges and neighboring controls fixed.',
+      check:
+        'Move the panel over a high-contrast image and check legibility. Use an opaque surface when reduced transparency is requested or backdrop blur is unavailable. Verify that controls leave the final row accessible while scrolling.',
+    },
+    () => import('./AppleGlass'),
   ),
   preset(
     'notes',

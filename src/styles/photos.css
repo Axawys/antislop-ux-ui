@@ -1,0 +1,120 @@
+.photos {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--g);
+  padding: var(--space);
+  background: var(--bg);
+  isolation: isolate;
+}
+.photos .photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.photos section {
+  align-self: stretch;
+  flex: 1;
+  min-width: 0;
+}
+.photos :is(aside, header > div, footer, .caption) {
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: var(--edge);
+  box-shadow: var(--lift);
+  padding: calc(var(--g) * 0.6);
+}
+.photos .row {
+  gap: calc(var(--g) * 0.5);
+}
+.photos header {
+  flex-wrap: wrap;
+}
+.photos aside:has(nav) {
+  width: 24%;
+  padding: var(--g);
+}
+.photos h2 {
+  font-size: 1.35em;
+}
+.photos nav {
+  display: grid;
+  gap: 3px;
+}
+.photos button {
+  padding: 0.45em;
+  min-height: 34px;
+}
+.photos nav button {
+  justify-content: start;
+  padding: 0.65em;
+  gap: 0.7em;
+}
+.photos button:hover {
+  background: var(--secondary);
+  color: var(--text);
+}
+.photos nav [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.photos header :is([aria-pressed='true'], [aria-expanded='true']) {
+  color: var(--accent);
+  background: var(--secondary);
+}
+.photos .caption {
+  padding: var(--space);
+  align-self: flex-end;
+  max-width: 16em;
+}
+.photos footer {
+  align-self: center;
+  margin-top: auto;
+}
+.photos footer button {
+  padding: 3px;
+  border-radius: calc(var(--radius) * 0.65);
+}
+.photos footer img {
+  width: 74px;
+  height: 53px;
+  border-radius: calc(var(--radius) * 0.55);
+}
+.photos footer [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+[data-style='retro'] .photos :is(aside, header > div, footer, .caption) {
+  border-color: white var(--line) var(--line) white;
+  box-shadow: var(--shadow) var(--shadow) #0006;
+}
+[data-style='industrial'] .photos header {
+  font-family: var(--mono);
+}
+[data-style='studio'] .photos aside {
+  align-self: stretch;
+}
+
+.photos nav button {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.photos nav button[aria-pressed='true']:focus-visible {
+  outline-color: var(--text);
+}
+.photos footer button:focus-visible {
+  outline-color: var(--text);
+}
+[data-style='material'] .photos header > div {
+  border-radius: calc(var(--radius) * 2);
+}
+[data-style='material'] .photos nav button[aria-pressed='true'] {
+  background: var(--secondary);
+  color: var(--accent);
+}
+[data-style='native'] .photos nav button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

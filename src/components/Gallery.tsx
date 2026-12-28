@@ -9,6 +9,9 @@ const { directions } = labels
 const categories = { all: labels.all, ...directions }
 const icons = { all: LayoutGrid, web: Globe, desktop: Monitor, mobile: Smartphone, games: Gamepad2 }
 const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
+  const { category, selection } = useContent()
+  const all = category === 'all'
+  const ownContent = category !== 'games' && !selection[preset.category]
   const Icon = icons[preset.category]
   const example = useExample(preset)
   const ref = useRef<HTMLDivElement>(null)
@@ -32,10 +35,12 @@ const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
         {show && <Preview preset={preset} example={example} tokens={preset.tokens} thumbnail />}
       </div>
       <h2>{preset.name}</h2>
-      <div className={s.subtitle}>
-        <Icon />
-        {example.description}
-      </div>
+      {(all || ownContent) && (
+        <div className={s.subtitle}>
+          {all && <Icon aria-hidden="true" />}
+          {example.description}
+        </div>
+      )}
     </>
   )
 })

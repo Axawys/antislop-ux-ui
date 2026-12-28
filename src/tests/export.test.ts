@@ -14,12 +14,12 @@ const options: Options = {
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
     expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length)
-    const counts = { web: 4, desktop: 6, mobile: 4, games: 2 }
+    const counts = { web: 4, desktop: 7, mobile: 4, games: 2 }
     for (const [direction, count] of Object.entries(counts)) {
       expect(presets.filter((p) => p.category === direction)).toHaveLength(count)
     }
     const ids = presets.map((p) => p.id)
-    expect(ids).toEqual(expect.arrayContaining(['material', 'winui']))
+    expect(ids).toEqual(expect.arrayContaining(['material', 'winui', 'apple-glass']))
     expect(ids).not.toContain('fantasy')
     expect(ids).not.toContain('hud')
   })
@@ -66,6 +66,18 @@ describe('Настройки', () => {
     })
     for (const invalid of [null, 1, {}, 'bad', ['swiss'], '', { web: ['swiss'] }])
       expect(restoreContent(invalid)).toEqual(empty)
+  })
+  it('применяет размытие только в Apple Glass и учитывает его в ограничениях и экспорте', () => {
+    for (const preset of [...palettes.light, ...palettes.dark]) {
+      expect(preset.active.includes('blur')).toBe(preset.id === 'apple-glass')
+      if (preset.id !== 'apple-glass') continue
+      const design = restore(preset, { tokens: { blur: 32, opacity: 15 }, rules: ['glass', 'emoji'] })
+      expect(design.rules).toEqual(['emoji'])
+      expect(restore(preset, { tokens: { blur: 50 } }).tokens.blur).toBe(preset.tokens.blur)
+      expect(generate(preset, design, { ...options, format: 'CSS Variables' })).toContain('--blur: 32px')
+      expect(generate(preset, design, options)).toContain('Размытие фона — 32 ед.')
+      expect(generate(preset, design, { ...options, lang: 'en' })).toContain('Backdrop blur — 32 units')
+    }
   })
   it('исключает конфликты с выбранными эффектами', () => {
     const t = { ...presets[0].tokens, shadow: 20, opacity: 50, motion: 10 }

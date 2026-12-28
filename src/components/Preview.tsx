@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { contrast, variables, type Tokens } from '../tokens'
 import type { Preset } from '../presets/model'
 import css from '../styles/demo.css?inline'
+import desktop from '../styles/desktop.css?inline'
 import type { Example } from './Content'
 import { useGamepad } from '../hooks/gamepad'
 
@@ -52,6 +53,7 @@ export const Preview = memo(function Preview({
         createPortal(
           <>
             <style>{css}</style>
+            {preset.category === 'desktop' && <style>{desktop}</style>}
             <div
               key={example.id}
               data-style={preset.id}
