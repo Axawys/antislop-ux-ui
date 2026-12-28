@@ -1,3 +1,6 @@
+import { gameStyles } from './gameStyles'
+import { mobileStyles } from './mobileStyles'
+import { webStyles } from './webStyles'
 import { liquidGlass } from './liquidGlass'
 import { preset } from './model'
 import { fonts } from '../tokens'
@@ -270,6 +273,7 @@ const styles = [
     () => import('./Bootstrap'),
   ),
   liquidGlass(web, 'Витрина часов', () => import('./Watch')),
+  ...webStyles,
   preset(
     'native',
     'Native Desktop',
@@ -848,11 +852,12 @@ const styles = [
     () => import('./Reader'),
   ),
   liquidGlass(mobile, 'Погода', () => import('./Weather')),
+  ...mobileStyles,
   preset(
     'pixel',
     'Retro Pixel',
     games,
-    'Пиксельное приключение',
+    'Главное меню',
     {
       light: {
         bg: '#fff5cf',
@@ -907,13 +912,13 @@ const styles = [
       check:
         'Check edges over light and dark scenery. Across aspect ratios the pointer should align with its row and pixels should stay sharp.',
     },
-    () => import('./Pixel'),
+    () => import('./GameMenu'),
   ),
   preset(
     'cozy',
     'Cozy Adventure',
     games,
-    'Диалоги и инвентарь',
+    'Главное меню',
     {
       dark: {
         bg: '#232b21',
@@ -922,6 +927,7 @@ const styles = [
         text: '#fff3d8',
         muted: '#c7d2ba',
         accent: '#aed59e',
+        danger: '#ff9389',
         line: '#957849',
       },
     },
@@ -931,8 +937,9 @@ const styles = [
       surface: '#fff6df',
       text: '#3d3926',
       muted: '#635e49',
-      accent: '#4a7447',
+      accent: '#365e35',
       line: '#98713f',
+      danger: '#b13030',
       heading: serif,
       body: manrope,
       pad: 20,
@@ -965,8 +972,9 @@ const styles = [
       check:
         'Check panel and pointer legibility over the busiest scene. For long translations grow the panel or paginate the text while keeping actions reachable.',
     },
-    () => import('./Cozy'),
+    () => import('./GameMenu'),
   ),
+  ...gameStyles,
 ]
 
 export function resolveStyleId(id: string | undefined) {

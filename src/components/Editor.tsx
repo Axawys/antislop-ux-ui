@@ -55,9 +55,8 @@ export function Editor({ preset }: { preset: Preset }) {
   const [hidden, hide] = useState(false)
   const [panel, show] = useState(false)
   const [full, expand] = useState(false)
-  const [compact, resize] = useState(
-    preset.category === 'web' && window.matchMedia('(max-width: 560px)').matches,
-  )
+  const responsive = preset.category === 'web' || preset.category === 'games'
+  const [compact, resize] = useState(responsive && window.matchMedia('(max-width: 560px)').matches)
   const [zoom, zoomTo] = useState(false)
   const [exporting, open] = useState(false)
   const example = useExample(preset)
@@ -138,7 +137,7 @@ export function Editor({ preset }: { preset: Preset }) {
       <div className={s.workspace}>
         <section className={s.stage}>
           <div className={s.previewTools}>
-            {preset.category === 'web' && (
+            {responsive && (
               <div>
                 <button aria-label="Широкий экран" aria-pressed={!compact} onClick={() => resize(false)}>
                   <Monitor />

@@ -1,3 +1,4 @@
+import { gameScreens, type GameScreen } from '../presets/gameScreens'
 import { controls, display, variables, type Key } from '../tokens'
 import { restrictions, type Preset, type Design, type Language, type Direction } from '../presets/model'
 export const formats = {
@@ -11,6 +12,7 @@ export type Options = {
   format: Format
   lang: Language
   redesign: boolean
+  gameScreen?: GameScreen
 }
 const guidance: Record<Direction, [string, string]> = {
   web: [
@@ -75,6 +77,7 @@ export function generate(p: Preset, d: Design, o: Options) {
   const section = (title: string, value: string) =>
     md ? '## ' + title + '\n\n' + value : title + '\n' + value
   const target = t(...guidance[p.category])
+  const screen = p.category === 'games' && gameScreens.find((item) => item.id === (o.gameScreen ?? ''))
   const task = o.redesign
     ? t(
         'Обнови оформление существующего интерфейса. Сохрани тексты, данные, бизнес-логику, навигацию и все действия. Сначала сопоставь текущие компоненты с визуальными ролями ниже, затем обнови их на всех экранах и во всех состояниях.',
@@ -91,6 +94,7 @@ export function generate(p: Preset, d: Design, o: Options) {
     section(t('Композиция', 'Composition'), guide.layout),
     section(t('Типографическая иерархия', 'Type hierarchy'), guide.type),
     section(t('Элементы управления', 'Controls'), guide.actions),
+    ...(screen ? [section(t('Игровой экран', 'Game screen'), screen[o.lang])] : []),
     t(
       'Применяй эти приёмы к содержанию проекта. Если для какого-то приёма нет подходящего элемента, пропусти его. Не добавляй разделы, данные или функции ради оформления.',
       'Apply these techniques to the project’s own content. Skip techniques with no matching element. Do not invent sections, data or features to demonstrate the style.',

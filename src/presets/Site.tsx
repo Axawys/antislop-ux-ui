@@ -13,10 +13,10 @@ export function Site({
 }: {
   brand: ReactNode
   meta?: ReactNode
-  nav: ReactNode
+  nav?: ReactNode
   children: ReactNode
-  media: ReactNode
-  detail: { title: string; label: string; body: ReactNode; image?: ReactNode }
+  media?: ReactNode
+  detail: { title: string; label: string; body: ReactNode; image?: ReactNode; back?: string }
 }) {
   const { second, showPage } = useContent()
   const main = useRef<HTMLElement>(null)
@@ -40,7 +40,7 @@ export function Site({
           {second ? (
             <button onClick={() => showPage(false)}>
               <ArrowLeft size={18} />
-              На главную
+              {detail.back ?? 'На главную'}
             </button>
           ) : (
             nav
@@ -49,7 +49,7 @@ export function Site({
       </header>
       {second ? (
         <article className="detail">
-          <figure>{detail.image ?? media}</figure>
+          {(detail.image ?? media) && <figure>{detail.image ?? media}</figure>}
           <section>
             <b className="rubric">{detail.label}</b>
             <h1 tabIndex={-1}>{detail.title}</h1>
@@ -59,7 +59,7 @@ export function Site({
       ) : (
         <article>
           <section>{children}</section>
-          <figure>{media}</figure>
+          {media && <figure>{media}</figure>}
         </article>
       )}
     </main>

@@ -7,6 +7,7 @@ import { Preview } from './Preview'
 import s from '../styles/app.module.css'
 const { directions } = labels
 const categories = { all: labels.all, ...directions }
+const grids: Partial<Record<Category, string>> = { mobile: s.phones, web: s.web, games: s.games }
 const icons = { all: LayoutGrid, web: Globe, desktop: Monitor, mobile: Smartphone, games: Gamepad2 }
 const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
   const { category, selection } = useContent()
@@ -64,9 +65,7 @@ export function Gallery({ presets }: { presets: Preset[] }) {
         </nav>
         {category !== 'all' && <ContentPicker direction={category} />}
       </div>
-      <div
-        className={s.grid + ' ' + (category === 'mobile' ? s.phones : category === 'web' ? s.web : '')}
-      >
+      <div className={s.grid + ' ' + (grids[category] ?? '')}>
         {visible.map((p) => (
           <article key={p.id} className={s.card}>
             <a href={'#' + p.id + (category === 'web' && second ? '/2' : '')}>

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 export function useSwipe(change: (d: number) => void) {
   const start = useRef({ x: 0, y: 0 })
   return {
@@ -22,4 +22,24 @@ export function download(name: string, data: string, type = 'text/plain') {
   link.href = url
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+// Keep focus inside the preview when a list is replaced by a detail screen.
+export function useDetailFocus(item: string | undefined) {
+  const root = useRef<HTMLElement>(null)
+  const previous = useRef(item)
+  useLayoutEffect(() => {
+    const node = root.current!
+    const from = previous.current
+    previous.current = item
+    if (item && !from) node.querySelector<HTMLButtonElement>('header button')?.focus()
+    if (!item && from) {
+      const row = Array.from(node.querySelectorAll<HTMLButtonElement>('[data-entry]')).find(
+        (b) => b.dataset.entry === from,
+      )
+      const target = row ?? node.querySelector('button')
+      target?.focus()
+    }
+  }, [item])
+  return root
 }

@@ -2,10 +2,12 @@ import { ExternalLink } from 'lucide-react'
 import license from '../../LICENSE?raw'
 import type { Preset } from '../presets/model'
 import { sources } from '../presets/sources'
+import { useContent } from './Content'
 import { Dialog } from './Dialog'
 import s from '../styles/editor.module.css'
 
 export function StyleGuide({ preset, close }: { preset: Preset; close: () => void }) {
+  const { gameScreen } = useContent()
   const source = sources[preset.id]
   const guide = preset.guide.ru
   return (
@@ -13,7 +15,9 @@ export function StyleGuide({ preset, close }: { preset: Preset; close: () => voi
       <div className={s.guide}>
         {source ? (
           <section>
-            <h3>Официальная документация</h3>
+            <h3>
+              {preset.category === 'games' ? 'Источник игровой навигации' : 'Официальная документация'}
+            </h3>
             <a href={source.docs} target="_blank" rel="noopener noreferrer">
               {source.name} <ExternalLink />
             </a>
@@ -42,6 +46,12 @@ export function StyleGuide({ preset, close }: { preset: Preset; close: () => voi
           <p>{guide.type}</p>
           <h3>Взаимодействие</h3>
           <p>{guide.actions}</p>
+          {preset.category === 'games' && (
+            <>
+              <h3>{gameScreen.description}</h3>
+              <p>{gameScreen.ru}</p>
+            </>
+          )}
           <h3>Проверка</h3>
           <p>{guide.check}</p>
         </section>

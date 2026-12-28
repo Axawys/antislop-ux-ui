@@ -15,10 +15,14 @@ export function useGamepad(root: ShadowRoot | undefined, enabled: boolean) {
         )
         const current = buttons.findIndex((b) => b === root!.activeElement)
         const active = buttons[current]
+        if (index === 1)
+          root!
+            .querySelector('.game')
+            ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
         if (index === 0) buttons[Math.max(current, 0)]?.click()
         if (active instanceof HTMLInputElement && (index === 14 || index === 15)) {
-          if (index === 14) active.stepDown(5)
-          else active.stepUp(5)
+          if (index === 14) active.stepDown()
+          else active.stepUp()
           active.dispatchEvent(new Event('input', { bubbles: true, composed: true }))
         } else if (index >= 12 && index <= 15 && buttons.length) {
           const offset = index === 12 || index === 14 ? -1 : 1

@@ -4,6 +4,7 @@ import { contrast, variables, type Tokens } from '../tokens'
 import type { Preset } from '../presets/model'
 import css from '../styles/demo.css?inline'
 import glass from '../styles/liquid.css?inline'
+import mobile from '../styles/mobile.css?inline'
 import desktop from '../styles/desktop.css?inline'
 import type { Example } from './Content'
 import { LiquidLens, reflectPointer } from './LiquidLens'
@@ -46,6 +47,7 @@ export const Preview = memo(function Preview({
     '--success': 'var(--accent)',
     '--danger': 'var(--text)',
     ...variables(tokens, preset.active),
+    '--on-success': contrast(String(tokens.success), '#ffffff') >= 4.5 ? '#ffffff' : '#101010',
     '--on-accent': contrast(String(tokens.accent), '#ffffff') >= 4.5 ? '#ffffff' : '#101010',
   }
   const liquid = preset.active.includes('refraction')
@@ -57,6 +59,7 @@ export const Preview = memo(function Preview({
           <>
             <style>{css}</style>
             {preset.category === 'desktop' && <style>{desktop}</style>}
+            {preset.category === 'mobile' && <style>{mobile}</style>}
             {liquid && <style>{glass}</style>}
             <div
               key={example.id}

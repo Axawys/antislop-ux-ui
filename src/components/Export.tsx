@@ -1,3 +1,4 @@
+import { useContent } from './Content'
 import { useState } from 'react'
 import { Copy, Download, Check } from 'lucide-react'
 import { Dialog } from './Dialog'
@@ -21,7 +22,8 @@ export function Export({
   })
   const [status, notify] = useState('')
   const { format, lang, redesign } = options
-  const text = generate(preset, design, options)
+  const { gameScreen } = useContent()
+  const text = generate(preset, design, { ...options, gameScreen: gameScreen.id })
   const file = formats[format]
   const prose = file.endsWith('.txt') || file.endsWith('.md')
   function update(change: Partial<Options>) {

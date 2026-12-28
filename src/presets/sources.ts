@@ -17,8 +17,115 @@ const liquidGlass = {
   terms: appleTerms,
 }
 
+const luanti = {
+  name: 'Luanti · Интерфейсы Formspec',
+  docs: 'https://api.luanti.org/formspec/',
+  terms: [
+    {
+      label: 'Luanti · Параметры игры',
+      url: 'https://github.com/luanti-org/luanti/blob/master/builtin/settingtypes.txt',
+    },
+    {
+      label: 'Код Luanti · LGPL 2.1 или новее',
+      url: 'https://github.com/luanti-org/luanti/blob/master/LICENSE.txt',
+    },
+  ],
+}
+
 // A license belongs to a specific implementation or document, not a visual direction.
 export const sources: Partial<Record<string, Source>> = {
+  messenger: {
+    name: 'Telegram · Папки и список чатов',
+    docs: 'https://telegram.org/blog/folders',
+    terms: [
+      {
+        label: 'Код Telegram для Android · GPL 2.0',
+        url: 'https://github.com/TelegramMessenger/Telegram-Android/blob/master/LICENSE',
+      },
+    ],
+  },
+  timeline: {
+    name: 'Immich · Мобильная галерея',
+    docs: 'https://docs.immich.app/features/mobile-app/',
+    terms: [
+      { label: 'Код Immich · AGPL 3.0', url: 'https://github.com/immich-app/immich/blob/main/LICENSE' },
+    ],
+  },
+  transit: {
+    name: 'Transportr · Поиск маршрутов',
+    docs: 'https://transportr.app/',
+    terms: [
+      {
+        label: 'Код Transportr · GPL 3.0 или новее',
+        url: 'https://github.com/grote/Transportr/blob/master/LICENSE',
+      },
+    ],
+  },
+  command: {
+    name: 'OpenRA · Боковая панель команд',
+    docs: 'https://www.openra.net/news/playtest-20140927/',
+    terms: [
+      { label: 'Код OpenRA · GPL 3.0', url: 'https://github.com/OpenRA/OpenRA/blob/bleed/COPYING' },
+    ],
+  },
+  heraldry: {
+    name: 'Battle for Wesnoth · Меню и игровой экран',
+    docs: 'https://wiki.wesnoth.org/WesnothManual',
+    terms: [
+      {
+        label: 'Код Battle for Wesnoth · GPL 2.0 или новее',
+        url: 'https://github.com/wesnoth/wesnoth/blob/master/COPYING',
+      },
+    ],
+  },
+  rally: {
+    name: 'SuperTuxKart · Гоночная аркада',
+    docs: 'https://supertuxkart.net/',
+    terms: [
+      {
+        label: 'Код SuperTuxKart · GPL 3.0 или новее',
+        url: 'https://github.com/supertuxkart/stk-code/blob/master/COPYING',
+      },
+    ],
+  },
+  pixel: luanti,
+  cozy: luanti,
+  primer: {
+    name: 'GitHub Primer · Списки действий',
+    docs: 'https://primer.style/product/components/action-list/',
+    terms: [{ label: 'Код Primer CSS · MIT', url: 'https://github.com/primer/css/blob/main/LICENSE' }],
+  },
+  docusaurus: {
+    name: 'Docusaurus · Навигация по главам',
+    docs: 'https://docusaurus.io/docs/sidebar',
+    terms: [
+      { label: 'Код Docusaurus · MIT', url: 'https://github.com/meta/docusaurus/blob/main/LICENSE' },
+    ],
+  },
+  govuk: {
+    name: 'GOV.UK Design System · Страницы с вопросами',
+    docs: 'https://design-system.service.gov.uk/patterns/question-pages/',
+    terms: [
+      {
+        label: 'Код GOV.UK Frontend · MIT',
+        url: 'https://github.com/alphagov/govuk-frontend/blob/main/LICENSE.txt',
+      },
+      {
+        label: 'Документация GOV.UK · Open Government Licence 3.0',
+        url: 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/',
+      },
+    ],
+  },
+  papermod: {
+    name: 'Hugo PaperMod · Демо и руководство',
+    docs: 'https://adityatelange.github.io/hugo-PaperMod/',
+    terms: [
+      {
+        label: 'Код PaperMod · MIT',
+        url: 'https://github.com/adityatelange/hugo-PaperMod/blob/master/LICENSE',
+      },
+    ],
+  },
   bootstrap: {
     name: 'Bootstrap 5.3',
     docs: 'https://getbootstrap.com/docs/5.3/getting-started/introduction/',

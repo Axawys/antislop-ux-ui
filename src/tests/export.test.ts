@@ -1,3 +1,4 @@
+import { gameScreens } from '../presets/gameScreens'
 import { restoreContent } from '../components/Content'
 import { describe, expect, it } from 'vitest'
 import { palettes, resolveStyleId } from '../presets'
@@ -15,7 +16,7 @@ const options: Options = {
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
     expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length)
-    const counts = { web: 6, desktop: 7, mobile: 5, games: 2 }
+    const counts = { web: 10, desktop: 7, mobile: 8, games: 5 }
     for (const [direction, count] of Object.entries(counts)) {
       expect(presets.filter((p) => p.category === direction)).toHaveLength(count)
     }
@@ -27,6 +28,18 @@ describe('Каталог', () => {
   it('связывает документацию разработчиков с лицензиями конкретных материалов', () => {
     for (const id of [
       'bootstrap',
+      'primer',
+      'docusaurus',
+      'govuk',
+      'papermod',
+      'pixel',
+      'cozy',
+      'messenger',
+      'timeline',
+      'transit',
+      'command',
+      'heraldry',
+      'rally',
       'material',
       'winui',
       'liquid-glass',
@@ -80,11 +93,11 @@ describe('Настройки', () => {
   it('переносит прежний выбор сайта и восстанавливает каждую категорию отдельно', () => {
     const empty = { web: '', desktop: '', mobile: '', games: '' }
     expect(restoreContent('swiss')).toEqual({ ...empty, web: 'swiss' })
-    for (const preset of presets) {
+    for (const preset of presets.filter((p) => p.category !== 'games')) {
       const choice = { ...empty, [preset.category]: preset.id === 'liquid-glass' ? 'maps' : preset.id }
       expect(restoreContent(choice)).toEqual(choice)
     }
-    const selection = { web: 'brutal', desktop: 'industrial', mobile: 'notes', games: 'cozy' }
+    const selection = { web: 'brutal', desktop: 'industrial', mobile: 'notes', games: 'inventory' }
     expect(restoreContent(selection)).toEqual(selection)
     expect(restoreContent({ ...selection, web: 'pixel', games: 'notes' })).toEqual({
       ...selection,
@@ -94,6 +107,36 @@ describe('Настройки', () => {
     for (const invalid of [null, 1, {}, 'bad', ['swiss'], '', { web: ['swiss'] }])
       expect(restoreContent(invalid)).toEqual(empty)
   })
+  it('разделяет игровые экраны и стили и переносит старые сцены', () => {
+    expect(restoreContent({ games: 'pixel' }).games).toBe('pause')
+    expect(restoreContent({ games: 'cozy' }).games).toBe('dialogue')
+    expect(restoreContent({ games: 'unknown' }).games).toBe('')
+    expect(new Set(gameScreens.map((s) => s.id)).size).toBe(gameScreens.length)
+    for (const { id } of gameScreens) expect(restoreContent({ games: id }).games).toBe(id)
+  })
+  it.each(['messenger', 'timeline', 'transit', 'command', 'heraldry', 'rally'])(
+    'сохраняет собственные параметры %s в обеих темах',
+    (id) => {
+      for (const theme of Object.values(palettes)) {
+        const style = theme.find((p) => p.id === id)!
+        const restored = restore(style, {
+          tokens: { size: 18, accent: '#943077', blur: 16 },
+          rules: ['glass', 'unknown'],
+        })
+        expect(restored.tokens).toEqual({ ...style.tokens, size: 18, accent: '#943077' })
+        expect(restored.rules).toEqual(['glass'])
+        expect(restoreContent({ [style.category]: id })[style.category]).toBe(
+          style.category === 'games' ? '' : id,
+        )
+        for (const lang of ['ru', 'en'] as const) {
+          const text = generate(style, restored, { ...options, lang })
+          expect(text).toContain('#943077')
+          expect(text).toContain(style.guide[lang].layout)
+          expect(text).not.toMatch(/Набережная|Чашки|Площадь Мира|Лесной ручей|Лесные тропы/)
+        }
+      }
+    },
+  )
   it('восстанавливает афишу и передаёт настройки Bootstrap в обе версии промпта', () => {
     expect(restoreContent({ web: 'bootstrap' }).web).toBe('bootstrap')
     const preset = presets.find((p) => p.id === 'bootstrap')!
@@ -189,6 +232,39 @@ describe('Настройки', () => {
   })
 })
 describe('Экспорт', () => {
+  it.each(gameScreens)(
+    'добавляет правила экрана «$description» только в игровые инструкции',
+    (screen) => {
+      for (const lang of ['ru', 'en'] as const) {
+        for (const format of ['Готовый промпт', 'DESIGN.md'] as const) {
+          for (const p of presets.filter(
+            (preset) => preset.category === 'games' || preset.id === 'primer',
+          )) {
+            const result = generate(p, p, { ...options, format, lang, gameScreen: screen.id })
+            expect(result.includes(screen[lang])).toBe(p.category === 'games')
+            expect(result).not.toMatch(/Лесные тропы|Рен|Старый мост/)
+            if (lang === 'en') expect(result).not.toMatch(/[а-яё]/i)
+          }
+        }
+      }
+    },
+  )
+  it.each(['primer', 'docusaurus', 'govuk', 'papermod'])(
+    'передаёт настройки %s без данных примера',
+    (id) => {
+      for (const palette of Object.values(palettes)) {
+        const p = palette.find((preset) => preset.id === id)!
+        const design = restore(p, { tokens: { size: 17, accent: '#09488f', blur: 16 } })
+        expect(design.tokens).toEqual({ ...p.tokens, size: 17, accent: '#09488f' })
+        for (const lang of ['ru', 'en'] as const) {
+          const result = generate(p, design, { ...options, lang })
+          expect(result).toContain('#09488f')
+          expect(result).toContain('17px')
+          expect(result).not.toMatch(/библиотек|Задачи|Полкадра|GPX/i)
+        }
+      }
+    },
+  )
   it.each(presets)('$name · использует единую палитру и инструкции на двух языках', (p) => {
     const design: Design = { tokens: { ...p.tokens, accent: '#125a6f', pad: 19 }, rules: [] }
     const css = generate(p, design, { ...options, format: 'CSS Variables' })

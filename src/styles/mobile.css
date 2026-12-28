@@ -1,0 +1,414 @@
+.phone:is(.messenger, .viewer, .timeline, .transit) {
+  overflow-wrap: anywhere;
+  & h1 {
+    font-size: 1.55em;
+    line-height: 1.2;
+  }
+  & footer {
+    align-items: center;
+  }
+  & [aria-pressed='true'] {
+    font-weight: 650;
+  }
+  & input {
+    min-height: 44px;
+  }
+}
+.phone.messenger {
+  & h1 {
+    font-size: 1.34em;
+  }
+  & section {
+    min-width: 0;
+  }
+  & .folders {
+    flex-wrap: wrap;
+    gap: 0 var(--g);
+  }
+  & .folders button {
+    border-radius: 0;
+    font-size: 0.94em;
+    border-bottom: 3px solid transparent;
+  }
+  & .folders [aria-pressed='true'] {
+    border-bottom-color: currentColor;
+  }
+  & .chatRow {
+    width: 100%;
+    text-align: left;
+    gap: var(--g);
+  }
+  & .chatRow:hover {
+    background: var(--secondary);
+    color: var(--text);
+  }
+  & .chatRow :is(img, .initial) {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex: none;
+  }
+  & .initial {
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  & .chatRow:nth-child(3n) .initial {
+    background: var(--muted);
+    color: var(--bg);
+  }
+  & .summary {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-width: 0;
+    gap: 0.22em 0.55em;
+    align-items: center;
+    border-bottom: var(--edge);
+    padding: calc(0.54 * var(--g) + 0.36em) 0;
+  }
+  & .summary :is(b, span) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  & .summary span {
+    font-size: 0.94em;
+    color: var(--muted);
+  }
+  & .summary small {
+    font-size: 0.78em;
+    justify-self: end;
+  }
+  & .unread {
+    background: var(--accent);
+    color: var(--on-accent);
+    min-width: 1.7em;
+    line-height: 1.7em;
+    text-align: center;
+    border-radius: 1em;
+  }
+  & .messages {
+    flex: 1;
+    overflow: auto;
+    min-height: 12em;
+    padding-block: var(--g);
+  }
+  & .messages p {
+    max-width: 84%;
+    width: fit-content;
+    padding: 0.6em 0.8em;
+    border: var(--edge);
+    background: var(--panel);
+    border-radius: var(--radius) var(--radius) var(--radius) 0;
+  }
+  & .messages .mine {
+    align-self: flex-end;
+    background: var(--secondary);
+    border-radius: var(--radius) var(--radius) 0 var(--radius);
+  }
+  & form button {
+    padding: 0.6em;
+  }
+  & input {
+    color: var(--text);
+  }
+}
+.phone.conversationView {
+  height: 100%;
+}
+.phone.timeline {
+  & section h2 {
+    font-size: 1em;
+    letter-spacing: var(--tracking);
+    margin-bottom: calc(var(--g) * 0.65);
+  }
+  & .prints {
+    display: grid;
+    gap: max(2px, calc(var(--g) * 0.25));
+  }
+  & .prints button {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.4;
+    background: var(--secondary);
+  }
+  & .prints img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  & .prints svg {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    color: var(--text);
+    background: var(--surface);
+    padding: 3px;
+    box-sizing: content-box;
+    border-radius: 50%;
+  }
+  & footer [aria-pressed='true'] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+.phone.viewer {
+  & figure {
+    position: relative;
+    min-height: 18em;
+  }
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  & h1 {
+    font-size: 1.2em;
+    text-align: center;
+  }
+}
+.phone.transit {
+  & header {
+    flex-wrap: wrap;
+  }
+  & header button {
+    font-size: 0.9em;
+  }
+  & .stationPair {
+    padding: 0.7em 1em;
+  }
+  & .stationPair div {
+    flex: 1;
+    min-width: 0;
+  }
+  & .stationPair b {
+    display: block;
+    position: relative;
+    padding: 0.45em 0 0.45em 1.6em;
+  }
+  & .stationPair b:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 6px);
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+  }
+  & .stationPair b:first-child:before {
+    background: var(--text);
+  }
+  & .stationPair b:first-child:after {
+    content: '';
+    position: absolute;
+    top: calc(50% + 6px);
+    left: 5px;
+    height: calc(100% - 12px);
+    border-left: 2px dotted var(--text);
+  }
+  & .tripMap {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+  & h2 {
+    font-size: 1.1em;
+    margin-block: 0.6em 0.15em;
+    line-height: 1.25;
+  }
+  & .trips {
+    padding: 0;
+  }
+  & .trips > div + div {
+    border-top: var(--edge);
+  }
+  & .currentTrip {
+    background: var(--secondary);
+    box-shadow: inset 4px 0 var(--accent);
+  }
+  & .trips .row {
+    padding: 0.4em 0.5em 0.4em 0.8em;
+    gap: 0.15em;
+  }
+  & .trips .grow {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  & .trips b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.28em;
+    width: 3.85em;
+    border-radius: var(--radius);
+  }
+  & time {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  & .trips [aria-expanded='true'] > svg {
+    transform: rotate(180deg);
+  }
+  & ol {
+    list-style: none;
+    padding: 0 1em 1em;
+    margin: 0;
+  }
+  & li {
+    padding-left: 1.4em;
+    position: relative;
+    line-height: 1.8;
+  }
+  & li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    position: absolute;
+    background: var(--accent);
+    border-radius: 50%;
+    left: 0;
+    top: calc(50% - 4px);
+  }
+  & li:not(:last-child)::after {
+    content: '';
+    height: 100%;
+    position: absolute;
+    border-left: 2px solid var(--accent);
+    top: 50%;
+    left: 3px;
+  }
+}
+[data-style='messenger'] .phone {
+  & > header,
+  & > h1:first-child {
+    margin: calc(-1 * var(--space)) calc(-1 * var(--space)) 0;
+    padding: var(--g) var(--space);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--lift);
+    & :is(button, small) {
+      color: inherit;
+    }
+    & :focus-visible {
+      outline-color: var(--on-accent);
+    }
+  }
+  & h1 {
+    font-size: 1.4em;
+  }
+  &.messenger:not(.conversationView) header {
+    padding-bottom: 0;
+  }
+  & .folders {
+    justify-content: space-around;
+  }
+  & .item {
+    border-radius: 0;
+    border-bottom: var(--edge);
+    padding-inline: 0;
+  }
+  & .item.panel {
+    background: none;
+    border-inline: none;
+    border-top: none;
+    box-shadow: none;
+  }
+  & .stack:has(.item) {
+    gap: 0;
+  }
+  & footer button {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  & .action {
+    border-radius: 2em;
+  }
+}
+[data-style='timeline'] .phone {
+  & h1 {
+    font-size: 1.7em;
+  }
+  & .item {
+    border: none;
+    background: var(--panel);
+    padding: var(--g);
+  }
+  & footer {
+    padding-block: var(--g);
+    background: var(--panel);
+    border-radius: var(--radius);
+    box-shadow: var(--lift);
+  }
+  & footer button {
+    padding: 0.25em 0.6em;
+  }
+  & footer :is(.accent, [aria-pressed='true']) {
+    background: var(--secondary);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  & .prints {
+    margin-inline: calc(-0.72 * var(--space));
+  }
+  & .prints button:hover {
+    box-shadow: 0 0 0 var(--stroke) var(--accent);
+  }
+}
+[data-style='transit'] .phone {
+  font-variant-numeric: tabular-nums;
+  & header,
+  & > h1:first-child {
+    padding-bottom: 0.5em;
+    border-bottom: 3px solid var(--accent);
+  }
+  & h1 {
+    font-size: 1.65em;
+  }
+  & .item {
+    border-radius: 0;
+    border-left: 4px solid var(--accent);
+    background: var(--panel);
+  }
+  & .stack:has(.item) {
+    gap: 2px;
+  }
+  & .item[aria-pressed='true'] {
+    background: var(--secondary);
+  }
+  & time,
+  & .summary small,
+  & .daily b {
+    font-family: var(--mono);
+  }
+  & footer {
+    background: var(--panel);
+    padding-block: 0.65em;
+    border: var(--edge);
+  }
+  & footer button {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+[data-style='reader'] .messenger .summary {
+  padding-block: 0.62em;
+}
+.phone.messenger .chatRow:focus-visible {
+  outline-offset: -2px;
+}
+.phone.transit .trips button:focus-visible {
+  outline-offset: -2px;
+}

@@ -234,10 +234,6 @@
   transform: none;
   box-shadow: inset 0 0 0 2px currentColor;
 }
-.game button[aria-pressed='true'] {
-  color: var(--accent);
-  outline: 2px solid currentColor;
-}
 @media (prefers-reduced-motion: reduce) {
   .screen {
     --motion: 0px !important;
@@ -255,13 +251,6 @@
 [data-style='cozy'] .game {
   background: var(--bg) url('../assets/art-2.webp') center / cover no-repeat;
 }
-[data-style='pixel'] .cozy section {
-  line-height: 1.6;
-}
-[data-style='cozy'] .pixel section {
-  box-shadow: var(--lift);
-}
-
 /* Shared applications use the active style's controls and surface hierarchy. */
 .screen:not([data-style='retro']) .old {
   & button,

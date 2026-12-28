@@ -224,7 +224,7 @@
   height: 16px;
 }
 .phones {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 .phones .picture {
   aspect-ratio: 390/844;
@@ -245,7 +245,7 @@
 }
 
 @media (min-width: 1600px) {
-  .grid:not(.web, .phones) {
+  .grid:not(.web, .phones, .games) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
