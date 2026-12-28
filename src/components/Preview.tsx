@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { contrast, variables, type Tokens } from '../tokens'
 import type { Preset } from '../presets/model'
 import css from '../styles/demo.css?inline'
+import type { Example } from './Content'
 import { useGamepad } from '../hooks/gamepad'
 
 export const Preview = memo(function Preview({
@@ -14,7 +15,7 @@ export const Preview = memo(function Preview({
   zoom = false,
 }: {
   preset: Preset
-  example: Preset
+  example: Example
   tokens: Tokens
   thumbnail?: boolean
   compact?: boolean
@@ -38,6 +39,9 @@ export const Preview = memo(function Preview({
   }, [width, height, thumbnail, zoom])
   useGamepad(shadow, !thumbnail && preset.category === 'games')
   const colors = {
+    '--mono': 'var(--body)',
+    '--success': 'var(--accent)',
+    '--danger': 'var(--text)',
     ...variables(tokens, preset.active),
     '--on-accent': contrast(String(tokens.accent), '#ffffff') >= 4.5 ? '#ffffff' : '#101010',
   }
@@ -49,6 +53,7 @@ export const Preview = memo(function Preview({
           <>
             <style>{css}</style>
             <div
+              key={example.id}
               data-style={preset.id}
               className={
                 'screen' +
@@ -59,7 +64,7 @@ export const Preview = memo(function Preview({
               style={{ ...colors, width, height }}
             >
               <Suspense fallback={null}>
-                <Demo compact={compact} />
+                <Demo compact={compact} styleId={preset.id} />
               </Suspense>
             </div>
           </>,

@@ -1,4 +1,4 @@
-import { restoreContent } from '../components/SiteContent'
+import { restoreContent } from '../components/Content'
 import { describe, expect, it } from 'vitest'
 import { palettes } from '../presets'
 import { restore } from '../hooks/storage'
@@ -50,10 +50,22 @@ describe('Настройки', () => {
     expect(restored.rules).toEqual(['glass'])
     expect(restore(p, null)).toEqual({ tokens: p.tokens, rules: p.rules })
   })
-  it('восстанавливает только содержание сайтов, иначе оставляет свои примеры', () => {
-    for (const preset of presets)
-      expect(restoreContent(preset.id)).toBe(preset.category === 'web' ? preset.id : '')
-    for (const invalid of [null, 1, {}, 'bad', ['swiss'], '']) expect(restoreContent(invalid)).toBe('')
+  it('переносит прежний выбор сайта и восстанавливает каждую категорию отдельно', () => {
+    const empty = { web: '', desktop: '', mobile: '', games: '' }
+    expect(restoreContent('swiss')).toEqual({ ...empty, web: 'swiss' })
+    for (const preset of presets) {
+      const choice = { ...empty, [preset.category]: preset.id }
+      expect(restoreContent(choice)).toEqual(choice)
+    }
+    const selection = { web: 'brutal', desktop: 'industrial', mobile: 'notes', games: 'cozy' }
+    expect(restoreContent(selection)).toEqual(selection)
+    expect(restoreContent({ ...selection, web: 'pixel', games: 'notes' })).toEqual({
+      ...selection,
+      web: '',
+      games: '',
+    })
+    for (const invalid of [null, 1, {}, 'bad', ['swiss'], '', { web: ['swiss'] }])
+      expect(restoreContent(invalid)).toEqual(empty)
   })
   it('исключает конфликты с выбранными эффектами', () => {
     const t = { ...presets[0].tokens, shadow: 20, opacity: 50, motion: 10 }

@@ -1,6 +1,7 @@
+import { useContent } from '../components/Content'
 import { Site } from './Site'
 import { useState } from 'react'
-import { ArrowUpRight, ArrowLeft } from 'lucide-react'
+import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { red, lake, photo, vase } from './photos'
 const stories = [
   [
@@ -33,12 +34,34 @@ const stories = [
   ],
 ]
 export default function Editorial() {
+  const { showPage } = useContent()
   const [index, set] = useState(0)
-  const [read, open] = useState(false)
   const [topic, title, author, image, story] = stories[index]
   return (
     <Site
       brand="Forma"
+      detail={{
+        title,
+        label: topic + ' · ' + author,
+        body: (
+          <>
+            <p>{story}</p>
+            <p>
+              {
+                [
+                  'На закате тень замыкает петлю на земле. В этот момент у работы появляется второй контур, который исчезает через несколько минут.',
+                  'К вечеру полоска света доходит до дальней скамьи. В жаркие дни здесь собираются соседи с книгами и холодным чаем.',
+                  'После обжига на сгибах проступают тёмные точки. Мастер оставляет поверхность без глазури, чтобы рельеф можно было почувствовать ладонью.',
+                  'К середине пути лес расступается. Отсюда хорошо видна узкая пристань, где утром мы оставили лодку.',
+                ][index]
+              }
+            </p>
+            <button className="cta" onClick={() => set((index + 1) % stories.length)}>
+              Следующая статья <ArrowRight size={18} />
+            </button>
+          </>
+        ),
+      }}
       meta={
         <>
           <small>№ 08 / 2026</small>
@@ -52,7 +75,6 @@ export default function Editorial() {
               key={name}
               onClick={() => {
                 set(i)
-                open(false)
               }}
               className={index === i ? 'active' : ''}
             >
@@ -64,20 +86,10 @@ export default function Editorial() {
       media={<img alt={title} src={image} />}
     >
       <b className="rubric">{topic}</b>
-      <h1>{title}</h1>
+      <h1 tabIndex={-1}>{title}</h1>
       <small>{author} · 3 мин</small>
-      {read && <p>{story}</p>}
-      <button className="cta" onClick={() => open(!read)}>
-        {read ? (
-          <>
-            <ArrowLeft />К обзору
-          </>
-        ) : (
-          <>
-            Читать
-            <ArrowUpRight size={20} />
-          </>
-        )}
+      <button className="cta" onClick={() => showPage(true)}>
+        Читать <ArrowUpRight size={20} />
       </button>
     </Site>
   )

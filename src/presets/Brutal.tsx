@@ -1,11 +1,38 @@
+import { red, lake } from './photos'
+import { useContent } from '../components/Content'
 import { Site } from './Site'
 import { useState } from 'react'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 export default function Brutal() {
+  const { showPage } = useContent()
   const [page, set] = useState(0)
+  const [work, changeWork] = useState(0)
   const [shape, flip] = useState(false)
   return (
     <Site
+      detail={{
+        title: work ? 'Берег' : 'Кадр',
+        label: work ? '02 / 02 · Упаковка' : '01 / 02 · Айдентика',
+        image: <img src={work ? lake : red} alt={work ? 'Горное озеро' : 'Красная петля'} />,
+        body: (
+          <>
+            <p>
+              {work
+                ? 'Серия этикеток для минеральной воды «Берег». Цвет каждой этикетки повторяет оттенок озера в разное время суток.'
+                : 'Айдентика кинофестиваля «Кадр». Красная петля связывает афиши, билеты и заставки перед сеансами.'}
+            </p>
+            <dl>
+              <dt>Год</dt>
+              <dd>{work ? '2025' : '2026'}</dd>
+              <dt>Команда</dt>
+              <dd>BOLD Studio</dd>
+            </dl>
+            <button className="cta" onClick={() => changeWork(1 - work)}>
+              Следующая работа <ArrowUpRight size={18} />
+            </button>
+          </>
+        ),
+      }}
       brand={
         <>
           BOLD<span style={{ color: 'var(--secondary)' }}>.</span>
@@ -13,9 +40,9 @@ export default function Brutal() {
       }
       nav={
         <>
-          <button onClick={() => set(1)}>Работы</button>
-          <button onClick={() => set(2)}>О нас</button>
-          <button onClick={() => set(3)}>
+          <button onClick={() => showPage(true)}>Работы</button>
+          <button onClick={() => set(1)}>О нас</button>
+          <button onClick={() => set(2)}>
             Контакты <ArrowUpRight size={18} />
           </button>
         </>
@@ -59,18 +86,17 @@ export default function Brutal() {
         </button>
       }
     >
-      <h1>{['BOLD STUDIO', 'НАШИ РАБОТЫ', 'О НАС', 'СВЯЗЬ'][page]}</h1>
+      <h1 tabIndex={-1}>{['BOLD STUDIO', 'О НАС', 'СВЯЗЬ'][page]}</h1>
       <p>
         {
           [
             'Брендинг, дизайн и digital.',
-            'Айдентика кинофестиваля «Кадр».',
             'Мы студия из трёх дизайнеров. Работаем в Казани.',
             'hello@bold.example',
           ][page]
         }
       </p>
-      <button className="cta" onClick={() => set(page ? 0 : 1)}>
+      <button className="cta" onClick={() => (page ? set(0) : showPage(true))}>
         {page ? (
           <>
             <ArrowLeft />

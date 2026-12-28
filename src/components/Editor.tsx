@@ -1,4 +1,4 @@
-import { ContentPicker, useExample } from './SiteContent'
+import { ContentPicker, useExample } from './Content'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -175,7 +175,7 @@ export function Editor({ preset }: { preset: Preset }) {
             >
               {full ? <Minimize /> : <Maximize />}
             </button>
-            {preset.category === 'web' && <ContentPicker />}
+            <ContentPicker direction={preset.category} />
           </div>
           <div className={s.canvas}>
             <Preview preset={preset} example={example} tokens={tokens} compact={compact} zoom={zoom} />

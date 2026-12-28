@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Heart, Coins, Pause } from 'lucide-react'
-import land from '../assets/art-1.webp'
-export default function Pixel() {
-  const [menu, set] = useState('pause')
+export default function Pixel({ onMenu }: { onMenu?: () => void }) {
+  const [menu, set] = useState(onMenu ? '' : 'pause')
   const [x, move] = useState(0)
   return (
     <main
@@ -15,7 +14,7 @@ export default function Pixel() {
       }}
     >
       <style>{`
-.pixel{background:var(--bg) url(${land}) center/cover no-repeat;image-rendering:pixelated;position:relative}
+.pixel{position:relative}
 .pixel header{padding:var(--g);background:var(--panel);border:var(--edge);border-radius:var(--radius)}
 .pixel section{margin:auto;min-width:40%;text-align:center;box-shadow:var(--shadow) var(--shadow) var(--bg);color:var(--text)}.pixel p{color:var(--muted)}
 .pixel h1{font-size:2em;color:var(--accent);line-height:1.5}
@@ -24,6 +23,7 @@ export default function Pixel() {
 .pixel footer{margin-top:auto;z-index:1}
 `}</style>
       <header className="row">
+        {onMenu && <button onClick={onMenu}>Меню</button>}
         <div className="row grow">
           {[1, 2, 3].map((i) => (
             <Heart key={i} style={{ color: 'var(--danger)' }} fill="currentColor" />

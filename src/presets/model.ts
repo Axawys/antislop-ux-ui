@@ -30,7 +30,7 @@ export type Preset = {
   active: Key[]
   rules: Rule[]
   guide: Record<Language, Guide>
-  Preview: ComponentType<{ compact: boolean }>
+  Preview: ComponentType<{ compact: boolean; styleId: string; onMenu?: () => void }>
 }
 export type Design = { tokens: Tokens; rules: Rule[] }
 type Palette = Pick<Tokens, 'bg' | 'surface' | 'secondary' | 'text' | 'muted' | 'accent' | 'line'> &

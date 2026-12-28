@@ -78,6 +78,31 @@
   border-bottom: 1px solid var(--line);
   margin: 0 0 28px;
 }
+.picker,
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.picker {
+  gap: 6px 16px;
+}
+.pages button {
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 5px;
+  font-weight: 550;
+}
+.pages button[aria-pressed='true'] {
+  background: var(--subtle);
+  color: var(--accent);
+}
+.pages button:hover {
+  background: var(--hover);
+}
 .content {
   display: flex;
   align-items: center;
@@ -92,7 +117,7 @@
   color: var(--text);
   padding: 7px;
 }
-@media (max-width: 1330px) {
+@media (max-width: 1510px) {
   .filters {
     border: 0;
     gap: 10px;
@@ -104,6 +129,22 @@
   }
   .content {
     padding: 0;
+  }
+}
+@media (max-width: 560px) {
+  .picker:has(.pages) {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .picker:has(.pages) .content span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+  }
+  .pages {
+    gap: 3px;
+    font-size: 12px;
   }
 }
 @media (max-width: 410px) {

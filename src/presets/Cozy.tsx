@@ -1,20 +1,19 @@
 import { useState } from 'react'
 import { Backpack, Leaf, KeyRound, Apple } from 'lucide-react'
-import forest from '../assets/art-2.webp'
-export default function Cozy() {
+export default function Cozy({ onMenu }: { onMenu?: () => void }) {
   const [bag, show] = useState(false)
   const [reward, take] = useState(false)
   const [ask, reply] = useState(false)
   return (
     <main className="game cozy">
       <style>{`
-.cozy{background:var(--bg) url(${forest}) center/cover no-repeat}
 .cozy header{align-self:flex-end}.cozy header button{background:var(--bg)}
 .cozy section{margin-top:auto;align-self:center;width:92%}
 .cozy section button{background:var(--secondary)}
 .cozy h2{color:var(--accent)}
 `}</style>
-      <header>
+      <header className="row">
+        {onMenu && <button onClick={onMenu}>Меню</button>}
         <button onClick={() => show(!bag)}>
           <Backpack />
           {bag ? 'К разговору' : 'Сумка · ' + (reward ? 2 : 1)}

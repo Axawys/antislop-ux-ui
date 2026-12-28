@@ -1,4 +1,4 @@
-import { SiteContent } from './components/SiteContent'
+import { ContentProvider } from './components/Content'
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { palettes } from './presets'
@@ -23,7 +23,7 @@ export default function App() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
   const presets = dark ? palettes.dark : palettes.light
-  const preset = presets.find((p) => p.id === page)
+  const preset = presets.find((p) => p.id === page || (p.category === 'web' && page === p.id + '/2'))
   return (
     <>
       <header className={s.bar}>
@@ -59,12 +59,12 @@ export default function App() {
         </div>
       </header>
       {themeError && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
-      <SiteContent>
+      <ContentProvider preset={preset} detail={page.endsWith('/2')}>
         <div hidden={!!preset}>
           <Gallery presets={presets} />
         </div>
         {preset && <Editor key={preset.storageKey} preset={preset} />}
-      </SiteContent>
+      </ContentProvider>
     </>
   )
 }

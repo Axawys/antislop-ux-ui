@@ -65,7 +65,7 @@
   font-size: 14px;
   color: var(--muted);
 }
-.previewTools label {
+.previewTools > section {
   order: -1;
   padding: 0;
 }
@@ -85,6 +85,9 @@
 }
 .previewTools button:hover {
   background: var(--hover);
+}
+.previewTools > section label {
+  padding: 0;
 }
 .previewTools > button:first-child {
   margin-left: auto;
@@ -430,8 +433,8 @@
   }
 }
 
-@media (max-width: 1100px) {
-  .previewTools label {
+@media (max-width: 1230px) {
+  .previewTools > section {
     order: 1;
     width: 100%;
     justify-content: center;

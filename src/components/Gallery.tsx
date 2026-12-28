@@ -1,14 +1,13 @@
-import { ContentPicker, useExample } from './SiteContent'
+import { ContentPicker, useExample, useContent, type Category } from './Content'
 import { memo, useEffect, useRef, useState } from 'react'
 import { Gamepad2, Globe, LayoutGrid, Monitor, Smartphone } from 'lucide-react'
-import type { Direction, Preset } from '../presets/model'
+import type { Preset } from '../presets/model'
 import { labels } from '../locale'
 import { Preview } from './Preview'
 import s from '../styles/app.module.css'
 const { directions } = labels
 const categories = { all: labels.all, ...directions }
 const icons = { all: LayoutGrid, web: Globe, desktop: Monitor, mobile: Smartphone, games: Gamepad2 }
-type Category = Direction | 'all'
 const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
   const Icon = icons[preset.category]
   const example = useExample(preset)
@@ -41,7 +40,7 @@ const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
   )
 })
 export function Gallery({ presets }: { presets: Preset[] }) {
-  const [category, setCategory] = useState<Category>('all')
+  const { category, setCategory, second } = useContent()
   const visible = category === 'all' ? presets : presets.filter((p) => p.category === category)
   return (
     <main className={s.gallery}>
@@ -58,14 +57,14 @@ export function Gallery({ presets }: { presets: Preset[] }) {
             )
           })}
         </nav>
-        {(category === 'web' || category === 'all') && <ContentPicker />}
+        {category !== 'all' && <ContentPicker direction={category} />}
       </div>
       <div
         className={s.grid + ' ' + (category === 'mobile' ? s.phones : category === 'web' ? s.web : '')}
       >
         {visible.map((p) => (
           <article key={p.id} className={s.card}>
-            <a href={'#' + p.id}>
+            <a href={'#' + p.id + (category === 'web' && second ? '/2' : '')}>
               <Thumbnail preset={p} />
             </a>
           </article>

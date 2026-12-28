@@ -230,13 +230,316 @@
   border: var(--edge);
   background: var(--secondary);
 }
+.game button:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
 .game button[aria-pressed='true'] {
   color: var(--accent);
   outline: 2px solid currentColor;
 }
 @media (prefers-reduced-motion: reduce) {
+  .screen {
+    --motion: 0px !important;
+  }
   * {
     transition: none !important;
     animation: none !important;
   }
+}
+
+[data-style='pixel'] .game {
+  background: var(--bg) url('../assets/art-1.webp') center / cover no-repeat;
+  image-rendering: pixelated;
+}
+[data-style='cozy'] .game {
+  background: var(--bg) url('../assets/art-2.webp') center / cover no-repeat;
+}
+[data-style='pixel'] .cozy section {
+  line-height: 1.6;
+}
+[data-style='cozy'] .pixel section {
+  box-shadow: var(--lift);
+}
+
+/* Shared applications use the active style's controls and surface hierarchy. */
+.screen:not([data-style='retro']) .old {
+  & button,
+  & textarea {
+    border: var(--edge);
+    background: var(--bg);
+  }
+  & section {
+    box-shadow: var(--lift);
+    padding: var(--g);
+    gap: var(--g);
+  }
+  & header {
+    background: transparent;
+    color: var(--text);
+  }
+  & textarea {
+    border-radius: var(--radius);
+  }
+}
+[data-style='retro'] :is(.files, .ops, .studio, .calendar, .library) {
+  --bevel: var(--stroke) solid;
+  background: var(--panel);
+  border: var(--bevel);
+  border-color: white var(--line) var(--line) white;
+  & header {
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 0.5em;
+    gap: 0.55em;
+  }
+  & header :is(svg, small, .muted) {
+    color: inherit;
+  }
+  & :is(.path, header button) {
+    background: var(--surface);
+    color: var(--text);
+  }
+  & :is(.panel, .family, .content, .agenda, header button, aside button, nav button) {
+    border: var(--bevel);
+    border-color: white var(--line) var(--line) white;
+  }
+  & :is(button:active, .chosen, .selected, [aria-pressed='true'], .path, article) {
+    border-color: var(--line) white white var(--line);
+  }
+  & :is(button:focus-visible, input:focus-visible) {
+    outline: 2px dotted currentColor;
+    outline-offset: -4px;
+  }
+  & .families {
+    gap: 6px;
+  }
+  & .action {
+    padding: 0.3em 0.6em;
+  }
+}
+[data-style='industrial'] :is(.files, .studio, .old, .calendar, .library) {
+  font-variant-numeric: tabular-nums;
+  & header {
+    border-bottom: var(--edge);
+    background: var(--secondary);
+  }
+  & header b,
+  & .time,
+  & .date,
+  & small {
+    font-family: var(--mono);
+  }
+  & :is(.family, .panel, .path, .content) {
+    border: var(--edge);
+  }
+  & :is(.chosen, .selected, [aria-pressed='true']) {
+    box-shadow: inset 3px 0 var(--accent);
+    background: var(--bg);
+    color: var(--accent);
+  }
+}
+[data-style='studio'] :is(.files, .ops, .old, .calendar, .library) {
+  & header {
+    background: var(--surface);
+    border-bottom: var(--edge);
+    padding: 0.55em var(--space);
+  }
+  & button {
+    font-size: 0.95em;
+  }
+  & :is(.list, .node, .family) {
+    padding: 0.5em 0.7em;
+  }
+  & .plot {
+    background: var(--bg);
+  }
+  & .agenda {
+    padding: 0;
+  }
+  & :is(.family, .metric button) {
+    background: var(--secondary);
+  }
+}
+[data-style='material'] :is(.files, .ops, .studio, .old, .library) {
+  & :is(.path, nav button, .chosen) {
+    border-radius: calc(2 * var(--radius));
+  }
+  & .chosen,
+  & nav button[aria-pressed='true'] {
+    background: var(--secondary);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 var(--stroke) var(--accent);
+  }
+  & .family,
+  & .metric button {
+    background: var(--secondary);
+    border-color: transparent;
+  }
+  & .metric button[aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  & .metric button[aria-pressed='true'] small {
+    color: inherit;
+  }
+  & .plot {
+    background: var(--surface);
+  }
+  & .list {
+    border-radius: 0;
+  }
+}
+[data-style='winui'] :is(.files, .ops, .studio, .old, .calendar) {
+  & :is(.chosen, .selected, .metric button[aria-pressed='true']) {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: inset 4px 0 var(--accent);
+  }
+  & :is(.path, textarea:focus) {
+    border-bottom-color: var(--accent);
+  }
+  & .plot {
+    background: var(--surface);
+  }
+}
+[data-style='native'] :is(.ops, .studio, .old, .calendar, .library) {
+  & header {
+    background: var(--secondary);
+    padding: 0.6em var(--space);
+    border-bottom: var(--edge);
+  }
+  & :is(.family, .metric button) {
+    background: var(--surface);
+  }
+  & :is(.selected, nav button[aria-pressed='true'], .metric button[aria-pressed='true']) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  & .metric button[aria-pressed='true'] small {
+    color: inherit;
+  }
+}
+.screen .files :is(article, aside),
+.screen .studio section {
+  min-width: 0;
+}
+.screen .files :is(aside button, .list span, .grid span) {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.screen .studio aside {
+  padding-inline: 4px;
+  align-items: center;
+}
+.screen .studio section h2 {
+  font-size: 1.35em;
+}
+.screen .library .family {
+  min-height: 84px;
+}
+.screen .calendar .agenda {
+  grid-template-rows: auto repeat(8, minmax(2.35em, 1fr));
+}
+.screen .calendar .cell button {
+  padding: 0.2em 0.4em;
+}
+
+[data-style='notes'] .phone {
+  & .item {
+    box-shadow: none;
+    border: 0;
+    border-bottom: var(--edge);
+    border-radius: 0;
+  }
+  & .item.panel {
+    padding: 14px;
+    border-radius: var(--radius);
+  }
+  & .stack:has(.item) {
+    gap: 0;
+    background: var(--panel);
+    border-radius: var(--radius);
+    flex: 0 auto;
+  }
+  & .stack .item {
+    border-radius: 0;
+  }
+  & footer .accent {
+    color: var(--text);
+    font-weight: 600;
+  }
+  & footer .accent svg {
+    color: var(--accent);
+  }
+  & .action {
+    background: var(--panel);
+    color: var(--text);
+  }
+}
+[data-style='tasks'] .phone {
+  & footer {
+    border: 0;
+    background: var(--secondary);
+    padding: 10px 0;
+    border-radius: var(--radius);
+  }
+  & footer .accent svg {
+    background: var(--surface);
+    width: 56px;
+    border-radius: var(--radius);
+  }
+  & label input {
+    border-radius: calc(2 * var(--radius));
+  }
+  & .item[aria-pressed='true'] {
+    background: var(--secondary);
+  }
+}
+[data-style='habits'] .phone {
+  & > h1 {
+    text-align: center;
+  }
+  & .item {
+    padding: 14px;
+  }
+  & .panel {
+    border-color: transparent;
+  }
+  & footer {
+    border: none;
+  }
+  & footer .accent {
+    background: var(--secondary);
+    padding: 0.45em 0.9em;
+  }
+}
+[data-style='reader'] .phone {
+  & > h1 {
+    border-block: var(--edge);
+    text-align: center;
+    font-weight: 400;
+    padding: 0.35em 0;
+  }
+  & .panel {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  & .item {
+    border: 0;
+    border-bottom: var(--edge);
+    padding: 0.55em 0;
+  }
+  & .item b {
+    font-weight: 400;
+    font-size: 1.2em;
+  }
+  & footer button {
+    font-size: 0.85em;
+  }
+}
+
+.phone .panel > .item:not(.panel) {
+  border-radius: 0;
 }

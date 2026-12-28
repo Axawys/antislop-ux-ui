@@ -316,3 +316,72 @@
     rotate: none !important;
   }
 }
+
+.site .detail dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35em var(--g);
+  border-top: var(--edge);
+  width: 100%;
+  padding-top: 0.6em;
+}
+.site .detail dt {
+  color: var(--muted);
+}
+.site .detail dd {
+  margin: 0;
+  text-align: right;
+}
+.screen .site article.detail {
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: var(--space);
+}
+.screen .site .detail section {
+  justify-content: center;
+  padding: 0;
+  gap: calc(0.75 * var(--g));
+}
+.screen .site .detail h1 {
+  font-size: 2.55em;
+  max-width: none;
+}
+.screen .site .detail p {
+  font-size: 1em;
+  line-height: 1.45;
+}
+.screen .site .detail .rubric {
+  letter-spacing: 0.07em;
+}
+[data-style='editorial'] .site article.detail {
+  grid-template-columns: 32% minmax(0, 1fr);
+}
+[data-style='editorial'] .site .detail section {
+  gap: calc(0.5 * var(--g));
+}
+[data-style='japanese'] .site article.detail {
+  grid-template-columns: 1.15fr 1fr;
+}
+[data-style='japanese'] .site .detail figure {
+  grid-column: 2;
+}
+[data-style='japanese'] .site .detail img {
+  object-position: 40% 75%;
+  object-fit: cover;
+}
+[data-style='brutal'] .site .detail h1 {
+  font-size: 4em;
+}
+@container (max-width:600px) {
+  .screen[data-style] .site article.detail {
+    grid-template-columns: 1fr;
+  }
+  .screen[data-style] .site .detail figure {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 210px;
+  }
+  .site footer {
+    flex-wrap: wrap;
+  }
+}
