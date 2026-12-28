@@ -1,3 +1,4 @@
+import { liquidGlass } from './liquidGlass'
 import { preset } from './model'
 import { fonts } from '../tokens'
 const [, manrope, roboto, plex, oswald, serif, pixel, mono] = fonts
@@ -210,6 +211,65 @@ const styles = [
     },
     () => import('./Japanese'),
   ),
+  preset(
+    'bootstrap',
+    'Bootstrap',
+    web,
+    'Афиша мастер-классов',
+    {
+      dark: {
+        bg: '#212529',
+        secondary: '#343a40',
+        surface: '#292e33',
+        text: '#dee2e6',
+        muted: '#adb5bd',
+        line: '#495057',
+        accent: '#6ea8fe',
+      },
+    },
+    {
+      bg: '#ffffff',
+      secondary: '#f8f9fa',
+      surface: '#ffffff',
+      text: '#212529',
+      muted: '#565e64',
+      line: '#dee2e6',
+      accent: '#0d6efd',
+      heading: 'system-ui',
+      body: 'system-ui',
+      size: 16,
+      leading: 1.5,
+      radius: 6,
+      gap: 16,
+      pad: 24,
+      motion: 0,
+    },
+    ['gradient', 'glow', 'glass', 'nested', 'emoji', 'decor', 'marketing', 'fake', 'badges', 'huge'],
+    {
+      concept:
+        'Bootstrap 5.3. Построй интерфейс из предсказуемых компонентов на нейтральном фоне. Используй системную типографику, тонкие границы, умеренные скругления и один основной цвет для ссылок и ключевых действий.',
+      layout:
+        'Начни с одной колонки. На широком экране выровняй навигацию и содержимое по центру общего контейнера из 12 колонок. Для равнозначных элементов используй доли в 6 или 4 колонки с одинаковыми промежутками. Соблюдай шкалу отступов 0,25 / 0,5 / 1 / 1,5 / 3 от базового кегля. При переносе сохрани порядок чтения.',
+      type: 'Для текста используй системный гротеск с межстрочным интервалом 1,5. Заголовки набери со средней насыщенностью и интервалом 1,2. Подписи сделай на одну ступень меньше, пояснения выдели вторичным цветом. Разделяй соседние уровни отступами.',
+      actions:
+        'Примени сплошную заливку primary к основному действию, контур к вторичному, текстовую ссылку к переходу. Согласуй высоту полей и кнопок, сохрани видимые подписи полей. При наведении усиливай заливку, при фокусе показывай внешнее кольцо. Для ошибки добавь пояснение под полем и свяжи его с вводом.',
+      check:
+        'Проверь сетку до и после каждого перехода между колонками. Длинные названия должны переноситься, действия в одном ряду оставаться на общей линии. Проверь контраст ссылок, состояний выбора и фокуса в обеих темах.',
+    },
+    {
+      concept:
+        'Bootstrap 5.3. Build predictable components on neutral surfaces. Use system typography, thin borders, moderate corner radii and one primary color for links and key actions.',
+      layout:
+        'Start with one column. On wide screens align navigation and content to one centered 12-column container. Use equal spans of 6 or 4 columns for peer items with consistent gutters. Follow a spacing scale of 0.25, 0.5, 1, 1.5 and 3 times the base font size. Preserve reading order when wrapping.',
+      type: 'Use a system sans serif with 1.5 line height for body copy. Give headings medium weight and 1.2 line height. Step captions down one size and use secondary text color for supporting details. Separate levels with spacing.',
+      actions:
+        'Give the primary action a solid fill, secondary actions an outline and navigation a text link. Match input and button heights and keep field labels visible. Deepen fills on hover and add an outer focus ring. Link each invalid input to an explanation beneath it.',
+      check:
+        'Test the grid on both sides of each column breakpoint. Let long titles wrap and align actions across each row. Check contrast for links, selection and focus in both color modes.',
+    },
+    () => import('./Bootstrap'),
+  ),
+  liquidGlass(web, 'Витрина часов', () => import('./Watch')),
   preset(
     'native',
     'Native Desktop',
@@ -560,70 +620,7 @@ const styles = [
     },
     () => import('./WinUI'),
   ),
-  preset(
-    'apple-glass',
-    'Apple Glass',
-    desktop,
-    'Фототека',
-    {
-      dark: {
-        bg: '#111625',
-        secondary: '#22344c',
-        surface: '#101521',
-        text: '#ffffff',
-        muted: '#dee7f5',
-        accent: '#90ceff',
-        line: '#627080',
-      },
-    },
-    {
-      bg: '#e5effc',
-      secondary: '#c3d6f1',
-      surface: '#ffffff',
-      text: '#101829',
-      muted: '#303c51',
-      accent: '#005ac1',
-      line: '#f9fcff',
-      heading: 'system-ui',
-      body: 'system-ui',
-      size: 15,
-      weight: 500,
-      tracking: -0.2,
-      radius: 24,
-      stroke: 1,
-      pad: 16,
-      gap: 10,
-      opacity: 38,
-      blur: 24,
-      shadow: 16,
-      motion: 1,
-      duration: 200,
-    },
-    ['glow', 'nested', 'emoji', 'decor', 'marketing', 'fake', 'badges', 'huge'],
-    {
-      concept:
-        'Apple Glass. Раздели рабочую плоскость и плавающий слой управления. Показывай сквозь него рассеянный цвет содержимого. Сохрани чёткими текст, пиктограммы и основной материал.',
-      layout:
-        'Доведи рабочую область до краёв окна. Отступи от краёв на один базовый отступ для групп команд. Боковую навигацию собери в одну скруглённую панель. При сужении окна сворачивай её до значков. Оставляй длинные тексты и таблицы на спокойной плотной подложке.',
-      type: 'Используй системную гарнитуру. Название текущего раздела набери полужирным, подписи действий оставь в базовом кегле. Выравнивай округлые контурные иконки по оптическому центру строки. Проверяй вторичный текст на самых светлых и тёмных участках фона.',
-      actions:
-        'Применяй размытие только к фону под панелью. Добавь тонкий внутренний светлый кант и одну мягкую тень под группой. Выдели выбор локальной заливкой и отметкой. При нажатии меняй плотность заливки, сохраняя границы группы и положение соседних команд.',
-      check:
-        'Перемести панель над контрастным изображением и проверь читаемость. При системном снижении прозрачности или отсутствии размытия замени стекло сплошной поверхностью. Убедись, что панель не закрывает последнюю строку при прокрутке.',
-    },
-    {
-      concept:
-        'Apple Glass. Separate a floating control layer from the workspace. Let diffuse colors from the content show through while text, icons and primary material stay sharp.',
-      layout:
-        'Extend the workspace to the window edges. Inset command groups by one base padding unit. Gather side navigation on one rounded pane and collapse it to icons in narrow windows. Place long text and tables on quiet, dense surfaces.',
-      type: 'Use system type with a semibold section title and body-sized action labels. Optically center rounded outline icons beside labels. Test secondary text over the lightest and darkest parts of the backdrop.',
-      actions:
-        'Blur only the backdrop beneath the panel. Add a fine inner highlight and a single soft group shadow. Mark selection with a local fill and an indicator. Change fill density on press while keeping group edges and neighboring controls fixed.',
-      check:
-        'Move the panel over a high-contrast image and check legibility. Use an opaque surface when reduced transparency is requested or backdrop blur is unavailable. Verify that controls leave the final row accessible while scrolling.',
-    },
-    () => import('./AppleGlass'),
-  ),
+  liquidGlass(desktop, 'Карты', () => import('./CityMap')),
   preset(
     'notes',
     'iOS-inspired',
@@ -850,6 +847,7 @@ const styles = [
     },
     () => import('./Reader'),
   ),
+  liquidGlass(mobile, 'Погода', () => import('./Weather')),
   preset(
     'pixel',
     'Retro Pixel',
@@ -970,6 +968,10 @@ const styles = [
     () => import('./Cozy'),
   ),
 ]
+
+export function resolveStyleId(id: string | undefined) {
+  return id === 'apple-glass' ? 'liquid-glass' : id
+}
 
 export const palettes = {
   light: styles.map((style) => style.light),

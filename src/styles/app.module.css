@@ -223,9 +223,8 @@
   width: 16px;
   height: 16px;
 }
-.web,
 .phones {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 .phones .picture {
   aspect-ratio: 390/844;
@@ -244,8 +243,9 @@
 .wide {
   width: min(94%, 1020px);
 }
+
 @media (min-width: 1600px) {
-  .grid {
+  .grid:not(.web, .phones) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -259,6 +259,12 @@
   }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .grid.web,
+  .grid.phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 900px) {

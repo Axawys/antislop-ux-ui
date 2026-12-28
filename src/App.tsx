@@ -1,21 +1,31 @@
 import { ContentProvider } from './components/Content'
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { palettes } from './presets'
+import { palettes, resolveStyleId } from './presets'
 import { useStorage } from './hooks/storage'
 import { Gallery } from './components/Gallery'
+import { StyleGuide } from './components/StyleGuide'
 import { Editor } from './components/Editor'
 import logo from './assets/logo.svg'
 import s from './styles/app.module.css'
 declare const __REPOSITORY__: string
-function route() {
-  return location.hash.slice(1)
+function route(event?: HashChangeEvent) {
+  const path = location.hash.slice(1)
+  return {
+    page: resolveStyleId(path.replace(/\/guide$/, '')) ?? '',
+    guide: path.endsWith('/guide'),
+    fromEditor: event && event.newURL === event.oldURL + '/guide',
+  }
 }
 export default function App() {
-  const [page, setPage] = useState(route)
+  const [{ page, guide, fromEditor }, setRoute] = useState(route)
+  function closeGuide() {
+    if (fromEditor) history.back()
+    else location.replace('#' + page)
+  }
   const [dark, setDark, themeError] = useStorage('dark', (v) => v === true)
   useEffect(() => {
-    const change = () => setPage(route())
+    const change = (event: HashChangeEvent) => setRoute(route(event))
     window.addEventListener('hashchange', change)
     return () => window.removeEventListener('hashchange', change)
   }, [])
@@ -64,6 +74,7 @@ export default function App() {
           <Gallery presets={presets} />
         </div>
         {preset && <Editor key={preset.storageKey} preset={preset} />}
+        {preset && guide && <StyleGuide preset={preset} close={closeGuide} />}
       </ContentProvider>
     </>
   )

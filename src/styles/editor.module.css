@@ -440,3 +440,66 @@
     justify-content: center;
   }
 }
+
+.guideLink {
+  color: var(--muted);
+  gap: 6px;
+  min-height: 36px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.guideLink svg {
+  width: 18px;
+}
+.guide {
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.guide a {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  color: var(--accent);
+}
+.guide a:hover,
+.guide summary:hover {
+  text-decoration: underline;
+}
+.guide a svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+.guide details {
+  border-block: 1px solid var(--line);
+  padding-block: 12px;
+  margin: 16px 0;
+}
+.guide summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.guide pre {
+  padding: 12px;
+  white-space: pre-wrap;
+  background: var(--soft);
+  font-size: 13px;
+}
+.guide h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.guide p + h3 {
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .guideLink span {
+    display: none;
+  }
+  .guideLink {
+    justify-content: center;
+    width: 34px;
+  }
+}

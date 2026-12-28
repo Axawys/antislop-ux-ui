@@ -1,0 +1,139 @@
+.city {
+  min-height: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  grid-template-rows: auto 1fr;
+  padding: var(--space);
+  gap: var(--g);
+  --road: var(--surface);
+  --block: color-mix(in srgb, var(--surface) 30%, var(--secondary));
+  --building: color-mix(in srgb, var(--block) 55%, var(--line));
+  --water: color-mix(in srgb, #53bafa 58%, var(--surface));
+  --park: color-mix(in srgb, #4cc97d 52%, var(--surface));
+  & .map {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transition:
+      transform var(--duration),
+      transform-origin var(--duration);
+    background: var(--block);
+  }
+  & .streets {
+    width: 840px;
+    height: 510px;
+  }
+  & .point {
+    position: absolute;
+    text-align: center;
+    & button {
+      border-radius: 50%;
+      color: white;
+      border: 2px solid white;
+      box-shadow: 0 2px 6px #0004;
+      width: 36px;
+      height: 36px;
+      &[aria-pressed='true'] {
+        width: 46px;
+        height: 46px;
+        outline: 5px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+    }
+    & span {
+      display: block;
+      pointer-events: none;
+      margin-top: 5px;
+      font-weight: 650;
+      font-size: 0.88em;
+      paint-order: stroke;
+      -webkit-text-stroke: 3px var(--surface);
+    }
+  }
+  & aside {
+    grid-area: 1/1/3;
+    width: 17em;
+    max-width: 295px;
+    align-self: start;
+    gap: calc(0.55 * var(--g));
+    padding: var(--g);
+    &:has(nav) > div {
+      padding: 0.25em;
+    }
+    &:not(:has(nav)) {
+      width: fit-content;
+    }
+  }
+  & button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+  & button:hover {
+    background: var(--secondary);
+    color: var(--text);
+  }
+  & button:focus-visible {
+    outline: 3px solid var(--text) !important;
+    outline-offset: 3px;
+  }
+  & label,
+  & aside nav {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    padding: 0.3em 0.65em;
+    border-radius: var(--radius);
+    gap: 4px;
+  }
+  & label:focus-within {
+    outline: 2px solid var(--accent);
+  }
+  & input {
+    width: 100%;
+    outline: none;
+    min-height: 30px;
+  }
+  & input::placeholder {
+    color: var(--muted);
+  }
+  & aside nav {
+    padding: 3px;
+    font-size: 0.88em;
+  }
+  & aside nav button {
+    flex: 1;
+  }
+  & aside nav [aria-pressed='true'] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  & .place {
+    justify-content: start;
+    text-align: left;
+    padding: 0.5em 0.7em;
+    gap: 0.8em;
+    border-radius: calc(var(--radius) * 0.66);
+  }
+  & .place[aria-pressed='true'] {
+    background: var(--surface);
+    font-weight: 650;
+  }
+  & small {
+    display: block;
+    font-weight: 450;
+  }
+  & > nav {
+    justify-self: end;
+    padding: 0.4em;
+    gap: 3px;
+  }
+  & section {
+    align-self: end;
+    justify-self: end;
+    padding: 0.8em 1em;
+    min-width: 16em;
+    & button {
+      color: var(--accent);
+    }
+  }
+}

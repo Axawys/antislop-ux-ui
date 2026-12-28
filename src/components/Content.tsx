@@ -12,13 +12,25 @@ const menu: Example = {
   description: 'Главное меню',
   Preview: lazy(() => import('../presets/GameMenu')),
 }
-const options = (category: Direction) => palettes.light.filter((p) => p.category === category)
+const photos: Example = {
+  id: 'photos',
+  description: 'Фототека',
+  Preview: lazy(() => import('../presets/PhotoLibrary')),
+}
+function options(category: Direction): Example[] {
+  const examples = palettes.light.filter((p) => p.category === category)
+  if (category !== 'desktop') return examples
+  return [...examples.map((p) => (p.id === 'liquid-glass' ? { ...p, id: 'maps' } : p)), photos]
+}
 
 export function restoreContent(value: unknown): Selection {
   // The original picker stored just the web example ID.
   const saved = (typeof value === 'string' ? { web: value } : value) as Partial<Selection> | null
-  const valid = (category: Direction) =>
-    options(category).find((p) => p.id === saved?.[category])?.id ?? ''
+  const valid = (category: Direction) => {
+    const id = saved?.[category]
+    if (category === 'desktop' && (id === 'apple-glass' || id === 'liquid-glass')) return photos.id
+    return options(category).find((p) => p.id === id)?.id ?? ''
+  }
   return { web: valid('web'), desktop: valid('desktop'), mobile: valid('mobile'), games: valid('games') }
 }
 

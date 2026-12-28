@@ -1,6 +1,7 @@
 import { restoreContent } from '../components/Content'
 import { describe, expect, it } from 'vitest'
-import { palettes } from '../presets'
+import { palettes, resolveStyleId } from '../presets'
+import { sources } from '../presets/sources'
 import { restore } from '../hooks/storage'
 import { generate, type Options } from '../exporters'
 import { allowed, type Design } from '../presets/model'
@@ -14,14 +15,40 @@ const options: Options = {
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
     expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length)
-    const counts = { web: 4, desktop: 7, mobile: 4, games: 2 }
+    const counts = { web: 6, desktop: 7, mobile: 5, games: 2 }
     for (const [direction, count] of Object.entries(counts)) {
       expect(presets.filter((p) => p.category === direction)).toHaveLength(count)
     }
     const ids = presets.map((p) => p.id)
-    expect(ids).toEqual(expect.arrayContaining(['material', 'winui', 'apple-glass']))
+    expect(ids).toEqual(expect.arrayContaining(['bootstrap', 'material', 'winui', 'liquid-glass']))
     expect(ids).not.toContain('fantasy')
     expect(ids).not.toContain('hud')
+  })
+  it('связывает документацию разработчиков с лицензиями конкретных материалов', () => {
+    for (const id of [
+      'bootstrap',
+      'material',
+      'winui',
+      'liquid-glass',
+      'liquid-glass-web',
+      'liquid-glass-mobile',
+      'notes',
+      'tasks',
+    ]) {
+      expect(presets.some((p) => p.id === id)).toBe(true)
+      const source = sources[id]!
+      expect(new URL(source.docs).protocol).toBe('https:')
+      expect(source.terms.length).toBeGreaterThan(0)
+      for (const term of source.terms) {
+        expect(new URL(term.url).protocol).toBe('https:')
+        expect(term.label).toContain(' · ')
+      }
+    }
+    expect(sources.bootstrap?.terms.map((term) => term.label)).toEqual([
+      'Код Bootstrap · MIT',
+      'Документация Bootstrap · CC BY 3.0',
+    ])
+    expect(sources.swiss).toBeUndefined()
   })
   it('проверяет контраст текста', () => {
     expect(contrast('#ffffff', '#000000')).toBeCloseTo(21)
@@ -54,7 +81,7 @@ describe('Настройки', () => {
     const empty = { web: '', desktop: '', mobile: '', games: '' }
     expect(restoreContent('swiss')).toEqual({ ...empty, web: 'swiss' })
     for (const preset of presets) {
-      const choice = { ...empty, [preset.category]: preset.id }
+      const choice = { ...empty, [preset.category]: preset.id === 'liquid-glass' ? 'maps' : preset.id }
       expect(restoreContent(choice)).toEqual(choice)
     }
     const selection = { web: 'brutal', desktop: 'industrial', mobile: 'notes', games: 'cozy' }
@@ -67,16 +94,91 @@ describe('Настройки', () => {
     for (const invalid of [null, 1, {}, 'bad', ['swiss'], '', { web: ['swiss'] }])
       expect(restoreContent(invalid)).toEqual(empty)
   })
-  it('применяет размытие только в Apple Glass и учитывает его в ограничениях и экспорте', () => {
+  it('восстанавливает афишу и передаёт настройки Bootstrap в обе версии промпта', () => {
+    expect(restoreContent({ web: 'bootstrap' }).web).toBe('bootstrap')
+    const preset = presets.find((p) => p.id === 'bootstrap')!
+    const design = restore(preset, { tokens: { accent: '#234678', radius: 8, refraction: 5 } })
+    expect(design.tokens).toEqual({ ...preset.tokens, accent: '#234678', radius: 8 })
+    for (const lang of ['ru', 'en'] as const) {
+      const prompt = generate(preset, design, { ...options, lang })
+      expect(prompt).toContain('Bootstrap 5.3')
+      expect(prompt).toContain('#234678')
+      expect(prompt).not.toContain('Практика')
+    }
+  })
+  it('открывает старые ссылки и переносит правки Apple Glass в обе темы Liquid Glass', () => {
+    expect(resolveStyleId('apple-glass')).toBe('liquid-glass')
+    expect(restoreContent({ desktop: 'apple-glass' }).desktop).toBe('photos')
+    expect(restoreContent({ desktop: 'liquid-glass' }).desktop).toBe('photos')
+    expect(restoreContent({ desktop: 'photos' }).desktop).toBe('photos')
+    for (const theme of [palettes.light, palettes.dark]) {
+      const preset = theme.find((p) => p.id === 'liquid-glass')!
+      expect(preset.storageKey).toBe(theme === palettes.light ? 'apple-glass' : 'apple-glass-dark')
+      const legacy = restore(preset, {
+        tokens: {
+          bg: theme === palettes.light ? '#e5effc' : '#111625',
+          accent: '#123456',
+          blur: 24,
+          opacity: 38,
+          radius: 13,
+        },
+      })
+      expect(legacy.tokens).toEqual({ ...preset.tokens, accent: '#123456', radius: 13 })
+      const edited = restore(preset, { tokens: { blur: 24, opacity: 38, refraction: 0 } })
+      expect(edited.tokens).toEqual({ ...preset.tokens, blur: 24, opacity: 38, refraction: 0 })
+    }
+  })
+  it('разделяет примеры, настройки и инструкции Liquid Glass по платформам', () => {
+    const selection = {
+      web: 'liquid-glass-web',
+      desktop: 'maps',
+      mobile: 'liquid-glass-mobile',
+      games: '',
+    }
+    expect(restoreContent(selection)).toEqual(selection)
+    const variants = presets.filter((p) => p.name === 'Liquid Glass')
+    expect(variants.map((p) => p.category)).toEqual(['web', 'desktop', 'mobile'])
+    expect(new Set(variants.map((p) => p.storageKey)).size).toBe(3)
+    for (const lang of ['ru', 'en'] as const) {
+      expect(new Set(variants.map((p) => p.guide[lang].layout)).size).toBe(3)
+      for (const p of variants) {
+        const prompt = generate(p, p, { ...options, lang })
+        expect(prompt).toContain(p.guide[lang].layout)
+        expect(prompt).not.toMatch(/Orbit|Цюрих|Мостовая/)
+      }
+    }
+  })
+  it('применяет размытие и преломление только в Liquid Glass и учитывает их в ограничениях и экспорте', () => {
     for (const preset of [...palettes.light, ...palettes.dark]) {
-      expect(preset.active.includes('blur')).toBe(preset.id === 'apple-glass')
-      if (preset.id !== 'apple-glass') continue
+      const liquid = preset.name === 'Liquid Glass'
+      expect(preset.active.includes('blur')).toBe(liquid)
+      expect(preset.active.includes('refraction')).toBe(liquid)
+      if (!liquid) continue
+      const ruUnit = preset.category === 'web' ? 'px' : ' ед.'
+      const enUnit = preset.category === 'web' ? 'px' : ' units'
+      const lens = restore(preset, {
+        tokens: { blur: 0, opacity: 15, refraction: 18 },
+        rules: ['glass'],
+      })
+      expect(lens.rules).toEqual([])
+      expect(restore(preset, { tokens: { refraction: 21 } }).tokens.refraction).toBe(
+        preset.tokens.refraction,
+      )
+      expect(generate(preset, lens, { ...options, format: 'CSS Variables' })).toContain(
+        '--refraction: 18px',
+      )
+      expect(generate(preset, lens, options)).toContain('Преломление по краям — 18' + ruUnit)
+      expect(generate(preset, lens, { ...options, lang: 'en' })).toContain(
+        'Edge refraction — 18' + enUnit,
+      )
       const design = restore(preset, { tokens: { blur: 32, opacity: 15 }, rules: ['glass', 'emoji'] })
       expect(design.rules).toEqual(['emoji'])
       expect(restore(preset, { tokens: { blur: 50 } }).tokens.blur).toBe(preset.tokens.blur)
       expect(generate(preset, design, { ...options, format: 'CSS Variables' })).toContain('--blur: 32px')
-      expect(generate(preset, design, options)).toContain('Размытие фона — 32 ед.')
-      expect(generate(preset, design, { ...options, lang: 'en' })).toContain('Backdrop blur — 32 units')
+      expect(generate(preset, design, options)).toContain('Размытие фона — 32' + ruUnit)
+      expect(generate(preset, design, { ...options, lang: 'en' })).toContain(
+        'Backdrop blur — 32' + enUnit,
+      )
     }
   })
   it('исключает конфликты с выбранными эффектами', () => {

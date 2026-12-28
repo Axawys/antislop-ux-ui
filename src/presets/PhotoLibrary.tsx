@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
@@ -37,7 +37,7 @@ const albums = [
   ['Дизайн', Shapes],
 ] as const
 
-export default function AppleGlass() {
+export default function PhotoLibrary() {
   const [album, choose] = useState(0)
   const [current, select] = useState(0)
   const [liked, save] = useState([1, 2])
@@ -74,7 +74,10 @@ export default function AppleGlass() {
           {sidebar && <h2>Фото</h2>}
         </div>
         {sidebar && (
-          <nav aria-label="Альбомы">
+          <nav
+            aria-label="Альбомы"
+            style={{ '--album': album, '--albums': albums.length } as CSSProperties}
+          >
             {albums.map(([name, Icon], i) => (
               <button
                 key={name}

@@ -1,7 +1,8 @@
-import { ContentPicker, useExample } from './Content'
+import { ContentPicker, useContent, useExample } from './Content'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
+  BookOpen,
   Maximize,
   Minimize,
   PanelRight,
@@ -60,6 +61,7 @@ export function Editor({ preset }: { preset: Preset }) {
   const [zoom, zoomTo] = useState(false)
   const [exporting, open] = useState(false)
   const example = useExample(preset)
+  const { second } = useContent()
   const tokens = original ? preset.tokens : design.tokens
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -68,7 +70,7 @@ export function Editor({ preset }: { preset: Preset }) {
   }, [])
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if (exporting) return
+      if (exporting || document.querySelector('dialog[open]')) return
       if (e.key === 'Escape') {
         expand(false)
         show(false)
@@ -89,6 +91,16 @@ export function Editor({ preset }: { preset: Preset }) {
             <ArrowLeft />
           </a>
           <h1>{preset.name}</h1>
+          <a
+            className={s.guideLink}
+            href={'#' + preset.id + (second ? '/2' : '') + '/guide'}
+            aria-label="Документация и лицензия"
+            title="Документация и лицензия"
+            aria-haspopup="dialog"
+          >
+            <BookOpen />
+            <span>Документация и лицензия</span>
+          </a>
           <div className={s.history}>
             <button
               aria-label="Отменить"
