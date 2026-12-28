@@ -24,9 +24,6 @@
 .toolbar h1 {
   font-size: 21px;
 }
-.toolbar [aria-pressed='true'] {
-  color: var(--favorite);
-}
 .history {
   margin-left: auto;
   gap: 14px;
@@ -140,7 +137,7 @@
   font-size: 12px;
 }
 .controls .warning {
-  color: var(--favorite);
+  color: var(--warning);
 }
 .field {
   display: grid;
@@ -333,7 +330,7 @@
 }
 @media (max-width: 720px) {
   .workspace {
-    height: calc(100dvh - 97px - var(--toolbar));
+    height: calc(100dvh - 61px - var(--toolbar));
   }
 }
 @media (max-width: 560px) {

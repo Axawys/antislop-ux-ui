@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ShoppingBag, ArrowRight, Minus, Plus } from 'lucide-react'
-import { vase } from './shared'
+import { vase } from './photos'
 export default function Japanese() {
   const [count, set] = useState(0)
   const [cart, open] = useState(false)

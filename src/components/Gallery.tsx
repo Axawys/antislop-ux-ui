@@ -2,7 +2,6 @@ import { memo, useEffect, useRef, useState } from 'react'
 import {
   Gamepad2,
   Globe,
-  Heart,
   LayoutGrid,
   Monitor,
   Search,
@@ -42,15 +41,7 @@ const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
     </div>
   )
 })
-export function Gallery({
-  saved,
-  favorites,
-  toggle,
-}: {
-  saved: boolean
-  favorites: string[]
-  toggle: (id: string) => void
-}) {
+export function Gallery() {
   const [category, setCategory] = useState<Category>('all')
   const [search, setSearch] = useState('')
   const [palette, setPalette] = useState(0)
@@ -74,8 +65,7 @@ export function Gallery({
       document.removeEventListener('keydown', escape)
     }
   }, [filter])
-  const source = saved ? presets.filter((p) => favorites.includes(p.id)) : presets
-  const visible = source.filter(
+  const visible = presets.filter(
     (p) =>
       (category === 'all' || category === p.category) &&
       (!palette || p.tags.includes(palette === 1 ? 'светлый' : 'тёмный')) &&
@@ -93,7 +83,7 @@ export function Gallery({
   return (
     <main className={s.gallery}>
       <div className={s.heading}>
-        <h1>{saved ? labels.favorites : labels.styles}</h1>
+        <h1>{labels.styles}</h1>
         <div className={s.search} ref={filtersRef}>
           <label>
             <Search />
@@ -143,26 +133,17 @@ export function Gallery({
             <button key={k} aria-pressed={category === k} onClick={() => setCategory(k)}>
               <Icon />
               {categories[k]}
-              <span>{source.filter((p) => k === 'all' || p.category === k).length}</span>
+              <span>{presets.filter((p) => k === 'all' || p.category === k).length}</span>
             </button>
           )
         })}
       </nav>
       <div className={s.grid + ' ' + (category === 'mobile' ? s.phones : '')}>
         {visible.map((p) => {
-          const liked = favorites.includes(p.id)
           const Icon = icons[p.category]
           return (
             <article key={p.id} className={s.card}>
-              <a
-                href={'#' + p.id}
-                onClick={(e) => {
-                  if (e.ctrlKey || e.metaKey || e.shiftKey) return
-                  e.preventDefault()
-                  history.pushState({ from: saved ? 'favorites' : 'catalog' }, '', '#' + p.id)
-                  window.dispatchEvent(new HashChangeEvent('hashchange'))
-                }}
-              >
+              <a href={'#' + p.id}>
                 <Thumbnail preset={p} />
                 <h2>{p.name}</h2>
                 <div className={s.subtitle}>
@@ -170,35 +151,16 @@ export function Gallery({
                   {p.description}
                 </div>
               </a>
-              <button
-                className={s.icon + ' ' + s.favorite}
-                aria-pressed={liked}
-                aria-label={(liked ? 'Убрать из избранного · ' : 'В избранное · ') + p.name}
-                onClick={() => toggle(p.id)}
-              >
-                <Heart fill={liked ? 'currentColor' : 'none'} />
-              </button>
             </article>
           )
         })}
       </div>
       {!visible.length && (
         <div className={s.empty}>
-          {saved && !favorites.length ? (
-            <>
-              <p>Здесь появятся стили, отмеченные сердцем.</p>
-              <a className={s.link} href="#">
-                Открыть каталог
-              </a>
-            </>
-          ) : (
-            <>
-              <p>По этим условиям стилей нет.</p>
-              <button className={s.link} onClick={reset}>
-                Сбросить фильтры
-              </button>
-            </>
-          )}
+          <p>По этим условиям стилей нет.</p>
+          <button className={s.link} onClick={reset}>
+            Сбросить фильтры
+          </button>
         </div>
       )}
     </main>

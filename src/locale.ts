@@ -3,8 +3,6 @@ import type { Direction, Language } from './presets/model'
 type Messages = {
   directions: Record<Direction, string>
   catalog: string
-  favorites: string
-  guide: string
   styles: string
   search: string
   all: string
@@ -20,8 +18,6 @@ const messages: Record<Language, Messages> = {
       games: 'Игры',
     },
     catalog: 'Каталог',
-    favorites: 'Избранное',
-    guide: 'Как пользоваться',
     styles: 'Каталог стилей',
     search: 'Поиск по стилям',
     all: 'Все',
@@ -30,8 +26,6 @@ const messages: Record<Language, Messages> = {
   en: {
     directions: { web: 'Websites', desktop: 'Desktop apps', mobile: 'Mobile apps', games: 'Games' },
     catalog: 'Catalog',
-    favorites: 'Favorites',
-    guide: 'How to use',
     styles: 'Style catalog',
     search: 'Search styles',
     all: 'All',

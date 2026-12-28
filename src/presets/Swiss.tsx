@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react'
-import { photo, lake, red } from './shared'
+import { photo, lake, red } from './photos'
 const works = [
   ['Haus am Hang', 'Zürich · 2025', photo],
   ['Talstation', 'Bern · 2024', lake],

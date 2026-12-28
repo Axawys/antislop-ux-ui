@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Heart, LayoutGrid, Moon, Sun } from 'lucide-react'
+import { LayoutGrid, Moon, Sun } from 'lucide-react'
 import { presets } from './presets'
 import { labels } from './locale'
 import { useStorage } from './hooks/storage'
 import { Gallery } from './components/Gallery'
-import { Dialog } from './components/Dialog'
 import { Editor } from './components/Editor'
 import logo from './assets/logo.svg'
 import s from './styles/app.module.css'
@@ -15,10 +14,6 @@ function route() {
 export default function App() {
   const [page, setPage] = useState(route)
   const [dark, setDark, themeError] = useStorage('dark', (v) => v === true)
-  const [favorites, setFavorites, error] = useStorage('favorites', (v) =>
-    Array.isArray(v) ? presets.filter((p) => v.includes(p.id)).map((p) => p.id) : [],
-  )
-  const [help, show] = useState(false)
   useEffect(() => {
     const change = () => setPage(route())
     window.addEventListener('hashchange', change)
@@ -28,10 +23,6 @@ export default function App() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
   const preset = presets.find((p) => p.id === page)
-  const saved = page === 'favorites' || (!!preset && history.state?.from === 'favorites')
-  function toggle(id: string) {
-    setFavorites(favorites.includes(id) ? favorites.filter((v) => v !== id) : [...favorites, id])
-  }
   return (
     <>
       <header className={s.bar}>
@@ -41,18 +32,10 @@ export default function App() {
             АнтиСлоп UX/UI
           </a>
           <nav>
-            <a href="#" aria-current={!saved ? 'page' : undefined}>
+            <a href="#" aria-current={!preset ? 'page' : undefined}>
               <LayoutGrid />
               {labels.catalog}
             </a>
-            <a href="#favorites" aria-current={saved ? 'page' : undefined}>
-              <Heart />
-              {labels.favorites}
-            </a>
-            <button onClick={() => show(true)}>
-              <BookOpen />
-              {labels.guide}
-            </button>
           </nav>
           <div className={s.tools}>
             <button
@@ -80,39 +63,11 @@ export default function App() {
           </div>
         </div>
       </header>
-      {(error || themeError) && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
+      {themeError && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
       <div hidden={!!preset}>
-        <Gallery key={saved ? 'saved' : 'catalog'} saved={saved} favorites={favorites} toggle={toggle} />
+        <Gallery />
       </div>
-      {preset && (
-        <Editor
-          key={preset.id}
-          preset={preset}
-          favorite={favorites.includes(preset.id)}
-          toggle={() => toggle(preset.id)}
-          back={saved ? '#favorites' : '#'}
-        />
-      )}
-      {help && (
-        <Dialog title={labels.guide} close={() => show(false)}>
-          <ol className={s.guide}>
-            <li>
-              Выберите направление и откройте стиль. Нажмите на сердце, чтобы сохранить его в избранном.
-            </li>
-            <li>
-              Попробуйте действия в примере. Меняйте параметры справа или откройте «Настройки» на
-              телефоне. Изменения сохраняются в этом браузере.
-            </li>
-            <li>
-              В разделе «Антислоп» выберите ограничения для ИИ. Они влияют только на текст инструкций.
-            </li>
-            <li>
-              Нажмите «Экспорт». Выберите формат, добавьте описание проекта и скопируйте текст или
-              скачайте файл. Можно сразу экспортировать оригинал.
-            </li>
-          </ol>
-        </Dialog>
-      )}
+      {preset && <Editor key={preset.id} preset={preset} />}
     </>
   )
 }

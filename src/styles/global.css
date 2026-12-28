@@ -14,7 +14,7 @@
   --accent: #1856ee;
   --subtle: #edf3ff;
   --hover: #f1f3f6;
-  --favorite: #e3424e;
+  --warning: #e3424e;
   --frame: #e9ecf0;
   --width: min(92%, 1560px);
 }
@@ -28,7 +28,7 @@
   --accent: #84aaff;
   --subtle: #212d44;
   --hover: #2a2d32;
-  --favorite: #ff7f87;
+  --warning: #ff7f87;
   --frame: #292c32;
 }
 body {
@@ -104,7 +104,7 @@ textarea::placeholder {
   color: var(--muted);
 }
 input[aria-invalid='true'] {
-  border-color: var(--favorite);
+  border-color: var(--warning);
 }
 :focus-visible {
   outline: 2px solid var(--accent);

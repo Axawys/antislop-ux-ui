@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
-import { red, lake, photo, vase } from './shared'
+import { red, lake, photo, vase } from './photos'
 const stories = [
   [
     'Искусство',

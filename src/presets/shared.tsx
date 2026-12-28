@@ -1,9 +1,4 @@
 import { useRef } from 'react'
-import photo from '../assets/photo-0.webp'
-import red from '../assets/photo-1.webp'
-import vase from '../assets/photo-2.webp'
-import lake from '../assets/photo-3.webp'
-export { photo, red, vase, lake }
 export function useSwipe(change: (d: number) => void) {
   const start = useRef({ x: 0, y: 0 })
   return {

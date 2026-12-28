@@ -8,7 +8,7 @@ import {
   SplitSquareHorizontal,
   Image,
 } from 'lucide-react'
-import { lake, photo, vase } from './shared'
+import { lake, photo, vase } from './photos'
 export default function Studio() {
   const [brightness, light] = useState(100)
   const [saturation, color] = useState(100)

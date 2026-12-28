@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
-  Heart,
   Maximize,
   Minimize,
   PanelRight,
@@ -48,17 +47,7 @@ function useDesign(preset: Preset) {
   }
   return { design, change, step, canUndo: past.length > 0, canRedo: future.length > 0, error }
 }
-export function Editor({
-  preset,
-  favorite,
-  toggle,
-  back,
-}: {
-  preset: Preset
-  favorite: boolean
-  toggle: () => void
-  back: string
-}) {
+export function Editor({ preset }: { preset: Preset }) {
   const { design, change, step, canUndo, canRedo, error } = useDesign(preset)
   const [original, compare] = useState(false)
   const [hidden, hide] = useState(false)
@@ -94,13 +83,10 @@ export function Editor({
     <main ref={root} tabIndex={-1} className={s.editor + (full ? ' ' + s.full : '')}>
       {!full && (
         <header className={s.toolbar}>
-          <a href={back} aria-label="Назад" title="Назад">
+          <a href="#" aria-label="Назад" title="Назад">
             <ArrowLeft />
           </a>
           <h1>{preset.name}</h1>
-          <button aria-label="Избранное" aria-pressed={favorite} onClick={toggle}>
-            <Heart fill={favorite ? 'currentColor' : 'none'} />
-          </button>
           <div className={s.history}>
             <button
               aria-label="Отменить"
