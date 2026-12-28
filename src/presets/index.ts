@@ -408,6 +408,130 @@ const styles = [
     () => import('./Retro'),
   ),
   preset(
+    'material',
+    'Material UI',
+    desktop,
+    'Календарь команды',
+    {
+      dark: {
+        bg: '#201f26',
+        secondary: '#282531',
+        surface: '#1d1b23',
+        text: '#e8e4ed',
+        muted: '#bbb5c7',
+        accent: '#cbb8ff',
+        line: '#46424f',
+        success: '#6ed8b2',
+        danger: '#ffac92',
+      },
+    },
+    {
+      bg: '#f9f8ff',
+      secondary: '#eeeafa',
+      surface: '#ffffff',
+      text: '#24222d',
+      muted: '#686573',
+      accent: '#6444b4',
+      line: '#e1deea',
+      success: '#087953',
+      danger: '#ce4520',
+      heading: roboto,
+      body: roboto,
+      radius: 16,
+      pad: 18,
+      gap: 12,
+      size: 15,
+      weight: 400,
+      shadow: 3,
+    },
+    ['glow', 'glass', 'emoji', 'nested', 'marketing', 'fake', 'badges', 'huge'],
+    {
+      concept:
+        'Календарь в стиле Material UI. Используйте тональные заливки для событий, плоские разделители сетки и одну заметную кнопку создания.',
+      layout:
+        'Разместите заголовок месяца и переключатель недели в верхней строке. Отведите первый столбец времени, остальные пять поровну распределите между рабочими днями. Подсветите текущую дату кругом.',
+      actions:
+        'Открывайте форму по нажатию на свободный час или кнопку «Событие». При выборе встречи заполняйте поля её данными. Дайте перенести или удалить встречу. При совпадении времени покажите ошибку рядом с полем.',
+      access:
+        'Подпишите каждый слот датой и временем. Дайте открыть форму с клавиатуры, закрыть по Escape и вернуться к выбранной ячейке.',
+      check:
+        'Перенесите встречу на другой день, затем переключитесь на следующую неделю и обратно. Убедитесь, что встреча осталась в новом слоте, а занятое время нельзя забронировать дважды.',
+    },
+    {
+      concept:
+        'Material UI calendar with tonal event fills, flat grid dividers and one prominent create button.',
+      layout:
+        'Place the month title and week controls in the top row. Reserve the first column for time and divide the rest equally among five weekdays. Circle the current date.',
+      actions:
+        'Open the form from an empty slot or the add button. Prefill existing events and allow moving or deleting them. Show scheduling conflicts near the time field.',
+      access:
+        'Label every slot with its date and time. Support keyboard activation, Escape to close and focus restoration to the selected cell.',
+      check:
+        'Move a meeting to another day, switch weeks and return. Check that the event stays in its new slot and overlapping bookings are blocked.',
+    },
+    () => import('./Material'),
+  ),
+  preset(
+    'winui',
+    'WinUI',
+    desktop,
+    'Библиотека шрифтов',
+    {
+      dark: {
+        bg: '#27282c',
+        secondary: '#1c1e22',
+        surface: '#232529',
+        text: '#f2f3f5',
+        muted: '#b2b6bf',
+        accent: '#75baff',
+        line: '#3e434b',
+      },
+    },
+    {
+      bg: '#ffffff',
+      secondary: '#eef2f8',
+      surface: '#f8fafc',
+      text: '#1b1e24',
+      muted: '#58616d',
+      accent: '#005fb8',
+      line: '#dce1e8',
+      heading: 'system-ui',
+      body: 'system-ui',
+      radius: 6,
+      pad: 16,
+      gap: 12,
+      size: 15,
+      weight: 400,
+      shadow: 2,
+    },
+    ['glow', 'glass', 'gradient', 'round', 'nested', 'emoji', 'decor', 'marketing', 'badges', 'huge'],
+    {
+      concept:
+        'Библиотека шрифтов в стиле WinUI. Светлая или тёмная нейтральная основа, компактная навигация и цветной маркер текущего раздела.',
+      layout:
+        'Слева расположите сворачиваемую панель навигации. Над коллекцией оставьте строку ввода общего образца и переключатель вида. В плитках расположите название гарнитуры над образцом, в списке выровняйте их по одной строке.',
+      actions:
+        'Обновляйте все образцы при вводе текста. Переключайте категории и вид без очистки строки. При выборе гарнитуры покажите крупный образец и ползунок размера от 18 до 90 единиц.',
+      access:
+        'Подпишите кнопки переключения вида и свёрнутого меню. Обозначьте выбранную категорию цветом и вертикальной полосой. Позвольте менять размер стрелками.',
+      check:
+        'Введите фразу, откройте гарнитуру, измените размер и вернитесь к списку. Проверьте, что введённая фраза сохранилась и все образцы используют свои гарнитуры.',
+    },
+    {
+      concept:
+        'WinUI font library with a neutral surface, compact navigation and a colored selection indicator.',
+      layout:
+        'Put collapsible navigation on the left. Keep the sample input and a view switch above the collection. Place the family name above each specimen in the grid and beside it in the list.',
+      actions:
+        'Update all specimens as the user types. Retain the text when changing category or view. Open an enlarged specimen with a size slider from 18 to 90 units.',
+      access:
+        'Label view controls and collapsed navigation buttons. Mark selection with a colored vertical bar. Allow arrow keys to adjust size.',
+      check:
+        'Enter a phrase, open a family, adjust its size and return. Verify that the phrase persists and each specimen uses its own font.',
+    },
+    () => import('./WinUI'),
+  ),
+  preset(
     'notes',
     'iOS-inspired',
     mobile,
@@ -605,57 +729,6 @@ const styles = [
     () => import('./Reader'),
   ),
   preset(
-    'fantasy',
-    'Dark Fantasy',
-    games,
-    'Экипировка героя',
-    {
-      light: {
-        bg: '#efe5cf',
-        secondary: '#dfd0b4',
-        surface: '#fff4dc',
-        text: '#362414',
-        muted: '#6a5138',
-        accent: '#89471a',
-        line: '#9f8560',
-      },
-    },
-    {
-      bg: '#191715',
-      secondary: '#29241f',
-      surface: '#211e1a',
-      text: '#f4e7ce',
-      muted: '#b7aa96',
-      accent: '#d7aa69',
-      line: '#6d5940',
-      heading: serif,
-      body: serif,
-      pad: 18,
-      gap: 12,
-      radius: 2,
-      shadow: 8,
-      opacity: 12,
-    },
-    ['glass', 'emoji', 'nested', 'marketing', 'badges', 'round'],
-    {
-      concept: 'Инвентарь рыцаря. Потемневший металл, латунные рамки и портрет героя в полумраке.',
-      layout:
-        'Силуэт в центре, слоты слева, свойства справа. Подсветите выбранный предмет двойной рамкой.',
-      actions:
-        'Выбирайте слот, сравнивайте характеристики и надевайте предмет. Пересчитывайте силу персонажа.',
-      access: 'Покажите имя и свойства текстом. Отдельно отметьте надетое снаряжение.',
-      check: 'Экипировка меняет характеристики ровно один раз.',
-    },
-    {
-      concept: 'Knight inventory with tarnished metal, brass frames and a shadowed portrait.',
-      layout: 'Portrait center, slots left, stats right. Double-frame the selected item.',
-      actions: 'Select, compare and equip. Recalculate character power.',
-      access: 'Show item name and stats as text. Mark equipped gear separately.',
-      check: 'Equipping applies each stat exactly once.',
-    },
-    () => import('./Fantasy'),
-  ),
-  preset(
     'pixel',
     'Retro Pixel',
     games,
@@ -707,60 +780,6 @@ const styles = [
       check: 'Keep the hero position through pause and resume.',
     },
     () => import('./Pixel'),
-  ),
-  preset(
-    'hud',
-    'Sci-Fi HUD',
-    games,
-    'Панель космического корабля',
-    {
-      light: {
-        bg: '#e8f4fa',
-        secondary: '#d6edf9',
-        surface: '#f6fbff',
-        text: '#0b2e44',
-        muted: '#486474',
-        accent: '#006a7a',
-        line: '#739fb3',
-        success: '#167951',
-        danger: '#be432f',
-      },
-    },
-    {
-      bg: '#061522',
-      secondary: '#0c2434',
-      surface: '#0b1c2b',
-      text: '#d3efff',
-      muted: '#85aabe',
-      accent: '#4be5ef',
-      line: '#27526a',
-      heading: oswald,
-      body: plex,
-      mono,
-      pad: 18,
-      gap: 12,
-      success: '#67ecab',
-      danger: '#fd8061',
-      opacity: 15,
-    },
-    ['glass', 'emoji', 'round', 'nested', 'marketing', 'badges', 'huge'],
-    {
-      concept: 'Навигационный пульт с холодным светом, координатной сеткой и контурными индикаторами.',
-      layout:
-        'Радар в центре, цели слева, параметры полёта справа. Выделите активную цель перекрестием.',
-      actions:
-        'Разрешите выбирать цель и менять тягу. Связывайте показания скорости с положением регулятора.',
-      access: 'Предупреждения сопровождайте подписью и сменой формы.',
-      check: 'Проверьте смену цели и сигнал на максимальной тяге.',
-    },
-    {
-      concept: 'Navigation console with cool light, coordinate grid and outlined gauges.',
-      layout: 'Center the radar, targets left and flight data right. Mark the target with crosshairs.',
-      actions: 'Select targets and adjust thrust. Link speed to the throttle.',
-      access: 'Pair warning color with text and a shape change.',
-      check: 'Verify target switching and maximum thrust warning.',
-    },
-    () => import('./Hud'),
   ),
   preset(
     'cozy',

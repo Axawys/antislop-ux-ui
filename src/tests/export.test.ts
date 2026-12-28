@@ -16,8 +16,14 @@ const options: Options = {
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
     expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length)
-    for (const direction of ['web', 'desktop', 'mobile', 'games'])
-      expect(presets.filter((p) => p.category === direction).length).toBeGreaterThanOrEqual(4)
+    const counts = { web: 4, desktop: 6, mobile: 4, games: 2 }
+    for (const [direction, count] of Object.entries(counts)) {
+      expect(presets.filter((p) => p.category === direction)).toHaveLength(count)
+    }
+    const ids = presets.map((p) => p.id)
+    expect(ids).toEqual(expect.arrayContaining(['material', 'winui']))
+    expect(ids).not.toContain('fantasy')
+    expect(ids).not.toContain('hud')
   })
   it('проверяет контраст текста', () => {
     expect(contrast('#ffffff', '#000000')).toBeCloseTo(21)
@@ -78,7 +84,7 @@ describe('Экспорт', () => {
     }
   })
   it('поддерживает уровни детализации и нативные технологии', () => {
-    const p = presets[12]
+    const p = presets.find((style) => style.category === 'games')!
     const result = [0, 1, 2].map((detail) => generate(p, p, { ...options, detail, technology: 'Godot' }))
     expect(result[0].length).toBeLessThan(result[1].length)
     expect(result[1].length).toBeLessThan(result[2].length)
