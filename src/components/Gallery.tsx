@@ -1,9 +1,11 @@
 import { ContentPicker, useExample, useContent, type Category } from './Content'
 import { memo, useEffect, useRef, useState } from 'react'
-import { Gamepad2, Globe, LayoutGrid, Monitor, Smartphone } from 'lucide-react'
+import { Gamepad2, Globe, LayoutGrid, Monitor, Smartphone, Type } from 'lucide-react'
 import type { Preset } from '../presets/model'
 import { labels } from '../locale'
 import { Preview } from './Preview'
+import { FontCatalog } from './FontCatalog'
+import { localFonts } from '../tokens'
 import s from '../styles/app.module.css'
 const { directions } = labels
 const categories = { all: labels.all, ...directions }
@@ -45,7 +47,7 @@ const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
     </>
   )
 })
-export function Gallery({ presets }: { presets: Preset[] }) {
+export function Gallery({ presets, showFonts }: { presets: Preset[]; showFonts: boolean }) {
   const { category, setCategory, second } = useContent()
   const visible = category === 'all' ? presets : presets.filter((p) => p.category === category)
   return (
@@ -55,25 +57,45 @@ export function Gallery({ presets }: { presets: Preset[] }) {
           {(Object.keys(categories) as Category[]).map((k) => {
             const Icon = icons[k]
             return (
-              <button key={k} aria-pressed={category === k} onClick={() => setCategory(k)}>
+              <button
+                key={k}
+                aria-pressed={!showFonts && category === k}
+                onClick={() => {
+                  setCategory(k)
+                  if (showFonts) location.hash = ''
+                }}
+              >
                 <Icon />
                 {categories[k]}
                 <span>{presets.filter((p) => k === 'all' || p.category === k).length}</span>
               </button>
             )
           })}
+          <button
+            aria-pressed={showFonts}
+            onClick={() => {
+              location.hash = 'fonts'
+            }}
+          >
+            <Type /> Шрифты <span>{localFonts.length}</span>
+          </button>
         </nav>
-        {category !== 'all' && <ContentPicker direction={category} />}
+        {!showFonts && category !== 'all' && <ContentPicker direction={category} />}
       </div>
-      <div className={s.grid + ' ' + (grids[category] ?? '')}>
-        {visible.map((p) => (
-          <article key={p.id} className={s.card}>
-            <a href={'#' + p.id + (category === 'web' && second ? '/2' : '')}>
-              <Thumbnail preset={p} />
-            </a>
-          </article>
-        ))}
+      <div hidden={!showFonts}>
+        <FontCatalog />
       </div>
+      {!showFonts && (
+        <div className={s.grid + ' ' + (grids[category] ?? '')}>
+          {visible.map((p) => (
+            <article key={p.id} className={s.card}>
+              <a href={'#' + p.id + (category === 'web' && second ? '/2' : '')}>
+                <Thumbnail preset={p} />
+              </a>
+            </article>
+          ))}
+        </div>
+      )}
     </main>
   )
 }

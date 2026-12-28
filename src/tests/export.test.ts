@@ -16,7 +16,7 @@ const options: Options = {
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
     expect(new Set(presets.map((p) => p.id)).size).toBe(presets.length)
-    const counts = { web: 10, desktop: 7, mobile: 8, games: 5 }
+    const counts = { web: 10, desktop: 9, mobile: 10, games: 5 }
     for (const [direction, count] of Object.entries(counts)) {
       expect(presets.filter((p) => p.category === direction)).toHaveLength(count)
     }
@@ -27,6 +27,10 @@ describe('Каталог', () => {
   })
   it('связывает документацию разработчиков с лицензиями конкретных материалов', () => {
     for (const id of [
+      'localsend',
+      'localsend-mobile',
+      'skeuomorphism',
+      'skeuomorphism-mobile',
       'bootstrap',
       'primer',
       'docusaurus',
@@ -114,29 +118,39 @@ describe('Настройки', () => {
     expect(new Set(gameScreens.map((s) => s.id)).size).toBe(gameScreens.length)
     for (const { id } of gameScreens) expect(restoreContent({ games: id }).games).toBe(id)
   })
-  it.each(['messenger', 'timeline', 'transit', 'command', 'heraldry', 'rally'])(
-    'сохраняет собственные параметры %s в обеих темах',
-    (id) => {
-      for (const theme of Object.values(palettes)) {
-        const style = theme.find((p) => p.id === id)!
-        const restored = restore(style, {
-          tokens: { size: 18, accent: '#943077', blur: 16 },
-          rules: ['glass', 'unknown'],
-        })
-        expect(restored.tokens).toEqual({ ...style.tokens, size: 18, accent: '#943077' })
-        expect(restored.rules).toEqual(['glass'])
-        expect(restoreContent({ [style.category]: id })[style.category]).toBe(
-          style.category === 'games' ? '' : id,
+  it.each([
+    'messenger',
+    'timeline',
+    'transit',
+    'command',
+    'heraldry',
+    'rally',
+    'localsend',
+    'localsend-mobile',
+    'skeuomorphism',
+    'skeuomorphism-mobile',
+  ])('сохраняет собственные параметры %s в обеих темах', (id) => {
+    for (const theme of Object.values(palettes)) {
+      const style = theme.find((p) => p.id === id)!
+      const restored = restore(style, {
+        tokens: { size: 18, accent: '#943077', blur: 16 },
+        rules: ['glass', 'unknown'],
+      })
+      expect(restored.tokens).toEqual({ ...style.tokens, size: 18, accent: '#943077' })
+      expect(restored.rules).toEqual(['glass'])
+      expect(restoreContent({ [style.category]: id })[style.category]).toBe(
+        style.category === 'games' ? '' : id,
+      )
+      for (const lang of ['ru', 'en'] as const) {
+        const text = generate(style, restored, { ...options, lang })
+        expect(text).toContain('#943077')
+        expect(text).toContain(style.guide[lang].layout)
+        expect(text).not.toMatch(
+          /Набережная|Чашки|Площадь Мира|Лесной ручей|Лесные тропы|Тихая панда|Маршрут.pdf|ХРОНОГРАФ/,
         )
-        for (const lang of ['ru', 'en'] as const) {
-          const text = generate(style, restored, { ...options, lang })
-          expect(text).toContain('#943077')
-          expect(text).toContain(style.guide[lang].layout)
-          expect(text).not.toMatch(/Набережная|Чашки|Площадь Мира|Лесной ручей|Лесные тропы/)
-        }
       }
-    },
-  )
+    }
+  })
   it('восстанавливает афишу и передаёт настройки Bootstrap в обе версии промпта', () => {
     expect(restoreContent({ web: 'bootstrap' }).web).toBe('bootstrap')
     const preset = presets.find((p) => p.id === 'bootstrap')!

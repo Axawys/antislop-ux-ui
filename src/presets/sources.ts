@@ -32,8 +32,33 @@ const luanti = {
   ],
 }
 
+const localSend = {
+  name: 'LocalSend · Обмен файлами',
+  docs: 'https://localsend.org/',
+  terms: [
+    {
+      label: 'LocalSend · Экран отправки',
+      url: 'https://github.com/localsend/localsend/blob/main/app/lib/pages/tabs/send_tab.dart',
+    },
+    {
+      label: 'Код LocalSend · Apache 2.0',
+      url: 'https://github.com/localsend/localsend/blob/main/LICENSE',
+    },
+  ],
+}
+
+const dial = {
+  name: 'Andy Gock · Аналоговый циферблат',
+  docs: 'https://github.com/andygock/analog-clock',
+  terms: [{ label: 'Код Analog Clock · MIT', url: 'https://github.com/andygock/analog-clock#license' }],
+}
+
 // A license belongs to a specific implementation or document, not a visual direction.
 export const sources: Partial<Record<string, Source>> = {
+  localsend: localSend,
+  'localsend-mobile': localSend,
+  skeuomorphism: dial,
+  'skeuomorphism-mobile': dial,
   messenger: {
     name: 'Telegram · Папки и список чатов',
     docs: 'https://telegram.org/blog/folders',

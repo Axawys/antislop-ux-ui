@@ -19,7 +19,14 @@ export const restrictions = {
 }
 export type Rule = keyof typeof restrictions
 export type Language = 'ru' | 'en'
-export type Guide = { concept: string; layout: string; type: string; actions: string; check: string }
+export type Guide = {
+  title?: string
+  concept: string
+  layout: string
+  type: string
+  actions: string
+  check: string
+}
 export type Preset = {
   id: string
   storageKey: string

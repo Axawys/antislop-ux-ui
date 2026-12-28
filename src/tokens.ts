@@ -1,4 +1,4 @@
-export const fonts = [
+export const localFonts = [
   'Inter Variable',
   'Manrope Variable',
   'Roboto Variable',
@@ -7,10 +7,8 @@ export const fonts = [
   'PT Serif',
   'Press Start 2P',
   'IBM Plex Mono',
-  'system-ui',
-  'Georgia',
-  'monospace',
 ] as const
+export const fonts = [...localFonts, 'system-ui', 'Georgia', 'monospace'] as const
 export type Font = (typeof fonts)[number]
 export const groups = ['Цвета', 'Типографика', 'Геометрия', 'Эффекты'] as const
 type Control = {

@@ -1,3 +1,4 @@
+import { appStyles } from './appStyles'
 import { gameStyles } from './gameStyles'
 import { mobileStyles } from './mobileStyles'
 import { webStyles } from './webStyles'
@@ -625,6 +626,7 @@ const styles = [
     () => import('./WinUI'),
   ),
   liquidGlass(desktop, 'Карты', () => import('./CityMap')),
+  ...appStyles(desktop),
   preset(
     'notes',
     'iOS-inspired',
@@ -853,6 +855,7 @@ const styles = [
   ),
   liquidGlass(mobile, 'Погода', () => import('./Weather')),
   ...mobileStyles,
+  ...appStyles(mobile),
   preset(
     'pixel',
     'Retro Pixel',

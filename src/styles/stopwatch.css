@@ -1,0 +1,208 @@
+.screen .chrono {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space);
+  height: 100%;
+  padding: var(--space);
+  overflow-wrap: anywhere;
+  & .instrument {
+    display: grid;
+    gap: calc(var(--g) * 1.65);
+    justify-items: center;
+    align-content: center;
+  }
+  & .rim,
+  & .dial {
+    border-radius: 50%;
+    border: var(--edge);
+    background-color: var(--surface);
+  }
+  & .rim {
+    width: min(100%, 356px);
+    padding: 4%;
+    aspect-ratio: 1;
+    background-color: var(--secondary);
+    box-shadow: var(--lift);
+  }
+  & .dial {
+    position: relative;
+    height: 100%;
+  }
+  & .dial svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    font:
+      600 18px var(--heading),
+      sans-serif;
+    text-anchor: middle;
+  }
+  & .engraving {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+  & .units {
+    font-size: 11px;
+    fill: var(--muted);
+  }
+  & .needle {
+    fill: var(--accent);
+  }
+  & time {
+    position: absolute;
+    font-variant-numeric: tabular-nums;
+    background: var(--secondary);
+    padding: 0.1em 0.38em;
+    border-radius: calc(var(--radius) / 2);
+    font-size: 1.5em;
+    left: 50%;
+    top: 69%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 1;
+  }
+  & .keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--g);
+    width: 100%;
+  }
+  & .keys button {
+    background-color: var(--secondary);
+    font-weight: 600;
+    padding: 0.6em 0.3em;
+    min-height: 50px;
+    border: var(--edge);
+    box-shadow: var(--lift);
+  }
+  & .keys .action {
+    background-color: var(--accent);
+  }
+  & .keys svg {
+    width: 1.18em;
+  }
+  & .ledger {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: 270px;
+    overflow: hidden;
+  }
+  & header {
+    background-color: var(--secondary);
+    border-bottom: var(--edge);
+    padding: var(--space);
+  }
+  & h1 {
+    font-size: 1.5em;
+  }
+  & .record {
+    flex: 1 1 0;
+    overflow: auto;
+    min-height: 0;
+    padding: 0 var(--g);
+    outline-offset: -4px;
+  }
+  & .best {
+    padding: var(--g);
+    border-top: var(--edge);
+    background-color: var(--secondary);
+    color: var(--accent);
+  }
+  & table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  & th,
+  & td {
+    border-bottom: var(--edge);
+    padding: 0.85em 0.25em;
+  }
+  & th {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  & thead th {
+    position: sticky;
+    top: 0;
+    font-size: 0.9em;
+    background: var(--surface);
+  }
+  & tr > :first-child {
+    text-align: left;
+  }
+  & .record p {
+    margin: var(--space) auto;
+    max-width: 24ch;
+    text-align: center;
+  }
+}
+.screen[data-style^='skeuomorphism'] .chrono {
+  & .rim {
+    border-color: #0007;
+    background: conic-gradient(
+      from 25deg,
+      #929396,
+      #fafafc 11%,
+      #9b9b9a 20%,
+      #5f5e5e 25%,
+      #f5f4ed 39%,
+      #8f8e8d 52%,
+      #d0d0ca 58%,
+      #787879 68%,
+      #fafafa 79%,
+      #929396
+    );
+    box-shadow:
+      inset 1px 2px 3px #fffd,
+      inset -2px -3px 4px #0006,
+      0 3px 0 #353538,
+      2px 5px 6px #0004,
+      var(--lift);
+  }
+  & .dial {
+    border: 3px solid #474845;
+    box-shadow:
+      inset 2px 4px 11px #0006,
+      0 2px 1px #fffb,
+      0 -2px 1px #0006;
+    background-image: radial-gradient(ellipse at 30% 10%, #ffffff12, transparent 80%, #0001);
+  }
+  & .needle {
+    filter: drop-shadow(1px 2px 1px #0005);
+  }
+  & time {
+    background: color-mix(in srgb, var(--secondary) 75%, #a4ac7d);
+    box-shadow:
+      inset 1px 2px 4px #0005,
+      0 1px 1px #ffffff42;
+  }
+  & .ledger {
+    box-shadow:
+      inset 1px 2px 6px #0002,
+      0 1px 1px #ffffff47,
+      0 -1px 1px #0004;
+  }
+  & header {
+    background-image: linear-gradient(#ffffff14, #0001);
+    box-shadow:
+      inset 0 1px 1px #ffffff42,
+      0 1px 2px #0002;
+  }
+}
+@container (max-width: 600px) {
+  .screen .chrono {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    & .instrument {
+      gap: var(--space);
+    }
+    & header {
+      padding: var(--g) var(--space);
+    }
+  }
+}

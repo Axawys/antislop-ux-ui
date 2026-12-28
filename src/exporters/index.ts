@@ -88,7 +88,7 @@ export function generate(p: Preset, d: Design, o: Options) {
         'Create a new interface from the project requirements. Identify the primary action and reading order of each screen. Build the main flow from reusable components and carry their styling through the remaining screens.',
       )
   const result = [
-    (md ? '# ' : '') + p.name,
+    (md ? '# ' : '') + (guide.title ?? p.name),
     task,
     section(t('Характер стиля', 'Visual direction'), guide.concept),
     section(t('Композиция', 'Composition'), guide.layout),

@@ -1,0 +1,104 @@
+.options,
+.size,
+.list header,
+.list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.options {
+  background: var(--soft);
+  border-radius: 9px;
+  padding: 18px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.input {
+  flex: 1;
+  position: relative;
+}
+.input input {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 400;
+  padding-right: 44px;
+  text-overflow: ellipsis;
+}
+.input button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+.size {
+  margin-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.size input {
+  height: 32px;
+}
+.size span {
+  min-width: 5ch;
+}
+.note {
+  margin: 14px 0 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 72px);
+}
+.list article {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 32px;
+}
+.list header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.list a {
+  color: var(--accent);
+  font-weight: 550;
+  font-size: 14px;
+  min-height: 40px;
+  gap: 7px;
+}
+.list a:hover {
+  text-decoration: underline;
+}
+.list p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .options {
+    padding: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .input {
+    flex-basis: 100%;
+  }
+  .size {
+    margin: 0;
+    width: 100%;
+  }
+  .size input {
+    flex: 1;
+  }
+}
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list h2 {
+    font-size: 18px;
+  }
+}

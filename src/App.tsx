@@ -71,7 +71,7 @@ export default function App() {
       {themeError && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
       <ContentProvider preset={preset} detail={page.endsWith('/2')}>
         <div hidden={!!preset}>
-          <Gallery presets={presets} />
+          <Gallery presets={presets} showFonts={page === 'fonts'} />
         </div>
         {preset && <Editor key={preset.storageKey} preset={preset} />}
         {preset && guide && <StyleGuide preset={preset} close={closeGuide} />}
