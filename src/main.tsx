@@ -1,0 +1,13 @@
+import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/inter'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/roboto'
+import '@fontsource-variable/oswald'
+import '@fontsource-variable/ibm-plex-sans'
+import '@fontsource/pt-serif/400.css'
+import '@fontsource/pt-serif/700.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/press-start-2p/400.css'
+import './styles/global.css'
+import App from './App'
+createRoot(document.getElementById('root')!).render(<App />)

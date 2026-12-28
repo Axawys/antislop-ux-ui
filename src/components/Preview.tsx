@@ -1,0 +1,67 @@
+import { memo, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { contrast, variables, type Tokens } from '../tokens'
+import type { Preset } from '../presets/model'
+import css from '../styles/demo.css?inline'
+import { useGamepad } from '../hooks/gamepad'
+
+export const Preview = memo(function Preview({
+  preset,
+  tokens,
+  thumbnail = false,
+  compact = false,
+  zoom = false,
+}: {
+  preset: Preset
+  tokens: Tokens
+  thumbnail?: boolean
+  compact?: boolean
+  zoom?: boolean
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [shadow, setShadow] = useState<ShadowRoot>()
+  const phone = preset.category === 'mobile' || compact
+  const width = phone ? 390 : 840
+  const height = phone ? 844 : 510
+  useLayoutEffect(() => {
+    const host = ref.current!
+    setShadow(host.shadowRoot ?? host.attachShadow({ mode: 'open' }))
+    const observer = new ResizeObserver(([entry]) => {
+      const { width: w, height: h } = entry.contentRect
+      const scale = Math.min(w / width, h / height, thumbnail ? 1 : 1.35)
+      host.style.setProperty('--scale', String(zoom ? 1 : scale))
+    })
+    observer.observe(host)
+    return () => observer.disconnect()
+  }, [width, height, thumbnail, zoom])
+  useGamepad(shadow, !thumbnail && preset.category === 'games')
+  const colors = {
+    ...variables(tokens, preset.active),
+    '--on-accent': contrast(String(tokens.accent), '#ffffff') >= 4.5 ? '#ffffff' : '#101010',
+  }
+  const Demo = preset.Preview
+  return (
+    <div ref={ref} inert={thumbnail} aria-hidden={thumbnail} style={{ width: '100%', height: '100%' }}>
+      {shadow &&
+        createPortal(
+          <>
+            <style>{css}</style>
+            <div
+              className={
+                'screen' +
+                (thumbnail ? ' thumb' : '') +
+                (zoom ? ' zoom' : '') +
+                (phone ? ' portrait' : '')
+              }
+              style={{ ...colors, width, height }}
+            >
+              <Suspense fallback={null}>
+                <Demo compact={compact} />
+              </Suspense>
+            </div>
+          </>,
+          shadow,
+        )}
+    </div>
+  )
+})

@@ -1,0 +1,384 @@
+.editor {
+  outline: none;
+  --toolbar: 70px;
+}
+.toolbar,
+.toolbar a,
+.history,
+.previewTools,
+.previewTools div,
+.workspace aside header,
+.group > button,
+.field > div,
+.color,
+.buttons {
+  display: flex;
+  align-items: center;
+}
+.toolbar {
+  padding: 0 3%;
+  height: var(--toolbar);
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar h1 {
+  font-size: 21px;
+}
+.toolbar [aria-pressed='true'] {
+  color: var(--favorite);
+}
+.history {
+  margin-left: auto;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.history button:last-child {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+.primary {
+  color: white;
+  background: #1856ee;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-weight: 550;
+  font-size: 14px;
+}
+.primary:not(:disabled):hover {
+  background: #1246c8;
+  color: white;
+}
+.workspace {
+  display: flex;
+  height: calc(100dvh - 73px - var(--toolbar));
+  min-height: 400px;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  background: var(--soft);
+}
+.previewTools {
+  padding: 10px 18px;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.previewTools div {
+  margin-right: auto;
+  gap: 4px;
+}
+.previewTools button {
+  padding: 8px;
+  min-height: 36px;
+  border-radius: 5px;
+}
+.previewTools button[aria-pressed='true'] {
+  background: var(--subtle);
+  color: var(--accent);
+}
+.previewTools button:hover {
+  background: var(--hover);
+}
+.previewTools > button:first-child {
+  margin-left: auto;
+}
+.canvas {
+  flex: 1;
+  min-height: 0;
+  margin: 6px 20px 24px;
+}
+.workspace aside {
+  width: 326px;
+  border-left: 1px solid var(--line);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.workspace aside header {
+  padding: 18px 20px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.workspace aside h2 {
+  font-size: 18px;
+}
+.full {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+.full .workspace {
+  height: 100dvh;
+}
+.hidden,
+.mobile {
+  display: none;
+}
+.group {
+  border-bottom: 1px solid var(--line);
+}
+.group > button {
+  width: 100%;
+  padding: 16px 20px;
+  justify-content: space-between;
+  font-weight: 600;
+}
+.group > button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.controls {
+  padding: 0 20px 16px;
+  font-size: 13px;
+  display: grid;
+  gap: 14px;
+}
+.controls p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.controls .warning {
+  color: var(--favorite);
+}
+.field {
+  display: grid;
+  gap: 5px;
+}
+.field > div {
+  gap: 8px;
+}
+.field span {
+  margin-right: auto;
+}
+.field button {
+  color: var(--muted);
+  width: 18px;
+  height: 24px;
+}
+.field button svg {
+  width: 15px;
+  height: 15px;
+}
+.field output {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.color {
+  gap: 5px;
+}
+.color input[type='color'] {
+  padding: 0;
+  width: 27px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.color input:last-child {
+  width: 80px;
+  padding: 5px;
+  font: 13px monospace;
+}
+.rule {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  cursor: pointer;
+}
+.rule input {
+  margin: 2px 0 0;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.rule:has(:disabled) {
+  color: var(--muted);
+}
+.export {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 22px;
+  font-size: 14px;
+}
+.fields,
+.fields label,
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.fields label {
+  gap: 5px;
+  font-weight: 550;
+}
+.fields label :is(textarea, select) {
+  font-weight: 400;
+}
+.output textarea {
+  flex: 1;
+  min-height: 260px;
+  resize: none;
+  font: 13px/1.6 monospace;
+  padding: 16px;
+  background: var(--soft);
+}
+.buttons {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.output span {
+  min-height: 1.4em;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .workspace aside {
+    width: 290px;
+  }
+  .history span {
+    display: none;
+  }
+  .toolbar {
+    gap: 12px;
+  }
+  .toolbar h1 {
+    font-size: 18px;
+  }
+  .export {
+    grid-template-columns: 36% 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .desktop {
+    display: none;
+  }
+  .mobile {
+    display: flex;
+  }
+  .workspace {
+    height: calc(100dvh - 73px - var(--toolbar));
+    flex-direction: column;
+  }
+  .stage {
+    min-height: 0;
+  }
+  .workspace aside {
+    display: none;
+  }
+  .workspace .visible {
+    display: block;
+    width: 100%;
+    height: 44%;
+    z-index: 4;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .workspace aside header {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 2;
+    padding: 12px 20px;
+  }
+  .toolbar {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .history {
+    gap: 10px;
+  }
+  .history button:last-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .toolbar h1 {
+    font-size: 16px;
+  }
+  .canvas {
+    margin: 0 8px 12px;
+  }
+  .previewTools {
+    padding: 8px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .export {
+    display: flex;
+    flex-direction: column;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .fields label:has(textarea),
+  .fields label:nth-child(5),
+  .fields > input,
+  .fields label:first-child {
+    grid-column: 1/-1;
+  }
+  .fields textarea {
+    height: 72px;
+  }
+  .output textarea {
+    min-height: 35dvh;
+  }
+  .buttons {
+    gap: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) {
+  .workspace {
+    height: calc(100dvh - 97px - var(--toolbar));
+  }
+}
+@media (max-width: 560px) {
+  .editor {
+    --toolbar: 96px;
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    padding: 6px 4%;
+    gap: 6px 12px;
+  }
+  .toolbar h1 {
+    grid-column: 2;
+  }
+  .history {
+    grid-column: 1/3;
+    margin: 0;
+    gap: 18px;
+  }
+  .history span {
+    display: inline;
+  }
+  .toolbar .primary {
+    grid-column: 3;
+    padding: 8px 13px;
+  }
+  .previewTools button {
+    padding: 6px;
+    gap: 4px;
+  }
+  .previewTools div {
+    gap: 0;
+  }
+  .previewTools svg {
+    width: 17px;
+  }
+  .buttons {
+    justify-content: space-between;
+  }
+  .fields select {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+  .fields label:nth-child(4) {
+    grid-column: 1/-1;
+  }
+}

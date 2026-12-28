@@ -1,0 +1,242 @@
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.screen {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  overflow: auto;
+  container-type: inline-size;
+  isolation: isolate;
+  color: var(--text);
+  background: var(--bg);
+  font:
+    var(--weight) var(--size)/var(--leading) var(--body),
+    sans-serif;
+  letter-spacing: var(--tracking);
+  --edge: var(--stroke) solid var(--line);
+  --space: calc(var(--pad) * var(--density));
+  --g: calc(var(--gap) * var(--density));
+  --lift: 0 calc(var(--shadow) * 0.5) var(--shadow) #0003;
+  --panel: color-mix(in srgb, var(--surface), transparent var(--opacity));
+  --ink: var(--text);
+}
+.thumb {
+  overflow: hidden;
+}
+:host(:has(.zoom)) {
+  overflow: auto;
+}
+.screen.zoom {
+  left: 0;
+  top: 0;
+  transform: none;
+}
+.thumb.portrait {
+  box-shadow: 0 10px 24px #0002;
+}
+.screen button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.screen :is(h1, h2, h3, p, figure) {
+  margin: 0;
+}
+.screen :is(h1, h2, h3) {
+  font-family: var(--heading), sans-serif;
+  line-height: 1.04;
+  font-weight: calc(var(--weight) + 200);
+  letter-spacing: calc(var(--tracking) - 0.035em);
+}
+.screen h1 {
+  font-size: 2.6em;
+}
+.screen h2 {
+  font-size: 1.6em;
+}
+.screen button,
+.screen input,
+.screen textarea,
+.screen select {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.screen button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  transition:
+    transform var(--duration),
+    background var(--duration),
+    color var(--duration);
+  border-radius: var(--radius);
+}
+.screen button:hover {
+  color: var(--accent);
+  transform: translateY(calc(-1 * var(--motion)));
+}
+.screen button:active {
+  transform: translateY(var(--motion));
+}
+.screen :focus-visible,
+.game :focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.screen svg {
+  flex-shrink: 0;
+}
+.screen img {
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
+}
+.screen small {
+  color: var(--muted);
+  font-size: 0.84em;
+}
+.screen .row {
+  display: flex;
+  align-items: center;
+  gap: var(--g);
+}
+.screen .between {
+  justify-content: space-between;
+}
+.screen .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+}
+.screen .panel {
+  background: var(--panel);
+  border: var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  padding: var(--space);
+}
+.screen .action {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.65em 1em;
+  box-shadow: var(--lift);
+  border: var(--edge);
+}
+.screen .action:hover {
+  color: var(--on-accent);
+  filter: brightness(0.92);
+}
+.screen .accent {
+  color: var(--accent);
+}
+.screen .mono {
+  font-family: var(--mono), monospace;
+}
+.screen .grow {
+  flex: 1;
+  min-width: 0;
+}
+.screen .muted {
+  color: var(--muted);
+}
+.screen .active {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.screen .phone {
+  touch-action: pan-y;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  padding: calc(var(--space) + env(safe-area-inset-top)) var(--space)
+    calc(var(--space) + env(safe-area-inset-bottom));
+}
+.phone button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.phone input,
+.phone textarea {
+  width: 100%;
+  padding: 12px;
+  background: var(--secondary);
+  border-radius: var(--radius);
+}
+.phone footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-around;
+  gap: 6px;
+  border-top: var(--edge);
+  padding-top: 12px;
+}
+.phone footer button {
+  flex-direction: column;
+  font-size: 0.81em;
+}
+.phone .item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px;
+  text-align: left;
+  width: 100%;
+  border-bottom: var(--edge);
+}
+.phone .item:last-child {
+  border-bottom: 0;
+}
+.phone .item span {
+  overflow-wrap: anywhere;
+}
+.phone .panel {
+  padding: 10px;
+}
+.phone .selected {
+  background: var(--secondary);
+  color: var(--accent);
+}
+.phone h1 {
+  font-size: 2em;
+}
+.screen .game {
+  min-height: 100%;
+  padding: var(--space);
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+}
+.game button {
+  padding: 0.55em 0.85em;
+  border: var(--edge);
+  background: var(--secondary);
+}
+.game button[aria-pressed='true'] {
+  color: var(--accent);
+  outline: 2px solid currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
