@@ -22,10 +22,10 @@ export type Language = 'ru' | 'en'
 export type Guide = { concept: string; layout: string; actions: string; access: string; check: string }
 export type Preset = {
   id: string
+  storageKey: string
   name: string
   category: Direction
   description: string
-  tags: string[]
   tokens: Tokens
   active: Key[]
   rules: Rule[]
@@ -33,6 +33,8 @@ export type Preset = {
   Preview: ComponentType<{ compact: boolean }>
 }
 export type Design = { tokens: Tokens; rules: Rule[] }
+type Palette = Pick<Tokens, 'bg' | 'surface' | 'secondary' | 'text' | 'muted' | 'accent' | 'line'> &
+  Partial<Pick<Tokens, 'success' | 'danger'>>
 export function allowed(rule: Rule, t: Tokens) {
   return !(
     (rule === 'round' && Number(t.radius) > 16) ||
@@ -46,25 +48,34 @@ export function preset(
   name: string,
   category: Direction,
   description: string,
-  tags: string,
+  alternate: { dark: Palette } | { light: Palette },
   overrides: Partial<Tokens>,
   rules: Rule[],
   ru: Guide,
   en: Guide,
   load: () => Promise<{ default: Preset['Preview'] }>,
-): Preset {
+) {
   const tokens = { ...defaults, ...overrides }
   const active = keys.filter((k) => !['mono', 'success', 'danger'].includes(k) || k in overrides)
-  return {
+  const original: Preset = {
     id,
+    storageKey: id,
     name,
     category,
     description,
-    tags: tags.split(' '),
     tokens,
     active,
     rules: rules.filter((r) => allowed(r, tokens)),
     guide: { ru, en },
     Preview: lazy(load),
   }
+  // Keep the original storage key for existing edits and isolate changes to the other palette.
+  const variant = (theme: string, colors: Palette): Preset => ({
+    ...original,
+    storageKey: id + '-' + theme,
+    tokens: { ...tokens, ...colors },
+  })
+  return 'dark' in alternate
+    ? { light: original, dark: variant('dark', alternate.dark) }
+    : { light: variant('light', alternate.light), dark: original }
 }

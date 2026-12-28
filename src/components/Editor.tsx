@@ -21,7 +21,7 @@ import { restore, useStorage } from '../hooks/storage'
 import type { Design, Preset } from '../presets/model'
 import s from '../styles/editor.module.css'
 function useDesign(preset: Preset) {
-  const [design, save, error] = useStorage(preset.id, (v) => restore(preset, v))
+  const [design, save, error] = useStorage(preset.storageKey, (v) => restore(preset, v))
   const [past, undo] = useState<Design[]>([])
   const [future, redo] = useState<Design[]>([])
   const last = useRef({ key: '', time: 0 })

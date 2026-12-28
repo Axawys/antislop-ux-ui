@@ -5,13 +5,23 @@ const web = 'web',
   desktop = 'desktop',
   mobile = 'mobile',
   games = 'games'
-export const presets = [
+const styles = [
   preset(
     'swiss',
     'Swiss Minimalism',
     web,
     'Архитектурное бюро',
-    'сетка швейцарский минимализм светлый архитектура',
+    {
+      dark: {
+        bg: '#141414',
+        secondary: '#202020',
+        surface: '#262626',
+        text: '#f8f8f8',
+        muted: '#b7b7b7',
+        accent: '#ff5245',
+        line: '#444444',
+      },
+    },
     { size: 15, weight: 500, tracking: -0.3, pad: 30, accent: '#ef3023', mono },
     ['gradient', 'glow', 'glass', 'shadow', 'nested', 'emoji', 'decor', 'fake', 'badges'],
     {
@@ -41,7 +51,17 @@ export const presets = [
     'Editorial',
     web,
     'Журнал о культуре',
-    'журнал антиква статьи светлый искусство',
+    {
+      dark: {
+        bg: '#211e1a',
+        secondary: '#2d2923',
+        surface: '#352f28',
+        text: '#fbf3e5',
+        muted: '#c8bbaa',
+        accent: '#ff8055',
+        line: '#9f9383',
+      },
+    },
     {
       bg: '#faf6ec',
       surface: '#fffcf4',
@@ -83,7 +103,17 @@ export const presets = [
     'Neo-Brutalism',
     web,
     'Креативная студия',
-    'яркий контраст студия геометрия брутализм',
+    {
+      dark: {
+        bg: '#19161e',
+        secondary: '#2a2336',
+        surface: '#342940',
+        text: '#ffda32',
+        muted: '#efe2ff',
+        accent: '#ff9fcc',
+        line: '#ffda32',
+      },
+    },
     {
       bg: '#ffda32',
       surface: '#fffef2',
@@ -124,7 +154,17 @@ export const presets = [
     'Japanese Minimalism',
     web,
     'Магазин керамики',
-    'светлый минимализм японский магазин природа',
+    {
+      dark: {
+        bg: '#201f1b',
+        secondary: '#2b2924',
+        surface: '#312e27',
+        text: '#f5ede1',
+        muted: '#c1b6a4',
+        accent: '#dab28b',
+        line: '#675f51',
+      },
+    },
     {
       bg: '#f6f3eb',
       secondary: '#e9e4d7',
@@ -164,7 +204,17 @@ export const presets = [
     'Native Desktop',
     desktop,
     'Файловый менеджер',
-    'светлый файлы папки рабочий стол',
+    {
+      dark: {
+        bg: '#161b24',
+        secondary: '#202733',
+        surface: '#242c39',
+        text: '#f0f3f7',
+        muted: '#b2bece',
+        accent: '#71a8ff',
+        line: '#3f4a59',
+      },
+    },
     {
       bg: '#f8fafc',
       secondary: '#e9eef6',
@@ -205,7 +255,19 @@ export const presets = [
     'Industrial',
     desktop,
     'Мониторинг серверов',
-    'тёмный графики данные сервер терминал',
+    {
+      light: {
+        bg: '#f3f6f7',
+        secondary: '#e4ebee',
+        surface: '#ffffff',
+        text: '#15212a',
+        muted: '#485c69',
+        accent: '#007765',
+        line: '#b9c9cf',
+        success: '#19743c',
+        danger: '#b43a17',
+      },
+    },
     {
       bg: '#161b20',
       secondary: '#20282f',
@@ -227,7 +289,8 @@ export const presets = [
     },
     ['glass', 'gradient', 'emoji', 'nested', 'marketing', 'shadow', 'round', 'huge'],
     {
-      concept: 'Технический пульт. Тёмный металл, моноширинные показания и бирюзовые тренды.',
+      concept:
+        'Технический пульт. Металлические поверхности, моноширинные показания и бирюзовые тренды.',
       layout:
         'Сверху разместите три метрики, ниже график с осями и таблицу узлов. Выровняйте числа по правому краю.',
       actions: 'По выбору метрики меняйте график и единицы. Фильтруйте таблицу по состоянию узла.',
@@ -235,7 +298,7 @@ export const presets = [
       check: 'Проверьте согласованность единиц, подписей осей и текущего значения.',
     },
     {
-      concept: 'Technical console with dark metal, monospaced readings and turquoise trends.',
+      concept: 'Technical console with metallic surfaces, monospaced readings and turquoise trends.',
       layout: 'Place three metrics above a labeled chart and node table. Right-align figures.',
       actions: 'Switch chart and units with the metric. Filter nodes by status.',
       access: 'Pair status colors with text. Supply chart range and numeric values.',
@@ -248,7 +311,17 @@ export const presets = [
     'Professional Tools',
     desktop,
     'Фоторедактор',
-    'тёмный инструменты фото редактор',
+    {
+      light: {
+        bg: '#e9eaed',
+        secondary: '#d9dce2',
+        surface: '#f7f8fa',
+        text: '#292c32',
+        muted: '#555b64',
+        accent: '#1d60c5',
+        line: '#c3c6cd',
+      },
+    },
     {
       bg: '#252629',
       secondary: '#1c1c1e',
@@ -289,7 +362,17 @@ export const presets = [
     'Retro Computing',
     desktop,
     'Текстовый редактор',
-    'ретро пиксель окна текст',
+    {
+      dark: {
+        bg: '#092e31',
+        secondary: '#181b20',
+        surface: '#32363a',
+        text: '#efefef',
+        muted: '#bbc1c8',
+        accent: '#394f9c',
+        line: '#727d89',
+      },
+    },
     {
       bg: '#05908b',
       secondary: '#aaaead',
@@ -329,7 +412,17 @@ export const presets = [
     'iOS-inspired',
     mobile,
     'Заметки',
-    'светлый мобильный заметки ios',
+    {
+      dark: {
+        bg: '#151517',
+        secondary: '#242427',
+        surface: '#212124',
+        text: '#fafafa',
+        muted: '#a5a5af',
+        accent: '#ffbc44',
+        line: '#36363c',
+      },
+    },
     {
       bg: '#f5f5f7',
       secondary: '#ececf0',
@@ -365,7 +458,18 @@ export const presets = [
     'Material-inspired',
     mobile,
     'Менеджер задач',
-    'мобильный светлый задачи планировщик',
+    {
+      dark: {
+        bg: '#201f2c',
+        secondary: '#35314d',
+        surface: '#2b293c',
+        text: '#f2f0ff',
+        muted: '#b6b3ca',
+        accent: '#b8aeff',
+        line: '#4d4965',
+        success: '#358462',
+      },
+    },
     {
       bg: '#f9f8ff',
       secondary: '#e6e2fc',
@@ -405,7 +509,18 @@ export const presets = [
     'Soft Minimalism',
     mobile,
     'Трекер привычек',
-    'мобильный пастельный привычки светлый',
+    {
+      dark: {
+        bg: '#19241e',
+        secondary: '#273d31',
+        surface: '#233229',
+        text: '#eff6ef',
+        muted: '#aec5b3',
+        accent: '#8ad4a6',
+        line: '#415849',
+        success: '#357550',
+      },
+    },
     {
       bg: '#f7f6f1',
       secondary: '#e3ecdf',
@@ -446,7 +561,17 @@ export const presets = [
     'Editorial Mobile',
     mobile,
     'Читалка',
-    'мобильный книги журнал антиква светлый',
+    {
+      dark: {
+        bg: '#161f29',
+        secondary: '#26323e',
+        surface: '#1e2a35',
+        text: '#f8edd6',
+        muted: '#c8bda8',
+        accent: '#f9a476',
+        line: '#526071',
+      },
+    },
     {
       bg: '#f9f4e8',
       secondary: '#eee5d6',
@@ -484,7 +609,17 @@ export const presets = [
     'Dark Fantasy',
     games,
     'Экипировка героя',
-    'тёмный рпг инвентарь фэнтези',
+    {
+      light: {
+        bg: '#efe5cf',
+        secondary: '#dfd0b4',
+        surface: '#fff4dc',
+        text: '#362414',
+        muted: '#6a5138',
+        accent: '#89471a',
+        line: '#9f8560',
+      },
+    },
     {
       bg: '#191715',
       secondary: '#29241f',
@@ -525,7 +660,18 @@ export const presets = [
     'Retro Pixel',
     games,
     'Пиксельное приключение',
-    'пиксель ретро меню игра яркий тёмный',
+    {
+      light: {
+        bg: '#fff5cf',
+        secondary: '#ffdfb4',
+        surface: '#fff4de',
+        text: '#301d42',
+        muted: '#6d467d',
+        accent: '#8c321a',
+        line: '#4c2b61',
+        danger: '#c03436',
+      },
+    },
     {
       bg: '#271e40',
       secondary: '#473358',
@@ -567,7 +713,19 @@ export const presets = [
     'Sci-Fi HUD',
     games,
     'Панель космического корабля',
-    'тёмный космос радар корабль sci-fi',
+    {
+      light: {
+        bg: '#e8f4fa',
+        secondary: '#d6edf9',
+        surface: '#f6fbff',
+        text: '#0b2e44',
+        muted: '#486474',
+        accent: '#006a7a',
+        line: '#739fb3',
+        success: '#167951',
+        danger: '#be432f',
+      },
+    },
     {
       bg: '#061522',
       secondary: '#0c2434',
@@ -609,7 +767,17 @@ export const presets = [
     'Cozy Adventure',
     games,
     'Диалоги и инвентарь',
-    'уютный игра природа светлый',
+    {
+      dark: {
+        bg: '#232b21',
+        secondary: '#2f3e2e',
+        surface: '#263626',
+        text: '#fff3d8',
+        muted: '#c7d2ba',
+        accent: '#aed59e',
+        line: '#957849',
+      },
+    },
     {
       bg: '#efe2c0',
       secondary: '#dfd2ad',
@@ -648,3 +816,8 @@ export const presets = [
     () => import('./Cozy'),
   ),
 ]
+
+export const palettes = {
+  light: styles.map((style) => style.light),
+  dark: styles.map((style) => style.dark),
+}

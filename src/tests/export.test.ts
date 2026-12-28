@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { presets } from '../presets'
+import { palettes } from '../presets'
 import { restore } from '../hooks/storage'
 import { generate, type Options } from '../exporters'
 import { allowed, type Design } from '../presets/model'
 import { contrast, variables } from '../tokens'
+const presets = palettes.light
 const options: Options = {
   detail: 1,
   lang: 'ru',
@@ -20,8 +21,18 @@ describe('Каталог', () => {
   })
   it('проверяет контраст текста', () => {
     expect(contrast('#ffffff', '#000000')).toBeCloseTo(21)
-    for (const p of presets)
+    for (const p of [...palettes.light, ...palettes.dark])
       expect(contrast(String(p.tokens.bg), String(p.tokens.text)), p.id).toBeGreaterThanOrEqual(4.5)
+  })
+  it('сохраняет состав каталога и разделяет настройки двух тем', () => {
+    expect(palettes.dark.map((p) => p.id)).toEqual(palettes.light.map((p) => p.id))
+    for (const [index, light] of palettes.light.entries()) {
+      const dark = palettes.dark[index]
+      expect(light.storageKey).not.toEqual(dark.storageKey)
+      expect(light.tokens.bg).not.toEqual(dark.tokens.bg)
+      expect(dark.active).toEqual(light.active)
+      expect(generate(dark, dark, options)).toContain(dark.tokens.bg)
+    }
   })
 })
 describe('Настройки', () => {

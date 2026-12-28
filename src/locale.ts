@@ -2,11 +2,7 @@ import type { Direction, Language } from './presets/model'
 
 type Messages = {
   directions: Record<Direction, string>
-  catalog: string
-  styles: string
-  search: string
   all: string
-  filters: string
 }
 
 const messages: Record<Language, Messages> = {
@@ -17,19 +13,11 @@ const messages: Record<Language, Messages> = {
       mobile: 'Мобильные приложения',
       games: 'Игры',
     },
-    catalog: 'Каталог',
-    styles: 'Каталог стилей',
-    search: 'Поиск по стилям',
     all: 'Все',
-    filters: 'Фильтры',
   },
   en: {
     directions: { web: 'Websites', desktop: 'Desktop apps', mobile: 'Mobile apps', games: 'Games' },
-    catalog: 'Catalog',
-    styles: 'Style catalog',
-    search: 'Search styles',
     all: 'All',
-    filters: 'Filters',
   },
 }
 export const labels = messages.ru

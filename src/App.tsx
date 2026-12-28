@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { LayoutGrid, Moon, Sun } from 'lucide-react'
-import { presets } from './presets'
-import { labels } from './locale'
+import { Moon, Sun } from 'lucide-react'
+import { palettes } from './presets'
 import { useStorage } from './hooks/storage'
 import { Gallery } from './components/Gallery'
 import { Editor } from './components/Editor'
@@ -22,6 +21,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
+  const presets = dark ? palettes.dark : palettes.light
   const preset = presets.find((p) => p.id === page)
   return (
     <>
@@ -31,12 +31,6 @@ export default function App() {
             <img src={logo} alt="" />
             АнтиСлоп UX/UI
           </a>
-          <nav>
-            <a href="#" aria-current={!preset ? 'page' : undefined}>
-              <LayoutGrid />
-              {labels.catalog}
-            </a>
-          </nav>
           <div className={s.tools}>
             <button
               className={s.icon}
@@ -65,9 +59,9 @@ export default function App() {
       </header>
       {themeError && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
       <div hidden={!!preset}>
-        <Gallery />
+        <Gallery presets={presets} />
       </div>
-      {preset && <Editor key={preset.id} preset={preset} />}
+      {preset && <Editor key={preset.storageKey} preset={preset} />}
     </>
   )
 }
