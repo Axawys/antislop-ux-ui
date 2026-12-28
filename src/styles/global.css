@@ -1,3 +1,8 @@
+@font-face {
+  font-family: 'Monocraft';
+  src: url('/fonts/Monocraft.ttf') format('truetype');
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }

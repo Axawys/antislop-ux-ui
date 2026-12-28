@@ -20,7 +20,7 @@ const families = [
   { name: 'Manrope', font: fonts[1], group: 1 },
   { name: 'IBM Plex Mono', font: fonts[7], group: 3 },
   { name: 'Oswald', font: fonts[4], group: 1 },
-  { name: 'Georgia', font: fonts[9], group: 2 },
+  { name: 'Georgia', font: 'Georgia', group: 2 },
 ]
 const sections = [
   { title: 'Все шрифты', icon: Library },

@@ -5,9 +5,14 @@ import { fonts } from '../tokens'
 
 it('предлагает отдельный локальный архив для каждого несистемного шрифта редактора', () => {
   expect(specimens.map(({ family }) => family)).toEqual(
-    fonts.filter((name) => !['Georgia', 'system-ui', 'monospace'].includes(name)),
+    fonts.filter((name) => !['Georgia', 'system-ui', 'monospace', 'Impact'].includes(name)),
   )
   expect(new Set(specimens.map(({ file }) => file)).size).toBe(specimens.length)
+})
+it('доступен системный Impact и локальный Monocraft', () => {
+  expect(fonts).toContain('Impact')
+  expect(specimens.map(({ family }) => family)).not.toContain('Impact')
+  expect(readFileSync('public/fonts/Monocraft.ttf').readUInt32BE(0)).toBe(0x00010000)
 })
 it.each(specimens)('$name · содержит TTF и лицензию в ZIP', ({ file }) => {
   expect(file).toMatch(/^fonts\/[a-z0-9]+\.zip$/)

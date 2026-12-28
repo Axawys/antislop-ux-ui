@@ -126,7 +126,9 @@ export function Settings({
                             onChange={(e) => update(k, e.target.value)}
                           >
                             {fonts.map((v) => (
-                              <option key={v}>{v}</option>
+                              <option key={v} value={v}>
+                                {v === 'Impact' ? 'Impact · системный' : v}
+                              </option>
                             ))}
                           </select>
                         )}

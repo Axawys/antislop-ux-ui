@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, X } from 'lucide-react'
 import { localFonts } from '../tokens'
 import s from '../styles/fonts.module.css'
@@ -12,11 +12,19 @@ export const specimens = localFonts.map((family) => {
 })
 
 export function FontCatalog() {
+  const [impact, setImpact] = useState<boolean>()
+  useEffect(() => {
+    const face = new FontFace('Impact', 'local("Impact")')
+    face.load().then(
+      () => setImpact(true),
+      () => setImpact(false),
+    )
+  }, [])
   const [text, setText] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const [size, setSize] = useState(28)
   return (
-    <section aria-label="Бесплатные шрифты">
+    <section aria-label="Образцы шрифтов">
       <div className={s.options}>
         <label htmlFor="specimen-text">Текст для всех шрифтов</label>
         <div className={s.input}>
@@ -55,7 +63,7 @@ export function FontCatalog() {
         </label>
       </div>
       <p className={s.note}>
-        Все шрифты поддерживают кириллицу. В каждом ZIP-архиве есть файлы TTF и лицензия SIL OFL 1.1.
+        В ZIP-архивах есть шрифты с кириллицей в формате TTF и лицензия SIL OFL 1.1.
       </p>
       <div className={s.list}>
         {specimens.map(({ family, name, file }) => (
@@ -75,6 +83,29 @@ export function FontCatalog() {
             </p>
           </article>
         ))}
+        <article>
+          <header>
+            <h2>Impact</h2>
+            <a
+              href="https://learn.microsoft.com/en-us/typography/font-list/impact"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Лицензия Microsoft
+            </a>
+          </header>
+          {impact ? (
+            <p dir="auto" style={{ fontFamily: 'Impact', fontSize: size }}>
+              {text.trim() ? text : sample}
+            </p>
+          ) : (
+            <span className={s.note} role="status">
+              {impact === false
+                ? 'Для просмотра установите Impact на устройстве.'
+                : 'Проверяем наличие Impact…'}
+            </span>
+          )}
+        </article>
       </div>
     </section>
   )

@@ -77,7 +77,7 @@ export function Gallery({ presets, showFonts }: { presets: Preset[]; showFonts: 
               location.hash = 'fonts'
             }}
           >
-            <Type /> Шрифты <span>{localFonts.length}</span>
+            <Type /> Шрифты <span>{localFonts.length + 1}</span>
           </button>
         </nav>
         {!showFonts && category !== 'all' && <ContentPicker direction={category} />}
