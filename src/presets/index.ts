@@ -26,23 +26,25 @@ const styles = [
     ['gradient', 'glow', 'glass', 'shadow', 'nested', 'emoji', 'decor', 'fake', 'badges'],
     {
       concept:
-        'Швейцарская строгость. Один красный знак задаёт ритм чёрно-белой архитектурной фотографии.',
+        'Швейцарская сетка. Строй иерархию на контрасте масштаба, точном выравнивании и свободных полях. Сосредоточь акцент в одной небольшой геометрической метке на каждой смысловой оси.',
       layout:
-        'Разделите страницу на 12 колонок. Отведите 5 колонок названию проекта и 7 фотографии. Подпись и листание выровняйте по нижней линии.',
+        'Раздели широкую область на 12 колонок. Отдай 5 вводному блоку и 7 основному материалу. Привяжи навигацию и заголовки к общим вертикалям, подписи и действия к нижней линии. На узком экране сохрани левую ось и порядок чтения.',
+      type: 'Набери главный заголовок в 4–5 раз крупнее основного текста с интерлиньяжем около 1. Переноси по смысловым группам. Для индексов и коротких меток используй моноширинный шрифт и одинаковую ширину разрядов.',
       actions:
-        'Вынесите проекты, бюро и контакты в верхнюю строку. Листайте работы стрелками с обновлением номера, места и даты.',
-      access: 'Дайте снимкам содержательные подписи. Отмечайте выбранный раздел подчёркиванием.',
-      check: 'При смене проекта заголовок и снимок меняются вместе, а навигация остаётся на месте.',
+        'Оставь навигацию текстовой, текущий пункт подчеркни. Для парных действий используй равные квадратные области и стрелки одной толщины. Сохраняй позиции кнопок при смене материала.',
+      check:
+        'Мысленно убери акцентный цвет. Порядок чтения должен остаться очевидным по масштабу и совпадающим краям блоков.',
     },
     {
       concept:
-        'Swiss precision. A single red mark sets the rhythm of a monochrome architecture photograph.',
+        'Swiss grid. Build hierarchy through scale, precise alignment and open margins. Concentrate the accent in one small geometric mark per visual axis.',
       layout:
-        'Use 12 columns, 5 for the project name and 7 for the photograph. Align the caption and pager along the bottom.',
+        'Divide wide layouts into 12 columns. Give 5 to the introduction and 7 to the main material. Align navigation and headings to shared verticals, captions and actions to a common baseline. Retain the left axis and reading order on narrow screens.',
+      type: 'Set the lead heading at 4–5 times body size with line height near 1. Break at phrase boundaries. Use monospaced type and fixed digit widths for indices and short labels.',
       actions:
-        'Put projects, studio and contact in the top row. Use arrows to cycle through projects, updating number, place and date.',
-      access: 'Describe each image. Underline the active section.',
-      check: 'Title and photograph change together while navigation stays in place.',
+        'Use text navigation and underline the current item. Give paired actions equal square targets and arrows of matching stroke weight. Keep controls stationary as content changes.',
+      check:
+        'Remove the accent color mentally. Scale and aligned edges should still make the reading order clear.',
     },
     () => import('./Swiss'),
   ),
@@ -78,23 +80,25 @@ const styles = [
     ['glass', 'gradient', 'glow', 'nested', 'emoji', 'marketing', 'shadow', 'repeat'],
     {
       concept:
-        'Независимый журнал. Выразительная антиква, тёплая бумага и один репродукционный разворот.',
+        'Собери экран как печатный разворот. Чередуй плотную строку навигации и широкие поля вокруг главного материала. Сохрани цельный фон бумаги, отделяй уровни горизонтальными линейками.',
       layout:
-        'Поместите название издания над линейкой рубрик. Разделите главную статью в пропорции 2 к 3 между заголовком и иллюстрацией.',
+        'Центрируй название над навигацией, короткие служебные подписи поставь по краям. Ниже раздели полосу в пропорции 2:3 между вводным блоком и главным визуальным материалом. Если экран текстовый, оставь одну колонку до 65 знаков в строке.',
+      type: 'Для названия используй плотный полужирный набор, для главного заголовка обычное начертание в 3–4 раза крупнее текста с интерлиньяжем 1,05. Короткие надзаголовки набери разреженными прописными в акцентном цвете. Второстепенные подписи сделай тише основного текста.',
       actions:
-        'Рубрики переключают материалы. Открывайте статью в том же развороте и возвращайте читателя к выбранной рубрике.',
-      access: 'Ограничьте строку текста 65 знаками. Подчеркните активную рубрику.',
-      check: 'Читатель видит заголовок, рубрику и автора до открытия текста.',
+        'Сохраняй текстовый ритм ссылок. Подчеркни выбранный пункт, главное действие выдели нижней линией и небольшой стрелкой по направлению перехода. При раскрытии подробностей оставь заголовок на месте.',
+      check:
+        'Проверь, что взгляд идёт от названия к главному заголовку, затем к подписи и действию. При переносе заголовка линейки должны оставаться непрерывными, соседние блоки сохранять общую ось.',
     },
     {
       concept:
-        'Independent magazine with expressive serif type, warm paper and a single featured artwork.',
+        'Compose the screen like a printed spread. Alternate a compact navigation line with broad margins around the lead material. Keep a continuous paper surface and separate levels with horizontal rules.',
       layout:
-        'Set the masthead above a rule and section index. Split the lead story 2:3 between headline and illustration.',
+        'Center the masthead above navigation and place short metadata at the edges. Split the area below 2:3 between an introduction and the main visual. For text-only screens use a single column up to 65 characters wide.',
+      type: 'Use tight bold type for the masthead and regular weight for the lead headline at 3–4 times body size with 1.05 line height. Set short kickers in spaced accent capitals. Subdue secondary captions.',
       actions:
-        'Switch stories by section. Open the article in the same spread and return to the selected section.',
-      access: 'Keep lines under 65 characters. Underline the active section.',
-      check: 'Show headline, section and byline before opening the story.',
+        'Keep links in the rhythm of the text. Underline the current item and distinguish the primary action with a bottom rule and a small directional arrow. Anchor the heading when revealing details.',
+      check:
+        'Check that the eye travels from masthead to headline, caption and action. When the headline wraps, rules should stay continuous and adjacent blocks aligned.',
     },
     () => import('./Editorial'),
   ),
@@ -130,22 +134,25 @@ const styles = [
     ['glass', 'glow', 'gradient', 'emoji', 'fake', 'nested', 'marketing'],
     {
       concept:
-        'Плакат независимой студии. Крупный гротеск, контрастные плоскости и графический персонаж.',
+        'Необрутализм в духе печатного плаката. Столкни крупные однотонные плоскости, плотные буквы и резкий контур. Оставь один доминирующий силуэт и свободное место вокруг него.',
       layout:
-        'Смещайте оси двух колонок. Слева поставьте двухстрочный заголовок и кнопку, справа крупную фигуру. Используйте жёсткую тень со смещением без размытия.',
+        'Раздели первый план на две слегка неравные части. Слева сгруппируй заголовок и действие, справа поставь самый выразительный элемент проекта. Допускай наклон внутри графики, сохраняй прямую ось текста и полей ввода.',
+      type: 'Главный заголовок набери сжато в 5–6 раз крупнее текста, короткие строки сблизь до интерлиньяжа около 1. Прописные оставь для коротких фраз. Длинные пояснения набирай в обычном регистре с более свободным ритмом.',
       actions:
-        'По кнопке показывайте портфолио, по клику на фигуру меняйте её силуэт. В контактах выводите адрес открытым текстом.',
-      access: 'Сохраняйте обводку при нажатии и давайте фигуре доступное имя.',
-      check: 'При нажатии кнопка сдвигается на глубину тени, текст остаётся читаемым.',
+        'Обведи главную кнопку цветом границ. Смещай жёсткую тень по обеим осям без размытия. При нажатии убирай тень, сдвигай только саму кнопку в пределах амплитуды. Вторичные действия оставь плоскими.',
+      check:
+        'Убедись, что главная кнопка выделяется и без тени. При переносе заголовка буквы с выносными элементами не должны касаться соседней строки или контура.',
     },
     {
-      concept: 'Independent studio poster with oversized sans type, flat colors and a graphic mascot.',
+      concept:
+        'Neo-brutalism with the impact of a printed poster. Contrast broad solid fields, dense lettering and sharp outlines. Leave clear space around one dominant silhouette.',
       layout:
-        'Offset two columns. Put a two-line headline and a button on the left, a large shape on the right. Use hard offset shadows without blur.',
+        'Split the foreground into two slightly unequal areas. Group heading and action on the left, place the strongest project element on the right. Allow tilt within graphics and keep text and input axes straight.',
+      type: 'Set a condensed lead heading at 5–6 times body size with short lines packed near a line height of 1. Reserve capitals for short phrases. Use mixed case and looser spacing for explanations.',
       actions:
-        'Open the portfolio from the button. Change the mascot silhouette on click. Show the address as plain text in contact.',
-      access: 'Keep the outline on press and name the shape control.',
-      check: 'Pressing the button offsets it by the shadow depth and the label stays legible.',
+        'Outline the main button in the border color. Offset its hard shadow equally on both axes with zero blur. On press remove the shadow and shift only the button within the motion limit. Keep secondary actions flat.',
+      check:
+        'Check that the main button stands out even without its shadow. Ascenders and descenders should clear adjacent lines and borders when the heading wraps.',
     },
     () => import('./Brutal'),
   ),
@@ -181,21 +188,25 @@ const styles = [
     ['gradient', 'glass', 'glow', 'shadow', 'nested', 'emoji', 'decor', 'marketing', 'badges', 'huge'],
     {
       concept:
-        'Мастерская керамики. Сохраните естественную фактуру глины и спокойный ритм пустого пространства.',
+        'Японский минимализм. Создай спокойную асимметрию за счёт неравных полей, естественной фактуры доступных изображений и редких цветовых акцентов. Сохрани заметные участки чистого фона.',
       layout:
-        'Оставьте фотографии 55% ширины, подпись и цену разместите справа. Отделите навигацию тонкой линией.',
+        'Отведи около 55% ширины главному объекту слева. Справа собери компактную группу пояснений и действий на одной оси по центру высоты. Оставь по краям вдвое больше воздуха, чем внутри группы. На телефоне поставь объект первым.',
+      type: 'Сопоставь заголовок обычного начертания в 2,5–3 раза крупнее текста с ровным набором пояснений. Увеличь трекинг коротких опознавательных надписей. Сгруппируй второстепенные характеристики по общей базовой линии.',
       actions:
-        'Покажите параметры изделия и добавляйте его в корзину без перехода. Дайте удалить позицию и увидеть итог.',
-      access: 'Подписывайте материал и размер текстом. Обновляйте счётчик корзины при каждом действии.',
-      check: 'Проверьте пустую корзину, добавление и удаление последней позиции.',
+        'Разделяй области тонкими линиями. Под главным действием проведи акцентную черту по ширине надписи. При наведении меняй её толщину без сдвига текста. Ответ на действие показывай рядом с ним.',
+      check:
+        'Проверь равновесие заполненной и свободной частей при коротком и длинном тексте. Главный объект сохраняет пропорции, действие остаётся рядом с пояснениями.',
     },
     {
-      concept: 'Pottery workshop with natural clay textures and calm negative space.',
+      concept:
+        'Japanese minimalism. Create calm asymmetry with unequal margins, natural textures in available imagery and sparse color accents. Preserve visible areas of clear background.',
       layout:
-        'Give the image 55% of the width, place the caption and price to the right. Separate navigation with a fine rule.',
-      actions: 'Show dimensions and add to cart in place. Allow removal and show the total.',
-      access: 'Describe material and dimensions in words. Update the cart count after every action.',
-      check: 'Verify empty cart, adding and removing the last item.',
+        'Give the main object about 55% of the width on the left. Vertically center a compact group of details and actions on a shared axis to the right. Keep outer margins twice the inner spacing. Place the object first on phones.',
+      type: 'Pair a regular-weight heading at 2.5–3 times body size with evenly spaced supporting copy. Increase tracking for short identifiers. Align secondary attributes along a common baseline.',
+      actions:
+        'Divide regions with fine rules. Underline the primary action in the accent color to the width of its label. Thicken the line on hover without shifting text. Place feedback beside the action.',
+      check:
+        'Check the balance of occupied and open space with both short and long text. Preserve the main object’s proportions and keep the action near its explanation.',
     },
     () => import('./Japanese'),
   ),
@@ -232,21 +243,26 @@ const styles = [
     },
     ['gradient', 'glow', 'glass', 'emoji', 'nested', 'decor', 'badges', 'huge'],
     {
-      concept: 'Знакомое рабочее окно с системными пиктограммами и компактным списком файлов.',
+      concept:
+        'Собери компактное системное окно. Покажи иерархию через уровни нейтрального фона, знакомые контурные пиктограммы и ровные строки одинаковой высоты.',
       layout:
-        'Слева дерево папок шириной 22%, сверху путь и панель действий. В таблице разделите имя, дату и размер.',
+        'Закрепи общие команды сверху. Для многоуровневой навигации отведи около 22% ширины слева. Оставь центральную область гибкой, закрепи заголовки длинных списков над прокручиваемыми строками.',
+      type: 'Сохраняй основной кегль в меню и строках, заголовок раздела выдели насыщенностью. Выровняй подписи по левому краю, числа по правому, используй табличные цифры.',
       actions:
-        'Открывайте папки из дерева, выделяйте строку, показывайте свойства и сортируйте по заголовкам.',
-      access: 'Выделение обозначайте фоном и контуром. Подпишите кнопки иконок.',
-      check: 'После смены папки путь и список совпадают, а выделение сброшено.',
+        'Объединяй связанные команды небольшими промежутками, разделяй группы вертикальной линией. Подсвети выбранную строку заливкой во всю ширину, фокус обозначь отдельным контуром. Для кнопок без текста добавь подсказки и доступные имена.',
+      check:
+        'Перемести фокус между областями. Выбор должен оставаться видимым, а при сужении окна главная колонка должна получать ширину раньше второстепенных.',
     },
     {
-      concept: 'Familiar desktop window with system icons and a compact file list.',
+      concept:
+        'Build a compact native window. Establish hierarchy with neutral background levels, familiar outline icons and even rows of consistent height.',
       layout:
-        'Reserve 22% for the folder tree. Put the path and actions above columns for name, date and size.',
-      actions: 'Navigate folders, select a row, inspect file properties and sort by headings.',
-      access: 'Mark selection with fill and outline. Label icon buttons.',
-      check: 'Changing folders updates path and list and clears selection.',
+        'Anchor global commands at the top. Allow about 22% on the left for hierarchical navigation. Let the center flex and pin long list headers above scrolling rows.',
+      type: 'Keep menus and rows at body size and distinguish section headings by weight. Align labels left and numbers right using tabular figures.',
+      actions:
+        'Group related commands with small gaps and separate groups with vertical rules. Fill the full selected row and draw an independent focus outline. Give icon buttons tooltips and accessible names.',
+      check:
+        'Move focus across regions. Selection should remain visible and the primary column should take priority over secondary columns as the window narrows.',
     },
     () => import('./Native'),
   ),
@@ -290,19 +306,25 @@ const styles = [
     ['glass', 'gradient', 'emoji', 'nested', 'marketing', 'shadow', 'round', 'huge'],
     {
       concept:
-        'Технический пульт. Металлические поверхности, моноширинные показания и бирюзовые тренды.',
+        'Индустриальный пульт. Подчини поверхности строгой модульной сетке. Различай уровни холодными нейтральными тонами, используй акцент для текущего сигнала и отдельные цвета для статусов.',
       layout:
-        'Сверху разместите три метрики, ниже график с осями и таблицу узлов. Выровняйте числа по правому краю.',
-      actions: 'По выбору метрики меняйте график и единицы. Фильтруйте таблицу по состоянию узла.',
-      access: 'Дублируйте цвет состояния текстом. Укажите диапазон и числовые значения графика.',
-      check: 'Проверьте согласованность единиц, подписей осей и текущего значения.',
+        'Размести сводную информацию узкой полосой над подробной областью. Привяжи границы модулей, деления шкал и колонки к одним вертикалям. Отделяй группы прямыми линиями с одинаковым шагом.',
+      type: 'Используй моноширинные цифры с фиксированными разрядами. Значение сделай крупнее единицы измерения, единицу поставь на ту же базовую линию. Короткие метки выровняй над значениями.',
+      actions:
+        'Собери переключатели в плотные ряды. Активный режим выдели контуром и меткой, предупреждения сопровождай подписью. Для графики данных используй приглушённую сетку и более контрастную основную линию.',
+      check:
+        'Сравни соседние значения разной длины. Разряды должны совпадать, обновления не должны двигать подписи, а критическое состояние должно различаться в оттенках серого.',
     },
     {
-      concept: 'Technical console with metallic surfaces, monospaced readings and turquoise trends.',
-      layout: 'Place three metrics above a labeled chart and node table. Right-align figures.',
-      actions: 'Switch chart and units with the metric. Filter nodes by status.',
-      access: 'Pair status colors with text. Supply chart range and numeric values.',
-      check: 'Check that units, axes and latest reading agree.',
+      concept:
+        'Industrial console. Lock surfaces to a strict modular grid. Separate levels with cool neutrals, use the accent for the current signal and reserve status colors for their meanings.',
+      layout:
+        'Place summaries in a shallow strip above the detailed area. Align module edges, scale ticks and columns to shared verticals. Divide groups with straight, evenly spaced rules.',
+      type: 'Use fixed-width monospaced digits. Make the value larger than its unit and align them on the same baseline. Position short labels above values.',
+      actions:
+        'Arrange switches in tight rows. Mark the active mode with an outline and indicator, and label warnings. In data graphics keep the grid subdued and the main trace high contrast.',
+      check:
+        'Compare adjacent values of different lengths. Digit positions should align, live updates should leave labels stationary and critical states should survive grayscale.',
     },
     () => import('./Industrial'),
   ),
@@ -339,21 +361,25 @@ const styles = [
     ['glow', 'gradient', 'glass', 'shadow', 'emoji', 'marketing', 'badges', 'huge'],
     {
       concept:
-        'Нейтральное окружение для цветокоррекции. Главный цветовой акцент принадлежит фотографии.',
+        'Профессиональная рабочая среда. Самый выразительный цвет и максимальный контраст отдай рабочему материалу. Инструменты оставь на нейтральных поверхностях близкого тона.',
       layout:
-        'Отведите холсту минимум 60% ширины. Слева инструменты, справа свойства, сверху масштаб и история.',
+        'Сохрани для рабочей области минимум 60% ширины. Сгруппируй инструменты слева, параметры текущего выбора справа, общие команды сверху. При нехватке места сверни второстепенные панели и сохрани читаемый масштаб содержимого.',
+      type: 'Используй короткие полужирные заголовки групп и компактные подписи одного кегля. Значения набирай моноширинно в колонке фиксированной ширины рядом с регулятором.',
       actions:
-        'Меняйте яркость и насыщенность без потери оригинала. Дайте сравнить результат и сбросить коррекцию.',
-      access: 'Поместите значения рядом с ползунками. Разрешите управление стрелками.',
-      check: 'При сбросе все значения и изображение возвращаются к исходным.',
+        'Показывай выбранный инструмент контрастной подложкой. Для непрерывных параметров синхронизируй положение регулятора и числовое значение, сохрани точную настройку стрелками. Выдели точку возврата к исходному значению.',
+      check:
+        'Смени инструмент и разверни группу свойств. Рабочий материал должен оставаться в поле зрения, а подписи и значения в соседних строках сохранять выравнивание.',
     },
     {
-      concept: 'Neutral color grading workspace. Let the photograph carry the color.',
+      concept:
+        'Professional workspace. Give the working material the strongest color and contrast. Keep tools on closely related neutral surfaces.',
       layout:
-        'Reserve at least 60% for the canvas. Tools on the left, properties on the right, scale and history above.',
-      actions: 'Adjust brightness and saturation non-destructively. Offer comparison and reset.',
-      access: 'Show values by sliders. Support arrow keys.',
-      check: 'Reset restores every value and the original image.',
+        'Reserve at least 60% of the width for the work area. Group tools on the left, contextual settings on the right and global commands above. Collapse secondary panels before content becomes illegible.',
+      type: 'Use short semibold group headings and compact labels of a consistent size. Set values in a fixed-width monospaced column beside the corresponding control.',
+      actions:
+        'Highlight the active tool with a contrasting backplate. For continuous parameters synchronize the control position and numeric readout, support precise arrow adjustments and mark the reset point.',
+      check:
+        'Change tools and expand a property group. The working material should remain visible and adjacent labels and values should retain alignment.',
     },
     () => import('./Studio'),
   ),
@@ -390,20 +416,26 @@ const styles = [
     },
     ['gradient', 'glass', 'glow', 'round', 'emoji', 'badges', 'huge'],
     {
-      concept: 'Пиксельное окно с рельефными краями и контрастной строкой заголовка.',
+      concept:
+        'Классическое оконное окружение с пиксельным рельефом. Отдели рабочую поверхность от фона контрастной полосой заголовка. Используй плоские заливки и чёткие ступени света и тени.',
       layout:
-        'Расположите меню над листом, счётчик символов снизу. Используйте прямые углы и две линии для рельефа.',
-      actions: 'Дайте редактировать текст, менять перенос строк и сохранять документ локальным файлом.',
-      access: 'Поддержите клавиатурный ввод, выделение и видимый курсор.',
-      check: 'Проверьте перенос длинной строки и совпадение счётчика с содержимым.',
+        'Вложи содержимое в единую раму. Команды выстрой вплотную под заголовком, служебные сведения прижми к нижней границе. Выравнивай края и пиктограммы по целым пикселям.',
+      type: 'Используй равномерную ширину знаков, полужирный заголовок и обычное начертание меню. Сохраняй достаточную высоту строки для курсора и подчёркиваний клавиш быстрого доступа.',
+      actions:
+        'Для рельефа поставь светлую кромку сверху и слева, тёмную снизу и справа. При нажатии поменяй их местами. Утопи поля ввода обратным рельефом. Фокус выдели внутренним пунктиром.',
+      check:
+        'Проверь, что выпуклые кнопки, утопленные поля и выбранные команды различимы без цвета и что при масштабировании парные линии остаются чёткими.',
     },
     {
-      concept: 'Pixel window with beveled edges and a high-contrast title bar.',
+      concept:
+        'Classic window chrome with pixel bevels. Separate the work surface from the background with a contrasting title strip. Use flat fills with distinct steps of light and shade.',
       layout:
-        'Put the menu above the page and character count below. Use square corners and two strokes for bevels.',
-      actions: 'Edit text, toggle wrapping and save a local file.',
-      access: 'Support typing, selection and a visible caret.',
-      check: 'Test long lines and verify the character count.',
+        'Enclose content in one frame. Pack commands directly below the title and anchor status information to the lower edge. Snap edges and icons to whole pixels.',
+      type: 'Use consistent character widths, a bold title and regular menus. Leave enough line height for the caret and keyboard mnemonic underlines.',
+      actions:
+        'Build bevels with light top and left edges and dark bottom and right edges. Reverse them on press. Inset input fields with the opposite bevel. Draw focus as an inner dotted rectangle.',
+      check:
+        'Check that raised buttons, inset fields and selected commands read without color and paired lines stay crisp at different scales.',
     },
     () => import('./Retro'),
   ),
@@ -447,27 +479,25 @@ const styles = [
     ['glow', 'glass', 'emoji', 'nested', 'marketing', 'fake', 'badges', 'huge'],
     {
       concept:
-        'Календарь в стиле Material UI. Используйте тональные заливки для событий, плоские разделители сетки и одну заметную кнопку создания.',
+        'Material для большого экрана. Задай три уровня глубины через тон фона, рабочей поверхности и временных панелей. Выдели заливкой одно главное действие в текущей области.',
       layout:
-        'Разместите заголовок месяца и переключатель недели в верхней строке. Отведите первый столбец времени, остальные пять поровну распределите между рабочими днями. Подсветите текущую дату кругом.',
+        'Собери контекст и навигацию в верхней строке. Растяни рабочую поверхность на доступную ширину, оставь равные внутренние поля. Совмести края связанных элементов по сетке, для повторяющихся данных сохрани общий шаг строк.',
+      type: 'Сделай заголовок области примерно в 1,5 раза крупнее текста. Используй среднюю насыщенность для команд, обычную для значений и меньший кегль для пояснений под полями.',
       actions:
-        'Открывайте форму по нажатию на свободный час или кнопку «Событие». При выборе встречи заполняйте поля её данными. Дайте перенести или удалить встречу. При совпадении времени покажите ошибку рядом с полем.',
-      access:
-        'Подпишите каждый слот датой и временем. Дайте открыть форму с клавиатуры, закрыть по Escape и вернуться к выбранной ячейке.',
+        'Различай основные, контурные и текстовые кнопки по приоритету. Для наведения и нажатия накладывай на заливку усиливающийся тон. Поднимай временную панель над рабочей поверхностью, при закрытии возвращай фокус к источнику.',
       check:
-        'Перенесите встречу на другой день, затем переключитесь на следующую неделю и обратно. Убедитесь, что встреча осталась в новом слоте, а занятое время нельзя забронировать дважды.',
+        'Открой вторичный слой и закрой его с клавиатуры. Проверь, что тон отделяет его от фона, а выбор на основной поверхности сохраняется.',
     },
     {
       concept:
-        'Material UI calendar with tonal event fills, flat grid dividers and one prominent create button.',
+        'Material for wide screens. Establish three tonal levels for the background, working surface and temporary panels. Use a solid fill for one primary action per active region.',
       layout:
-        'Place the month title and week controls in the top row. Reserve the first column for time and divide the rest equally among five weekdays. Circle the current date.',
+        'Combine context and navigation in the top row. Extend the working surface across available width with even inset margins. Align related edges on a grid and use a consistent row pitch for repeated data.',
+      type: 'Set region titles around 1.5 times body size. Use medium weight for commands, regular for values and a smaller size for help below fields.',
       actions:
-        'Open the form from an empty slot or the add button. Prefill existing events and allow moving or deleting them. Show scheduling conflicts near the time field.',
-      access:
-        'Label every slot with its date and time. Support keyboard activation, Escape to close and focus restoration to the selected cell.',
+        'Rank filled, outlined and text buttons by priority. Increase the tonal overlay from hover to press. Elevate temporary panels over the work surface and restore focus to the trigger on close.',
       check:
-        'Move a meeting to another day, switch weeks and return. Check that the event stays in its new slot and overlapping bookings are blocked.',
+        'Open a secondary layer and dismiss it by keyboard. Check that tone separates it from the background and the underlying selection persists.',
     },
     () => import('./Material'),
   ),
@@ -507,27 +537,25 @@ const styles = [
     ['glow', 'glass', 'gradient', 'round', 'nested', 'emoji', 'decor', 'marketing', 'badges', 'huge'],
     {
       concept:
-        'Библиотека шрифтов в стиле WinUI. Светлая или тёмная нейтральная основа, компактная навигация и цветной маркер текущего раздела.',
+        'WinUI с лёгкой нейтральной оболочкой. Раздели навигацию и рабочую область небольшим перепадом тона. Оставь насыщенный цвет для короткого указателя выбора и приоритетной команды.',
       layout:
-        'Слева расположите сворачиваемую панель навигации. Над коллекцией оставьте строку ввода общего образца и переключатель вида. В плитках расположите название гарнитуры над образцом, в списке выровняйте их по одной строке.',
+        'Используй сворачиваемую левую панель и широкую область с заголовком и строкой локальных команд. При переходе от нескольких колонок к одной сохрани взаимный порядок значка, названия и описания.',
+      type: 'Используй системную шкалу текста. Название раздела сделай полужирным и вдвое крупнее подписей, команды оставь в обычном регистре. Сохрани общую базовую линию иконок и текста.',
       actions:
-        'Обновляйте все образцы при вводе текста. Переключайте категории и вид без очистки строки. При выборе гарнитуры покажите крупный образец и ползунок размера от 18 до 90 единиц.',
-      access:
-        'Подпишите кнопки переключения вида и свёрнутого меню. Обозначьте выбранную категорию цветом и вертикальной полосой. Позвольте менять размер стрелками.',
+        'Пометь выбранный пункт вертикальной акцентной чертой внутри мягкой подложки. Наведение показывай нейтральной заливкой, активное поле ввода выделяй нижней линией. Для свёрнутых команд сохрани подсказки.',
       check:
-        'Введите фразу, откройте гарнитуру, измените размер и вернитесь к списку. Проверьте, что введённая фраза сохранилась и все образцы используют свои гарнитуры.',
+        'Сверни навигацию до значков. Указатель текущего пункта должен оставаться видимым и отличаться от наведения на соседний пункт.',
     },
     {
       concept:
-        'WinUI font library with a neutral surface, compact navigation and a colored selection indicator.',
+        'WinUI with a light visual footprint. Separate navigation and workspace by a small tonal step. Reserve saturated color for a short selection indicator and the priority command.',
       layout:
-        'Put collapsible navigation on the left. Keep the sample input and a view switch above the collection. Place the family name above each specimen in the grid and beside it in the list.',
+        'Use a collapsible left pane and a broad area with a heading and local command row. Retain the order of icon, title and description when multiple columns collapse into one.',
+      type: 'Use a system type scale. Set the section title in semibold at twice label size and keep commands in sentence case. Optically align icons to text baselines.',
       actions:
-        'Update all specimens as the user types. Retain the text when changing category or view. Open an enlarged specimen with a size slider from 18 to 90 units.',
-      access:
-        'Label view controls and collapsed navigation buttons. Mark selection with a colored vertical bar. Allow arrow keys to adjust size.',
+        'Mark the selected item with a vertical accent bar on a subtle backplate. Show hover with a neutral fill and underline the focused input. Keep tooltips for collapsed commands.',
       check:
-        'Enter a phrase, open a family, adjust its size and return. Verify that the phrase persists and each specimen uses its own font.',
+        'Collapse navigation to icons. The current item indicator should stay visible and distinct from hover on its neighbor.',
     },
     () => import('./WinUI'),
   ),
@@ -561,19 +589,26 @@ const styles = [
     },
     ['gradient', 'glow', 'glass', 'emoji', 'nested', 'marketing', 'badges'],
     {
-      concept: 'Лёгкий блокнот с крупным заголовком, спокойным списком и тёплыми акцентами.',
-      layout: 'Поставьте поиск над списком, дату под названием, создание заметки в нижнюю панель.',
+      concept:
+        'Лёгкая мобильная иерархия в духе iOS. Оставь цвет интерактивным подписям и пиктограммам. Объединяй связанные строки на общей поверхности со скруглением по внешнему контуру.',
+      layout:
+        'Размести крупное название у левого поля. Веди списки по одной вертикали, начинай внутренние разделители от текста после значка. Разведи навигацию назад и локальные действия по краям панели.',
+      type: 'Задай заголовку двойной кегль и плотное полужирное начертание. В строке выдели первую строку весом, вторую приглуши. При увеличении текста наращивай высоту строки.',
       actions:
-        'Открывайте запись касанием. Сохраняйте правки при возврате. Свайпом открывайте действие закрепления.',
-      access: 'Подпишите иконки, оставьте альтернативу жесту в редакторе.',
-      check: 'Проверьте создание, поиск и закрепление одной записи.',
+        'На касание отвечай краткой заливкой всей строки. Переход вглубь обозначь шевроном, переключение на месте отметкой или свитчем. Сохраняй позицию списка при возврате.',
+      check:
+        'Проверь, что по правому краю строки можно предсказать результат касания и что при крупном тексте подпись не наезжает на действие.',
     },
     {
-      concept: 'Light notebook with a large title, quiet list and warm accents.',
-      layout: 'Search above the list, dates below titles, compose in the bottom bar.',
-      actions: 'Tap to open. Save edits on return. Swipe to pin.',
-      access: 'Label icons and offer a pin button in the editor.',
-      check: 'Create, find and pin a note.',
+      concept:
+        'Lightweight iOS-inspired hierarchy. Reserve color for interactive labels and icons. Group related rows on a single surface with rounding along its outer perimeter.',
+      layout:
+        'Anchor a large title to the left margin. Align list text vertically and inset internal separators to start after the icon. Place back navigation and local actions at opposite ends of the bar.',
+      type: 'Use a tight semibold title at twice body size. Emphasize the first line of a row by weight and subdue the second. Grow row height as text scales.',
+      actions:
+        'Respond to touch with a brief full-row fill. Indicate deeper navigation with a chevron and in-place changes with a check or switch. Retain scroll position on return.',
+      check:
+        'Check that trailing indicators predict what a tap does and enlarged labels clear the action.',
     },
     () => import('./Notes'),
   ),
@@ -612,19 +647,26 @@ const styles = [
     },
     ['gradient', 'glow', 'glass', 'emoji', 'nested', 'decor', 'fake'],
     {
-      concept: 'Задачи дня с выразительными тональными поверхностями и плавающей кнопкой создания.',
-      layout: 'Разместите счётчик вверху, список с флажками посередине, вкладки по статусу снизу.',
+      concept:
+        'Мобильный Material. Разведи фон, группы и выбранное состояние тональными заливками одной палитры. Сделай главное действие самым заметным силуэтом в зоне большого пальца.',
+      layout:
+        'Отведи верх короткому контексту, середину прокрутке, нижнюю полосу частым переходам. Оставь под последней строкой запас высоты плавающих элементов с учётом безопасной области.',
+      type: 'Для названия экрана используй крупный ровный набор, для строк обычную насыщенность, для коротких подписей среднюю. Различай уровни прежде всего размером и интервалом.',
       actions:
-        'Добавляйте задачу через встроенную форму. Переносите выполненные задачи на отдельную вкладку.',
-      access: 'Дублируйте цвет отметкой и зачёркиванием. Озвучьте число незавершённых задач.',
-      check: 'Проверьте создание, завершение и возврат задачи.',
+        'Отмечай текущий переход тональной капсулой вокруг значка и усиленной подписью. Дай основному действию отдельную заливку. Подтверждай смену состояния значком и текстом, сохраняя ширину строки.',
+      check:
+        'Прокрути экран до конца и открой клавиатуру. Убедись, что доступно последнее действие и текущий раздел отличается от нажатого соседнего.',
     },
     {
-      concept: 'Daily tasks with tonal surfaces and a floating add button.',
-      layout: 'Counter above, checklist in the center, status tabs below.',
-      actions: 'Add tasks inline. Move completed items to their own tab.',
-      access: 'Use checkmarks and strike-through alongside color. Announce remaining count.',
-      check: 'Add, complete and restore a task.',
+      concept:
+        'Mobile Material. Separate background, groups and selection using tonal fills from one palette. Make the primary action the strongest silhouette within thumb reach.',
+      layout:
+        'Reserve the top for brief context, the middle for scrolling and the bottom bar for frequent destinations. Pad the final row by the height of floating controls plus safe area insets.',
+      type: 'Give the screen title large even lettering, rows regular weight and short labels medium weight. Distinguish levels primarily by size and spacing.',
+      actions:
+        'Mark the active destination with a tonal pill around its icon and a stronger label. Give the primary action its own fill. Confirm changes with an icon and text while keeping the row width stable.',
+      check:
+        'Scroll to the end and open the keyboard. Check that the last action is reachable and the current destination remains distinct from a pressed neighbor.',
     },
     () => import('./Tasks'),
   ),
@@ -664,19 +706,26 @@ const styles = [
     },
     ['glow', 'glass', 'nested', 'emoji', 'marketing', 'fake', 'huge'],
     {
-      concept: 'Спокойный дневник привычек. Мягкая зелень, лёгкий рельеф и округлая геометрия.',
-      layout: 'Сверху недельная шкала, в центре кольцо прогресса, внизу привычки с короткими подписями.',
+      concept:
+        'Мягкий минимализм. Сочетай спокойные тональные переходы между поверхностями, округлые формы и щедрые поля. Повтори один мотив дуги или круга в индикаторах и точках касания.',
+      layout:
+        'Оставь один центр внимания в верхней половине. Сгруппируй подробности ниже на общей оси, выровняй элементы управления по противоположному краю. Отделяй группы воздухом.',
+      type: 'Выдели главное значение размером около двух базовых кеглей. Используй полужирные короткие названия, спокойные пояснения и табличные цифры в изменяемых значениях.',
       actions:
-        'Переключайте дни касанием или свайпом. Обновляйте долю выполненного сразу после отметки.',
-      access: 'Дублируйте кольцо числом. Отмечайте текущий день контуром.',
-      check: 'У каждого дня свой набор отметок и верный итог.',
+        'Дай выбранному элементу мягкую заливку и чёткую отметку. Различай текущий и завершённый статус контуром и заполнением. Визуальные индикаторы сопровождай точным текстовым эквивалентом.',
+      check:
+        'Сравни экран с минимальным и максимальным заполнением. Сохрани свободное место вокруг главного значения и различимость соседних зон касания.',
     },
     {
-      concept: 'Quiet habit journal with soft green, gentle depth and rounded geometry.',
-      layout: 'Week selector above, progress ring in the middle, short habit labels below.',
-      actions: 'Tap or swipe to change day. Update completion immediately.',
-      access: 'Pair the ring with a number. Outline the active day.',
-      check: 'Each day has its own checkmarks and correct total.',
+      concept:
+        'Soft minimalism. Combine gentle tonal steps between surfaces, rounded geometry and generous insets. Repeat a single arc or circle motif across indicators and touch targets.',
+      layout:
+        'Keep one focal point in the upper half. Group details on a shared axis below and align controls to the opposite edge. Separate groups with whitespace.',
+      type: 'Emphasize the leading value at about twice body size. Use short semibold titles, subdued descriptions and tabular digits for changing values.',
+      actions:
+        'Give selected items a gentle fill and a clear mark. Distinguish current and completed states through outlines and fills. Pair visual indicators with precise text equivalents.',
+      check:
+        'Compare minimally and fully populated screens. Preserve space around the focal value and distinct boundaries between adjacent touch targets.',
     },
     () => import('./Habits'),
   ),
@@ -713,18 +762,26 @@ const styles = [
     },
     ['glass', 'glow', 'emoji', 'nested', 'shadow', 'marketing', 'badges', 'huge'],
     {
-      concept: 'Карманное издание с иллюстрацией, антиквой и широкими полями.',
-      layout: 'Одна колонка, заголовок главы над текстом, указатель страниц у нижнего края.',
-      actions: 'Листайте свайпом и стрелками, сохраняйте закладку и возвращайтесь к ней.',
-      access: 'Поддержите крупный текст и прокрутку длинной главы. Укажите номер страницы.',
-      check: 'Проверьте возврат к закладке после перелистывания.',
+      concept:
+        'Мобильная издательская вёрстка. Сохрани цельное поле страницы и непрерывный ритм строк. Сведи служебную графику к коротким меткам на полях.',
+      layout:
+        'Веди материал одной колонкой с равными боковыми полями. Встрой изображения по ширине набора с подписью под ними. Панели управления размещай за пределами читаемой области.',
+      type: 'Привяжи заголовок к первому абзацу, отступ до заголовка сделай больше отступа после него. Сохраняй левое выравнивание и свободный правый край. Разделяй абзацы единым интервалом.',
+      actions:
+        'Оставь вторичные действия компактными по рисунку с полной зоной касания. Для выбранного состояния используй заполненный силуэт. При смене кегля удерживай текущий фрагмент в поле зрения.',
+      check:
+        'Увеличь текст вдвое. Проверь, что последняя строка доступна над нижней панелью, а заголовки не отрываются от начала текста.',
     },
     {
-      concept: 'Pocket edition with artwork, serif typography and generous margins.',
-      layout: 'One column, chapter title above the text and page indicator at the bottom.',
-      actions: 'Turn pages by swiping or using arrows. Bookmark and return.',
-      access: 'Allow large text and scrolling long chapters. Announce page number.',
-      check: 'Return to a bookmark after turning pages.',
+      concept:
+        'Mobile editorial layout. Preserve a continuous page surface and steady line rhythm. Reduce ancillary graphics to short markers in the margins.',
+      layout:
+        'Use one column with equal side margins. Fit images to the text measure with captions below. Keep control bars outside the reading area.',
+      type: 'Keep headings with the following paragraph and use more space above than below them. Align left with a ragged right edge. Use consistent paragraph spacing.',
+      actions:
+        'Keep secondary controls visually small with full touch targets. Use a filled silhouette for selected states. Retain the current passage in view when text size changes.',
+      check:
+        'Double the text size. Verify that the final line clears the bottom bar and headings stay with the opening text.',
     },
     () => import('./Reader'),
   ),
@@ -766,18 +823,26 @@ const styles = [
     },
     ['glass', 'emoji', 'round', 'gradient', 'marketing', 'nested'],
     {
-      concept: 'Пиксельное приключение с закатным лесом, ступенчатыми краями и ярким HUD.',
-      layout: 'Жизни и монеты в верхних углах, меню по центру. Рисуйте спрайты в целочисленной сетке.',
-      actions: 'Пауза останавливает движение. Дайте продолжить, открыть карту и начать заново.',
-      access: 'Сохраняйте контраст меню на фоне леса. Выделяйте выбранное действие указателем.',
-      check: 'После паузы положение героя сохраняется.',
+      concept:
+        'Пиксельная игровая графика. Построй силуэты, рамки и указатели на общей целочисленной сетке. Различай планы ограниченными ступенями яркости с чётким краем.',
+      layout:
+        'Сгруппируй постоянные показатели по углам безопасной области. Сохрани центр для игрового действия, временное меню помести на контрастную подложку. Масштабируй растровую графику целыми множителями без сглаживания.',
+      type: 'Короткие команды набирай крупным пиксельным шрифтом. Длинные пояснения разбивай на строки, оставляй просвет между глифами. Резервируй фиксированное число разрядов под меняющиеся значения.',
+      actions:
+        'Обозначь фокус ступенчатым указателем у начала строки и инверсией заливки. При нажатии смести кромку на целое деление в пределах амплитуды. Сохрани видимость выбора при отключённой анимации.',
+      check:
+        'Проверь границы на светлом и тёмном участке сцены. При переходе между форматами экрана указатель должен попадать в строку, пиксели оставаться резкими.',
     },
     {
-      concept: 'Pixel adventure with a sunset forest, stepped edges and a bright HUD.',
-      layout: 'Lives and coins in top corners, centered menu. Draw sprites on an integer grid.',
-      actions: 'Pause movement. Allow resume, map and restart.',
-      access: 'Contrast the menu with the forest. Mark selection with a pointer.',
-      check: 'Keep the hero position through pause and resume.',
+      concept:
+        'Pixel game graphics. Construct silhouettes, frames and pointers on one integer grid. Separate depth planes with a limited set of crisp brightness steps.',
+      layout:
+        'Group persistent readouts at the safe area corners. Keep the center open for gameplay and place temporary menus on contrasting backplates. Scale bitmaps by integer factors with nearest-neighbor sampling.',
+      type: 'Set short commands in large pixel lettering. Wrap long explanations and leave visible space between glyphs. Reserve fixed digit slots for changing values.',
+      actions:
+        'Indicate focus with a stepped pointer at the start of the row and inverted fill. Move the pressed edge by a whole grid step within the motion limit. Keep selection visible with animation off.',
+      check:
+        'Check edges over light and dark scenery. Across aspect ratios the pointer should align with its row and pixels should stay sharp.',
     },
     () => import('./Pixel'),
   ),
@@ -816,21 +881,26 @@ const styles = [
     },
     ['glass', 'glow', 'emoji', 'marketing', 'fake', 'nested', 'huge'],
     {
-      concept: 'Акварельный лес, тёплая бумага и дружелюбные персонажи.',
+      concept:
+        'Мягкая рисованная игровая среда. Сочетай матовые поверхности в духе плотной бумаги, плавные контуры и рассеянную глубину. Детальную фактуру оставь по краям, под текстом сохрани ровный тон.',
       layout:
-        'Оставьте открытым верх сцены, диалог закрепите снизу, сумку в углу. Выделите имя собеседника.',
+        'Сохраняй открытой значимую часть сцены. Собери контекстные действия на одной широкой нижней панели, постоянные индикаторы отнеси к краям. Повторяй радиус и толщину контура на связанных элементах.',
+      type: 'Различай заголовки и основной текст характером набора. Используй более крупное выразительное начертание для коротких названий, длинные фразы размещай свободно в несколько строк.',
       actions:
-        'Предлагайте ответы с последствиями. Покажите полученный предмет в сумке и меняйте реплики после обмена.',
-      access: 'Оставляйте реплику на экране до подтверждения. Подписывайте предметы.',
-      check: 'Убедитесь, что награда за разговор выдаётся один раз.',
+        'Обозначай доступные действия светлотой поверхности и контуром. Для выбора добавляй небольшой рисованный указатель. Сопровождай значки подписями и оставляй важный текст до подтверждения.',
+      check:
+        'На самой пёстрой сцене проверь читаемость панели и указателя. При длинной локализации увеличивай панель или разбивай текст на части, сохраняя доступ к действиям.',
     },
     {
-      concept: 'Watercolor forest, warm paper and friendly characters.',
+      concept:
+        'Gentle illustrated game environment. Combine matte paper-like surfaces, curved outlines and diffuse depth. Keep detailed texture at the edges and even tone under text.',
       layout:
-        'Keep the upper scene open, dialogue at the bottom and bag in the corner. Emphasize speaker names.',
-      actions: 'Offer consequential replies. Show rewards in the bag and update dialogue after trading.',
-      access: 'Keep dialogue until confirmed. Label items.',
-      check: 'Award the conversation reward only once.',
+        'Keep the significant part of the scene open. Group contextual actions on one broad lower panel and move persistent indicators to the edges. Repeat radius and outline weight across related elements.',
+      type: 'Differentiate headings and body through type treatment. Use larger expressive lettering for short names and allow longer phrases to flow over several well-spaced lines.',
+      actions:
+        'Signal available actions with surface brightness and outlines. Add a small illustrated pointer to the selection. Label icons and keep important text visible until acknowledged.',
+      check:
+        'Check panel and pointer legibility over the busiest scene. For long translations grow the panel or paginate the text while keeping actions reachable.',
     },
     () => import('./Cozy'),
   ),

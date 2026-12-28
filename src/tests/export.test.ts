@@ -1,3 +1,4 @@
+import { restoreContent } from '../components/SiteContent'
 import { describe, expect, it } from 'vitest'
 import { palettes } from '../presets'
 import { restore } from '../hooks/storage'
@@ -6,12 +7,9 @@ import { allowed, type Design } from '../presets/model'
 import { contrast, variables } from '../tokens'
 const presets = palettes.light
 const options: Options = {
-  detail: 1,
   lang: 'ru',
   format: 'Готовый промпт',
   redesign: false,
-  project: '',
-  technology: '',
 }
 describe('Каталог', () => {
   it('содержит уникальные пресеты по четырём направлениям', () => {
@@ -52,6 +50,11 @@ describe('Настройки', () => {
     expect(restored.rules).toEqual(['glass'])
     expect(restore(p, null)).toEqual({ tokens: p.tokens, rules: p.rules })
   })
+  it('восстанавливает только содержание сайтов, иначе оставляет свои примеры', () => {
+    for (const preset of presets)
+      expect(restoreContent(preset.id)).toBe(preset.category === 'web' ? preset.id : '')
+    for (const invalid of [null, 1, {}, 'bad', ['swiss'], '']) expect(restoreContent(invalid)).toBe('')
+  })
   it('исключает конфликты с выбранными эффектами', () => {
     const t = { ...presets[0].tokens, shadow: 20, opacity: 50, motion: 10 }
     expect(allowed('shadow', t)).toBe(false)
@@ -73,22 +76,35 @@ describe('Экспорт', () => {
         ...options,
         lang,
         format: 'DESIGN.md',
-        project: 'My app',
         redesign: true,
       })
       expect(prompt).toContain(p.guide[lang].layout)
       expect(prompt).toContain(p.guide[lang].actions)
       expect(prompt).toContain('#125a6f')
-      expect(prompt).toContain('My app')
+      expect(prompt).toContain(p.guide[lang].type)
       expect(prompt).toContain(lang === 'ru' ? 'бизнес-логику' : 'business logic')
     }
   })
-  it('поддерживает уровни детализации и нативные технологии', () => {
-    const p = presets.find((style) => style.category === 'games')!
-    const result = [0, 1, 2].map((detail) => generate(p, p, { ...options, detail, technology: 'Godot' }))
-    expect(result[0].length).toBeLessThan(result[1].length)
-    expect(result[1].length).toBeLessThan(result[2].length)
-    expect(result[2]).toContain('InputMap')
-    expect(result[2]).not.toMatch(/CSS|px/)
+  it.each(presets)('$name · обе версии задания содержат полные правила стиля без данных демо', (p) => {
+    for (const lang of ['ru', 'en'] as const) {
+      const guide = p.guide[lang]
+      for (const format of ['Готовый промпт', 'DESIGN.md'] as const) {
+        const design = { ...p, tokens: { ...p.tokens, density: 85 } }
+        const create = generate(p, design, { ...options, lang, format })
+        const redesign = generate(p, design, { ...options, lang, format, redesign: true })
+        expect(create).toContain(lang === 'ru' ? 'Создай новый' : 'Create a new')
+        expect(redesign).toContain(lang === 'ru' ? 'Сохрани тексты' : 'Preserve copy')
+        for (const text of [create, redesign]) {
+          for (const instruction of Object.values(guide)) expect(text).toContain(instruction)
+          expect(text).toContain('0.85')
+          expect(text).toContain('3:1')
+          expect(text).toContain(lang === 'ru' ? 'Состояния' : 'States')
+          expect(text).not.toContain(p.description)
+          expect(text).not.toMatch(/корзин|портфолио|заброниров|cart\b|portfolio|technology|технологи/i)
+          if (p.category !== 'web') expect(text).not.toContain('px')
+          if (lang === 'en') expect(text).not.toMatch(/[а-яё]/i)
+        }
+      }
+    }
   })
 })

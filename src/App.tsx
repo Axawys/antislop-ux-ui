@@ -1,3 +1,4 @@
+import { SiteContent } from './components/SiteContent'
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { palettes } from './presets'
@@ -58,10 +59,12 @@ export default function App() {
         </div>
       </header>
       {themeError && <p role="alert">Браузер ограничил локальное сохранение настроек.</p>}
-      <div hidden={!!preset}>
-        <Gallery presets={presets} />
-      </div>
-      {preset && <Editor key={preset.storageKey} preset={preset} />}
+      <SiteContent>
+        <div hidden={!!preset}>
+          <Gallery presets={presets} />
+        </div>
+        {preset && <Editor key={preset.storageKey} preset={preset} />}
+      </SiteContent>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Copy, Download, Check } from 'lucide-react'
 import { Dialog } from './Dialog'
-import { generate, formats, stacks, type Options, type Format } from '../exporters'
+import { generate, formats, type Options, type Format } from '../exporters'
 import type { Design, Preset } from '../presets/model'
 import { download } from '../presets/shared'
 import s from '../styles/editor.module.css'
@@ -17,14 +17,10 @@ export function Export({
   const [options, set] = useState<Options>({
     format: 'Готовый промпт',
     lang: 'ru',
-    detail: 1,
-    project: '',
     redesign: false,
-    technology: '',
   })
-  const [stack, choose] = useState(stacks[0])
   const [status, notify] = useState('')
-  const { format, lang, project, detail, redesign, technology } = options
+  const { format, lang, redesign } = options
   const text = generate(preset, design, options)
   const file = formats[format]
   const prose = file.endsWith('.txt') || file.endsWith('.md')
@@ -66,67 +62,31 @@ export function Export({
                   <option value="en">English</option>
                 </select>
               </label>
-              <label>
-                Детализация
-                <select value={detail} onChange={(e) => update({ detail: +e.target.value })}>
-                  {['Краткий', 'Стандартный', 'Подробный'].map((v, i) => (
-                    <option key={v} value={i}>
-                      {v}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
+              <div className={s.scenario}>
                 Сценарий
-                <select
-                  value={Number(redesign)}
-                  onChange={(e) => update({ redesign: e.target.value === '1' })}
+                <button
+                  type="button"
+                  role="switch"
+                  aria-label="Редизайн"
+                  aria-checked={redesign}
+                  onClick={() => update({ redesign: !redesign })}
                 >
-                  <option value="0">Новый интерфейс</option>
-                  <option value="1">Редизайн</option>
-                </select>
-              </label>
-              <label>
-                Технология
-                <select
-                  value={stack}
-                  onChange={(e) => {
-                    choose(e.target.value)
-                    update({
-                      technology:
-                        e.target.selectedIndex === 0 || e.target.value === 'Другая'
-                          ? ''
-                          : e.target.value,
-                    })
-                  }}
-                >
-                  {stacks.map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </label>
-              {stack === 'Другая' && (
-                <input
-                  aria-label="Своя технология"
-                  value={technology}
-                  placeholder="Укажите технологию"
-                  onChange={(e) => update({ technology: e.target.value })}
-                />
-              )}
-              <label>
-                Описание моего проекта
-                <textarea
-                  rows={4}
-                  value={project}
-                  placeholder="Необязательно"
-                  onChange={(e) => update({ project: e.target.value })}
-                />
-              </label>
+                  <span>Новый интерфейс</span>
+                  <i aria-hidden="true" />
+                  <span>Редизайн</span>
+                </button>
+              </div>
             </>
           )}
         </section>
         <section className={s.output}>
-          <textarea readOnly value={text} aria-label="Результат экспорта" spellCheck={false} />
+          <textarea
+            key={format + lang + redesign}
+            readOnly
+            value={text}
+            aria-label="Результат экспорта"
+            spellCheck={false}
+          />
           <div className={s.buttons}>
             <button onClick={copy} className={s.primary}>
               {status === 'Скопировано' ? <Check /> : <Copy />}Копировать

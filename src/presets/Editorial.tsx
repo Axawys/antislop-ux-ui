@@ -1,3 +1,4 @@
+import { Site } from './Site'
 import { useState } from 'react'
 import { ArrowUpRight, ArrowLeft } from 'lucide-react'
 import { red, lake, photo, vase } from './photos'
@@ -36,67 +37,48 @@ export default function Editorial() {
   const [read, open] = useState(false)
   const [topic, title, author, image, story] = stories[index]
   return (
-    <main className="journal">
-      <style>{`
-.journal{padding:0 var(--space) var(--space);display:grid;gap:var(--g);min-height:100%;grid-template-rows:auto auto 1fr}
-.journal header{display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;text-align:center;border-bottom:var(--edge)}
-.journal header h1{font-size:4.7em;font-weight:700;letter-spacing:-.075em}
-.journal header small:first-child{text-align:left}
-.journal nav{display:flex;justify-content:center;gap:calc(2 * var(--g));flex-wrap:wrap;border-bottom:var(--edge);padding-bottom:var(--g)}
-.journal article{display:grid;grid-template-columns:2fr 3fr;gap:var(--g)}
-.journal section{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:var(--g);padding:var(--g)}
-.journal h2{font-size:3.7em;line-height:1.05;font-weight:var(--weight);overflow-wrap:anywhere}
-.journal figure{position:relative;min-height:260px;box-shadow:var(--lift);background:var(--secondary)}
-.journal img{position:absolute;width:100%;height:100%;border-radius:var(--radius)}
-.journal article button{background:var(--panel);padding:.4em .6em;border-bottom:var(--edge)}
-.journal .rubric{color:var(--accent);font-size:.82em;letter-spacing:.13em;text-transform:uppercase}
-@container(max-width:600px){.journal article{grid-template-columns:1fr}.journal h2{font-size:2.6em}.journal header h1{font-size:3em}.journal nav{gap:var(--g)}}
-`}</style>
-      <header>
-        <small>№ 08 / 2026</small>
-        <h1>Forma</h1>
-        <small>
-          Журнал
-          <br />о культуре
-        </small>
-      </header>
-      <nav>
-        {stories.map(([name], i) => (
-          <button
-            key={name}
-            onClick={() => {
-              set(i)
-              open(false)
-            }}
-            className={index === i ? 'active' : ''}
-          >
-            {name}
-          </button>
-        ))}
-      </nav>
-      <article>
-        <section>
-          <b className="rubric">{topic}</b>
-          <h2>{title}</h2>
-          <small>{author} · 3 мин</small>
-          {read && <p>{story}</p>}
-          <button onClick={() => open(!read)}>
-            {read ? (
-              <>
-                <ArrowLeft />К обзору
-              </>
-            ) : (
-              <>
-                Читать
-                <ArrowUpRight size={20} />
-              </>
-            )}
-          </button>
-        </section>
-        <figure>
-          <img alt={title} src={image} />
-        </figure>
-      </article>
-    </main>
+    <Site
+      brand="Forma"
+      meta={
+        <>
+          <small>№ 08 / 2026</small>
+          <small>Журнал о культуре</small>
+        </>
+      }
+      nav={
+        <>
+          {stories.map(([name], i) => (
+            <button
+              key={name}
+              onClick={() => {
+                set(i)
+                open(false)
+              }}
+              className={index === i ? 'active' : ''}
+            >
+              {name}
+            </button>
+          ))}
+        </>
+      }
+      media={<img alt={title} src={image} />}
+    >
+      <b className="rubric">{topic}</b>
+      <h1>{title}</h1>
+      <small>{author} · 3 мин</small>
+      {read && <p>{story}</p>}
+      <button className="cta" onClick={() => open(!read)}>
+        {read ? (
+          <>
+            <ArrowLeft />К обзору
+          </>
+        ) : (
+          <>
+            Читать
+            <ArrowUpRight size={20} />
+          </>
+        )}
+      </button>
+    </Site>
   )
 }

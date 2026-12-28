@@ -1,3 +1,4 @@
+import { ContentPicker, useExample } from './SiteContent'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -58,6 +59,7 @@ export function Editor({ preset }: { preset: Preset }) {
   )
   const [zoom, zoomTo] = useState(false)
   const [exporting, open] = useState(false)
+  const example = useExample(preset)
   const tokens = original ? preset.tokens : design.tokens
   const root = useRef<HTMLElement>(null)
   useEffect(() => {
@@ -173,9 +175,10 @@ export function Editor({ preset }: { preset: Preset }) {
             >
               {full ? <Minimize /> : <Maximize />}
             </button>
+            {preset.category === 'web' && <ContentPicker />}
           </div>
           <div className={s.canvas}>
-            <Preview preset={preset} tokens={tokens} compact={compact} zoom={zoom} />
+            <Preview preset={preset} example={example} tokens={tokens} compact={compact} zoom={zoom} />
           </div>
         </section>
         {!full && (

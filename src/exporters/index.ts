@@ -7,59 +7,28 @@ export const formats = {
   'Design Tokens JSON': 'tokens.json',
 }
 export type Format = keyof typeof formats
-export const stacks = [
-  'Без привязки к технологии',
-  'HTML/CSS/JavaScript',
-  'React',
-  'Vue',
-  'Django Templates',
-  'Flutter',
-  'React Native',
-  'Qt',
-  'Electron',
-  'Godot',
-  'Unity',
-  'Unreal Engine',
-  'Другая',
-]
 export type Options = {
   format: Format
   lang: Language
-  detail: number
-  project: string
   redesign: boolean
-  technology: string
 }
 const guidance: Record<Direction, [string, string]> = {
   web: [
-    'Используйте семантические области и адаптивную сетку. При ширине до 600 px разместите колонки друг под другом. Проверьте клавиатурную навигацию и масштаб 200%.',
+    'Используй семантические области и адаптивную сетку. При ширине до 600 px размести колонки друг под другом. Проверь клавиатурную навигацию и масштаб 200%.',
     'Use semantic regions and a responsive grid. Stack columns at 600 px and below. Verify keyboard navigation and 200% zoom.',
   ],
   desktop: [
-    'Поддержите изменение размера окна, сочетания клавиш и контекстные действия. При узком окне сворачивайте боковые панели. Проверьте масштаб системы 125% и 200%.',
+    'Поддержи изменение размера окна, сочетания клавиш и контекстные действия. При узком окне сворачивай боковые панели. Проверь масштаб системы 125% и 200%.',
     'Support resizable windows, shortcuts and contextual actions. Collapse side panels in narrow windows. Check 125% and 200% system scaling.',
   ],
   mobile: [
-    'Учитывайте безопасные области и клавиатуру. Оставьте зоны касания от 44 × 44 логических единиц. Разместите частые действия внизу, продублируйте жесты кнопками. Проверьте ширину 320 и 390.',
+    'Учитывай безопасные области и клавиатуру. Оставь зоны касания от 44 × 44 логических единиц. Размести частые действия внизу, продублируй жесты кнопками. Проверь ширину 320 и 390.',
     'Respect safe areas and the keyboard. Use touch targets of at least 44 × 44 logical units. Put frequent actions near the bottom and provide buttons for gestures. Test widths of 320 and 390.',
   ],
   games: [
-    'Масштабируйте HUD относительно высоты экрана. Проверьте 16:9 и 4:3. Обеспечьте видимый фокус, навигацию стрелками и крестовиной, подтверждение кнопкой геймпада и мышью.',
+    'Масштабируй HUD относительно высоты экрана. Проверь 16:9 и 4:3. Обеспечь видимый фокус, навигацию стрелками и крестовиной, подтверждение кнопкой геймпада и мышью.',
     'Scale HUD relative to screen height. Test 16:9 and 4:3. Show focus, support arrow keys and D-pad navigation, accept gamepad and mouse confirmation.',
   ],
-}
-const platform: Record<string, string> = {
-  'HTML/CSS/JavaScript': 'HTML landmarks, CSS custom properties, JavaScript event listeners',
-  React: 'React components, props, local state',
-  Vue: 'Vue SFC, props, composables',
-  'Django Templates': 'Django template inheritance, includes, context',
-  Flutter: 'ThemeData, TextTheme, widgets, MediaQuery',
-  'React Native': 'StyleSheet, Pressable, accessibilityRole, safe areas',
-  Qt: 'QPalette, QFont, layouts, focus policies',
-  Electron: 'renderer components, native menus, keyboard shortcuts',
-  Godot: 'Control, Theme, Container, InputMap',
-  Unity: 'Canvas Scaler, RectTransform, EventSystem, Input System',
-  'Unreal Engine': 'UMG, Widget Blueprint, DPI scaling, Enhanced Input',
 }
 export function generate(p: Preset, d: Design, o: Options) {
   const { tokens, rules } = d
@@ -106,36 +75,29 @@ export function generate(p: Preset, d: Design, o: Options) {
   const section = (title: string, value: string) =>
     md ? '## ' + title + '\n\n' + value : title + '\n' + value
   const target = t(...guidance[p.category])
-  const tech = o.technology.trim()
   const task = o.redesign
     ? t(
-        'Обнови интерфейс существующего проекта. Сохрани всю функциональность, бизнес-логику, данные и пользовательские сценарии.',
-        'Redesign the existing interface. Preserve all functionality, business logic, data and user flows.',
+        'Обнови оформление существующего интерфейса. Сохрани тексты, данные, бизнес-логику, навигацию и все действия. Сначала сопоставь текущие компоненты с визуальными ролями ниже, затем обнови их на всех экранах и во всех состояниях.',
+        'Redesign the existing interface. Preserve copy, data, business logic, navigation and every action. Map existing components to the visual roles below, then update them across screens and states.',
       )
-    : t('Создай новый интерфейс.', 'Create a new interface.')
-  const result = [(md ? '# ' : '') + p.name, task]
-  if (o.project.trim()) result.push(section(t('Описание проекта', 'Project brief'), o.project.trim()))
-  if (tech)
-    result.push(
-      section(
-        t('Технология', 'Technology'),
-        tech + (Object.hasOwn(platform, tech) ? ' · ' + platform[tech] : ''),
-      ),
-    )
-  result.push(
-    t(
-      'Перенеси визуальные принципы на задачи проекта. Адаптируй названия, данные и действия к его предметной области.',
-      'Apply these visual principles to the project. Adapt labels, data and actions to its domain.',
-    ),
-    guide.concept,
+    : t(
+        'Создай новый интерфейс по требованиям проекта. Определи главное действие и порядок чтения каждого экрана. Собери основной сценарий из повторно используемых компонентов и распространи их оформление на остальные экраны.',
+        'Create a new interface from the project requirements. Identify the primary action and reading order of each screen. Build the main flow from reusable components and carry their styling through the remaining screens.',
+      )
+  const result = [
+    (md ? '# ' : '') + p.name,
+    task,
+    section(t('Характер стиля', 'Visual direction'), guide.concept),
     section(t('Композиция', 'Composition'), guide.layout),
-    section(t('Взаимодействие', 'Interactions'), guide.actions),
-  )
+    section(t('Типографическая иерархия', 'Type hierarchy'), guide.type),
+    section(t('Элементы управления', 'Controls'), guide.actions),
+    t(
+      'Применяй эти приёмы к содержанию проекта. Если для какого-то приёма нет подходящего элемента, пропусти его. Не добавляй разделы, данные или функции ради оформления.',
+      'Apply these techniques to the project’s own content. Skip techniques with no matching element. Do not invent sections, data or features to demonstrate the style.',
+    ),
+  ]
   const group = (k: Key) => controls[k].group
-  const native =
-    ['Flutter', 'React Native', 'Qt', 'Godot', 'Unity', 'Unreal Engine'].includes(tech) ||
-    (p.category !== 'web' &&
-      !['HTML/CSS/JavaScript', 'React', 'Vue', 'Django Templates', 'Electron'].includes(tech))
+  const native = p.category !== 'web'
   const label = (k: Key) => (en ? controls[k].en : controls[k].label)
   const value = (k: Key) =>
     native && controls[k].unit === 'px' ? tokens[k] + t(' ед.', ' units') : display(k, tokens[k])
@@ -150,60 +112,47 @@ export function generate(p: Preset, d: Design, o: Options) {
       title,
       p.active
         .filter((k) => group(k) === i)
-        .map((k) => (o.detail && md ? '- ' : '') + label(k) + ' — ' + value(k))
-        .join(o.detail ? '\n' : ', '),
+        .map((k) => (md ? '- ' : '') + label(k) + ' — ' + value(k))
+        .join('\n'),
     ),
   )
-  result.push(...lines)
-  if (o.detail === 2)
-    result.push(
-      section(
-        t('Применение параметров', 'Implementation'),
-        t(
-          'Используй общий набор токенов. Умножай отступы и интервалы на коэффициент плотности ' +
-            Number(tokens.density) / 100 +
-            '. Применяй прозрачность к фону поверхностей. Амплитуда движения задаёт смещение при наведении и нажатии. Учитывай системное сокращение движения.',
-          'Use a shared token set. Multiply padding and gaps by the density factor ' +
-            Number(tokens.density) / 100 +
-            '. Apply transparency to surface fills. Motion amplitude controls hover and pressed offsets. Respect system reduced motion.',
-        ),
-      ),
-    )
+  const factor = Number(tokens.density) / 100
   result.push(
+    ...lines,
+    section(
+      t('Применение параметров', 'Using the tokens'),
+      t(
+        `Задай параметры централизованно. Умножай отступы и интервалы на ${factor} ровно один раз. Группируй связанные элементы меньшим интервалом, между группами оставляй двойной. Фон используй для всего экрана, вторичный фон для групп, поверхность для самостоятельных слоёв. Прозрачность применяй только к заливке. Нулевые значения отключают соответствующий эффект.`,
+        `Define tokens centrally. Multiply padding and gaps by ${factor} exactly once. Keep related items close and double the gap between groups. Use the background for the full screen, secondary background for groups and surface for separate layers. Apply transparency only to fills. Zero values disable the corresponding effect.`,
+      ),
+    ),
+    section(
+      t('Состояния', 'States'),
+      t(
+        'Различай наведение, нажатие, фокус и постоянный выбор. Дублируй выбор формой или маркером. Отключённые действия приглуши, сохрани читаемость подписей. При загрузке сохрани размеры блоков, ошибку и способ исправления покажи рядом с причиной. Для пустого состояния укажи доступный следующий шаг.',
+        'Distinguish hover, press, focus and persistent selection. Reinforce selection with shape or a marker. Subdue disabled controls while keeping labels legible. Reserve layout space during loading, place errors and recovery actions beside their cause and show the next available step in empty states.',
+      ),
+    ),
     section(
       t('Адаптивность и доступность', 'Layout and accessibility'),
       target +
         ' ' +
-        guide.access +
-        ' ' +
         t(
-          'Обеспечь контраст основного текста от 4,5:1 и заметный фокус.',
-          'Ensure at least 4.5:1 body text contrast and visible focus.',
+          'Проверь контраст обычного текста от 4,5:1, крупных надписей, значимых контуров и индикатора фокуса от 3:1. Если акцент слишком светлый или тёмный, перенеси его на заливку и подбери контрастную подпись. Ограничь смещение заданной амплитудой, при сокращении движения оставь мгновенную смену состояния.',
+          'Check at least 4.5:1 contrast for body text and 3:1 for large type, essential outlines and focus indicators. If the accent is too light or dark, use it as a fill with a contrasting label. Limit offsets to the motion amplitude and switch states instantly when reduced motion is requested.',
         ),
     ),
   )
-  if (o.detail > 0)
-    result.push(
-      section(
-        t('Состояния', 'States'),
-        t(
-          'Покажи обычное, активное, недоступное состояния и фокус. При изменении данных обновляй подписи и сохраняй положение пользователя.',
-          'Show default, active, disabled and focused states. Update labels after data changes and preserve the user’s position.',
-        ),
-      ),
-    )
   if (rules.length)
     result.push(section(t('Исключи', 'Avoid'), rules.map((r) => restrictions[r][en ? 1 : 0]).join(', ')))
   result.push(
     section(
       t('Проверка', 'Acceptance'),
       guide.check +
-        (o.detail === 2
-          ? t(
-              ' Проверь самый длинный заголовок, пустой список, повторное действие и управление без мыши.',
-              ' Test the longest heading, empty list, repeated actions and navigation without a mouse.',
-            )
-          : ''),
+        t(
+          ' Пройди основной сценарий без мыши. Повтори проверку с длинными подписями и увеличенным текстом. Устрани обрезку, наложения и скачки при смене состояния.',
+          ' Complete the main flow without a mouse. Repeat with long labels and enlarged text. Fix clipping, overlap and layout shifts between states.',
+        ),
     ),
   )
   return result.join('\n\n')

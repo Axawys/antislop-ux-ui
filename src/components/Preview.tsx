@@ -7,12 +7,14 @@ import { useGamepad } from '../hooks/gamepad'
 
 export const Preview = memo(function Preview({
   preset,
+  example,
   tokens,
   thumbnail = false,
   compact = false,
   zoom = false,
 }: {
   preset: Preset
+  example: Preset
   tokens: Tokens
   thumbnail?: boolean
   compact?: boolean
@@ -39,7 +41,7 @@ export const Preview = memo(function Preview({
     ...variables(tokens, preset.active),
     '--on-accent': contrast(String(tokens.accent), '#ffffff') >= 4.5 ? '#ffffff' : '#101010',
   }
-  const Demo = preset.Preview
+  const Demo = example.Preview
   return (
     <div ref={ref} inert={thumbnail} aria-hidden={thumbnail} style={{ width: '100%', height: '100%' }}>
       {shadow &&
@@ -47,6 +49,7 @@ export const Preview = memo(function Preview({
           <>
             <style>{css}</style>
             <div
+              data-style={preset.id}
               className={
                 'screen' +
                 (thumbnail ? ' thumb' : '') +

@@ -1,0 +1,318 @@
+.site {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  padding: var(--space);
+  overflow-wrap: anywhere;
+}
+.site header,
+.site nav {
+  display: flex;
+  align-items: center;
+  gap: var(--g);
+  flex-wrap: wrap;
+}
+.site header {
+  border-bottom: var(--edge);
+  padding-bottom: var(--g);
+}
+.site header b {
+  margin-right: auto;
+  font: 650 1.6em/1.1 var(--heading);
+}
+.site article {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--g);
+  flex: 1;
+}
+.site section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  gap: var(--g);
+  padding: var(--g) 0;
+}
+.site figure {
+  position: relative;
+  min-height: 260px;
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--secondary);
+  box-shadow: var(--lift);
+}
+.site img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.site figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--panel);
+  padding: 0.6em 1em;
+  color: var(--muted);
+}
+.site footer button {
+  border: var(--edge);
+  background: var(--panel);
+  padding: 0.6em;
+}
+.site .cta {
+  align-self: flex-start;
+  padding: 0.4em 0.6em;
+  background: var(--panel);
+  border-bottom: var(--edge);
+}
+.site nav [aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.site .rubric,
+.site .num {
+  color: var(--accent);
+  font-size: 0.84em;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.site figure:has(.mascot) {
+  display: grid;
+  place-items: center;
+  background: none;
+  box-shadow: none;
+}
+.site .mascot {
+  position: absolute;
+  inset: 5%;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+.site .mascot svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-12deg);
+  transition: rotate var(--duration);
+}
+.site .mascot:hover svg {
+  rotate: calc(var(--motion) * 1deg);
+}
+
+[data-style='swiss'] .site {
+  & :focus-visible {
+    outline-color: var(--text);
+  }
+  & button:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+  }
+  & header {
+    font-weight: 600;
+  }
+  & header b {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    letter-spacing: -0.05em;
+  }
+  & header b::before {
+    content: '';
+    background: var(--accent);
+    width: 1em;
+    height: 1em;
+  }
+  & section {
+    justify-content: space-between;
+  }
+  & h1 {
+    font-size: 4.55em;
+    font-weight: calc(var(--weight) + 150);
+    line-height: 0.96;
+    letter-spacing: calc(var(--tracking) - 0.06em);
+    max-width: 5.2em;
+  }
+  & .num,
+  & .rubric,
+  & small {
+    font-family: var(--mono);
+  }
+  & .num {
+    font-size: 1.15em;
+  }
+  & .cta {
+    border: var(--edge);
+  }
+  & :is(.num, .rubric, .active) {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+}
+[data-style='editorial'] .site {
+  padding-top: 0;
+  & header {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+  & header b {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    margin: 0;
+    font-size: 4.5em;
+    letter-spacing: calc(var(--tracking) - 0.06em);
+  }
+  & header small:last-of-type {
+    text-align: right;
+  }
+  & nav {
+    grid-column: 1/-1;
+    justify-content: center;
+    gap: var(--g) calc(2 * var(--g));
+    padding-top: var(--g);
+    border-top: var(--edge);
+  }
+  & article {
+    grid-template-columns: 2fr 3fr;
+  }
+  & section {
+    padding: 0 var(--g);
+  }
+  & h1 {
+    font-size: 3.7em;
+    font-weight: var(--weight);
+  }
+}
+[data-style='brutal'] .site {
+  --hard: var(--shadow) var(--shadow) 0 var(--text);
+  & :focus-visible {
+    outline-color: var(--text);
+  }
+  & header b {
+    letter-spacing: -0.04em;
+  }
+  & nav button {
+    padding: 0.35em 0.6em;
+  }
+  & nav button:last-child,
+  & .cta {
+    border: var(--edge);
+    background: var(--panel);
+  }
+  & article {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  & h1 {
+    font-size: 5em;
+    font-weight: var(--weight);
+    letter-spacing: calc(var(--tracking) - 0.04em);
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+  & section {
+    padding: 0;
+  }
+  & p {
+    font-size: 1.15em;
+    color: var(--muted);
+  }
+  & .cta,
+  & footer button {
+    padding: 0.65em 1em;
+    box-shadow: var(--hard);
+  }
+  & :is(.cta, footer button):active {
+    box-shadow: none;
+    transform: translate(min(var(--shadow), var(--motion)), min(var(--shadow), var(--motion)));
+  }
+  & figure:has(img) {
+    border: var(--edge);
+    box-shadow: var(--hard);
+  }
+
+  & :is(.rubric, .num, button.active, button[aria-pressed='true'], button:hover:not(.mascot)) {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  & :is(.rubric, .num) {
+    padding: 0.3em 0.6em;
+    border: var(--edge);
+  }
+}
+[data-style='japanese'] .site {
+  & header b {
+    font: 1.8em var(--heading);
+    letter-spacing: 0.18em;
+  }
+  & article {
+    grid-template-columns: 55% 1fr;
+  }
+  & figure {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  & section {
+    padding: var(--g);
+  }
+  & h1 {
+    font-size: 2.8em;
+    font-weight: var(--weight);
+  }
+  & .cta {
+    padding: 0.65em 0;
+    border-color: var(--accent);
+    color: var(--accent);
+    background: none;
+  }
+  & .cta:hover {
+    box-shadow: 0 var(--stroke) var(--accent);
+  }
+}
+@container (max-width:600px) {
+  .screen[data-style] .site {
+    --space: calc(var(--pad) * var(--density) * 0.75);
+    & article {
+      grid-template-columns: 1fr;
+    }
+    & header b {
+      flex-basis: 100%;
+    }
+    & nav {
+      gap: 4px var(--g);
+    }
+    & nav button {
+      min-height: 40px;
+    }
+    & h1 {
+      font-size: 2.7em;
+    }
+    & figure {
+      min-height: 285px;
+    }
+  }
+  .screen[data-style='editorial'] .site header {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+  }
+  .screen[data-style='editorial'] .site header b {
+    font-size: 2.85em;
+  }
+  .screen[data-style='brutal'] .site h1 {
+    font-size: 4.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site button:is(:hover, :active) {
+    transform: none !important;
+    rotate: none !important;
+  }
+  .site button.mascot svg {
+    rotate: none !important;
+  }
+}

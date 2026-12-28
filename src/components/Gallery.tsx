@@ -1,3 +1,4 @@
+import { ContentPicker, useExample } from './SiteContent'
 import { memo, useEffect, useRef, useState } from 'react'
 import { Gamepad2, Globe, LayoutGrid, Monitor, Smartphone } from 'lucide-react'
 import type { Direction, Preset } from '../presets/model'
@@ -9,6 +10,8 @@ const categories = { all: labels.all, ...directions }
 const icons = { all: LayoutGrid, web: Globe, desktop: Monitor, mobile: Smartphone, games: Gamepad2 }
 type Category = Direction | 'all'
 const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
+  const Icon = icons[preset.category]
+  const example = useExample(preset)
   const ref = useRef<HTMLDivElement>(null)
   const [show, set] = useState(false)
   useEffect(() => {
@@ -25,9 +28,16 @@ const Thumbnail = memo(function Thumbnail({ preset }: { preset: Preset }) {
     return () => observer.disconnect()
   }, [])
   return (
-    <div ref={ref} className={s.picture} data-type={preset.category}>
-      {show && <Preview preset={preset} tokens={preset.tokens} thumbnail />}
-    </div>
+    <>
+      <div ref={ref} className={s.picture} data-type={preset.category}>
+        {show && <Preview preset={preset} example={example} tokens={preset.tokens} thumbnail />}
+      </div>
+      <h2>{preset.name}</h2>
+      <div className={s.subtitle}>
+        <Icon />
+        {example.description}
+      </div>
+    </>
   )
 })
 export function Gallery({ presets }: { presets: Preset[] }) {
@@ -35,34 +45,31 @@ export function Gallery({ presets }: { presets: Preset[] }) {
   const visible = category === 'all' ? presets : presets.filter((p) => p.category === category)
   return (
     <main className={s.gallery}>
-      <nav className={s.categories} aria-label="Направления">
-        {(Object.keys(categories) as Category[]).map((k) => {
-          const Icon = icons[k]
-          return (
-            <button key={k} aria-pressed={category === k} onClick={() => setCategory(k)}>
-              <Icon />
-              {categories[k]}
-              <span>{presets.filter((p) => k === 'all' || p.category === k).length}</span>
-            </button>
-          )
-        })}
-      </nav>
-      <div className={s.grid + ' ' + (category === 'mobile' ? s.phones : '')}>
-        {visible.map((p) => {
-          const Icon = icons[p.category]
-          return (
-            <article key={p.id} className={s.card}>
-              <a href={'#' + p.id}>
-                <Thumbnail preset={p} />
-                <h2>{p.name}</h2>
-                <div className={s.subtitle}>
-                  <Icon />
-                  {p.description}
-                </div>
-              </a>
-            </article>
-          )
-        })}
+      <div className={s.filters}>
+        <nav className={s.categories} aria-label="Направления">
+          {(Object.keys(categories) as Category[]).map((k) => {
+            const Icon = icons[k]
+            return (
+              <button key={k} aria-pressed={category === k} onClick={() => setCategory(k)}>
+                <Icon />
+                {categories[k]}
+                <span>{presets.filter((p) => k === 'all' || p.category === k).length}</span>
+              </button>
+            )
+          })}
+        </nav>
+        {(category === 'web' || category === 'all') && <ContentPicker />}
+      </div>
+      <div
+        className={s.grid + ' ' + (category === 'mobile' ? s.phones : category === 'web' ? s.web : '')}
+      >
+        {visible.map((p) => (
+          <article key={p.id} className={s.card}>
+            <a href={'#' + p.id}>
+              <Thumbnail preset={p} />
+            </a>
+          </article>
+        ))}
       </div>
     </main>
   )
